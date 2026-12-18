@@ -267,7 +267,7 @@ async function run() {
     return url;
   });
 
-  await waitFor(win, "document.readyState==='complete' && typeof HJ==='object' && !!window.hjDesktop && cpState.online===true && cpState.profiles.length===2 && document.querySelectorAll('#cpRows tr[data-id]').length===2 && typeof ckAccounts==='object' && typeof lqState==='object' && !!lqState.summary && alEl('alListing').options.length===1 && alEl('alAccount').options.length===1 && document.getElementById('leStatusLabel').textContent.indexOf('IDLE')>=0", 'initial dashboard load');
+  await waitFor(win, "document.readyState==='complete' && typeof HJ==='object' && !!window.hjDesktop && cpState.online===true && cpState.profiles.length===2 && document.querySelectorAll('#cpRows tr[data-id]').length===2 && typeof ckAccounts==='object' && typeof lqState==='object' && !!lqState.summary && alEl('alListing').options.length===1 && alEl('alListing').options[0].textContent.trim().indexOf('No prepared listing drafts yet')===0 && alEl('alAccount').options.length===1 && alEl('alAccount').options[0].textContent.trim().indexOf('No accounts yet')===0 && document.getElementById('leStatusLabel').textContent.indexOf('IDLE')>=0", 'initial dashboard load');
   await installErrorCollector(win);
   const waitUntil = async (fn, label, timeout = 20000, interval = 100) => {
     const start = Date.now();
@@ -412,7 +412,7 @@ async function run() {
   });
 
   await step('dashboard layout exposes the six sections, Task in Progress panel and Auto Listing controls without legacy duplicate panels', async () => {
-    await waitFor(win, "typeof lqState==='object' && lqState.summary && lqEl('lqSummary').textContent.indexOf('Inventory: 0 listing(s)')===0 && alEl('alListing').options.length===1 && alEl('alAccount').options.length===1 && document.getElementById('statBreakdown').textContent.indexOf('Drafts:')===0 && document.getElementById('alPauseBtn').disabled===true && document.getElementById('startListingBtn').disabled===false && document.getElementById('leStatusLabel').textContent.indexOf('IDLE')>=0", 'dashboard layout ready', 15000);
+    await waitFor(win, "typeof lqState==='object' && lqState.summary && lqEl('lqSummary').textContent.indexOf('Inventory: 0 listing(s)')===0 && alEl('alListing').options.length===1 && alEl('alListing').options[0].textContent.trim().indexOf('No prepared listing drafts yet')===0 && alEl('alAccount').options.length===1 && alEl('alAccount').options[0].textContent.trim().indexOf('No accounts yet')===0 && document.getElementById('statBreakdown').textContent.indexOf('Drafts:')===0 && document.getElementById('alPauseBtn').disabled===true && document.getElementById('startListingBtn').disabled===false && document.getElementById('leStatusLabel').textContent.indexOf('IDLE')>=0", 'dashboard layout ready', 15000);
     const layout = await evalJs(win, `(function(){
       var txt = function(sel){ var el = document.querySelector(sel); return el ? el.textContent.replace(/\\s+/g, ' ').trim() : null; };
       var opt = function(sel){ var el = document.querySelector(sel); return el ? Array.from(el.options).map(function(o){ return o.textContent.trim(); }) : null; };
@@ -2090,7 +2090,7 @@ async function run() {
 
   await step('page reload restores saved profiles, preferences and settings from SQLite with an empty listing inventory', async () => {
     await win.loadURL(desktop.origin + '/');
-    await waitFor(win, "document.readyState==='complete' && typeof HJ==='object' && !!window.hjDesktop && cpState.online===true && cpState.profiles.length===2 && document.querySelectorAll('#cpRows tr[data-id]').length===2 && cpEl('cpDelay').value==='750' && typeof ckAccounts==='object' && typeof lqState==='object' && !!lqState.summary && lqEl('lqSummary').textContent.indexOf('Inventory: 0 listing(s)')===0 && alEl('alListing').options.length===1 && alEl('alAccount').options.length===1 && document.getElementById('leStatusLabel').textContent.indexOf('IDLE')>=0", 'dashboard after reload', 25000);
+    await waitFor(win, "document.readyState==='complete' && typeof HJ==='object' && !!window.hjDesktop && cpState.online===true && cpState.profiles.length===2 && document.querySelectorAll('#cpRows tr[data-id]').length===2 && cpEl('cpDelay').value==='750' && typeof ckAccounts==='object' && typeof lqState==='object' && !!lqState.summary && lqEl('lqSummary').textContent.indexOf('Inventory: 0 listing(s)')===0 && alEl('alListing').options.length===1 && alEl('alListing').options[0].textContent.trim().indexOf('No prepared listing drafts yet')===0 && alEl('alAccount').options.length===1 && alEl('alAccount').options[0].textContent.trim().indexOf('No accounts yet')===0 && document.getElementById('leStatusLabel').textContent.indexOf('IDLE')>=0", 'dashboard after reload', 25000);
     await installErrorCollector(win);
     const after = await evalJs(win, `(async function(){
       var prefs = await HJ.invoke('preferences.get', {});
