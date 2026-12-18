@@ -1,0 +1,20 @@
+{
+  "name": "hammad-jutt-bot-v4-1-pro-max",
+  "productName": "Hammad Jatt Bot V4.1",
+  "version": "4.1.0",
+  "private": true,
+  "description": "Hammad Jatt Bot V4.1 — local Windows desktop dashboard with Node.js backend and SQLite storage.",
+  "main": "backend/main.js",
+  "scripts": {
+    "start": "node backend/main.js",
+    "start:backend": "node backend/server.js",
+    "test": "node tests/run-all.js",
+    "build:installer": "node tools/build-installer.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
+}

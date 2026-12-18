@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'">
+<title>Task in Progress</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#020b1a;color:#d8f1ff;overflow:hidden}
+.win{display:flex;flex-direction:column;height:100%;border:1px solid #0a3c5c;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 20% 0%,#062743 0%,#020b1a 55%)}
+.titlebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;background:linear-gradient(90deg,#04182d,#062b47);border-bottom:1px solid #0a3c5c;-webkit-app-region:drag;user-select:none;flex:0 0 auto}
+.tb-left{display:flex;align-items:center;gap:8px;font-weight:900;font-size:13px;letter-spacing:.4px;color:#8fe6ff}
+.tb-bolt{color:#39d7ff}
+.tb-sub{color:#6fb4d6;font-weight:700;font-size:11.5px}
+.tb-controls{display:flex;gap:6px;-webkit-app-region:no-drag}
+.tb-controls button{width:32px;height:26px;border-radius:7px;border:1px solid #0f527a;background:#03172a;color:#bcecff;font-weight:900;cursor:pointer;line-height:1}
+.tb-controls button:hover{border-color:#39d7ff;color:#fff}
+.chrome{flex:0 0 auto;background:#031324;border-bottom:1px solid #0a3c5c}
+.hb-tabs{display:flex;align-items:center;gap:4px;padding:6px 6px 0;background:#020d19;border-bottom:1px solid #103a55;overflow-x:auto}
+.hb-tab{display:inline-flex;align-items:center;gap:6px;max-width:230px;padding:7px 8px 7px 11px;border:1px solid #103a55;border-bottom:none;border-radius:9px 9px 0 0;background:#031a2d;color:#9fdcff;font-size:12px;font-weight:800;cursor:pointer;flex:0 0 auto}
+.hb-tab.active{background:#062a45;color:#ffffff;border-color:#0f8ec9}
+.hb-tab-title{overflow:hidden;text-overflow:ellipsis;max-width:160px;white-space:nowrap}
+.hb-tab-account{font-size:10px;color:#6fb4d6;font-weight:700}
+.hb-tab-close{border:none;background:transparent;color:#9fdcff;font-size:13px;line-height:1;padding:2px 4px;cursor:pointer;border-radius:5px}
+.hb-tab-close:hover{background:#7a1f3a;color:#fff}
+.hb-newtab{border:1px solid #123f5d;background:#031a2d;color:#9fdcff;width:28px;height:28px;border-radius:8px;font-size:16px;font-weight:900;line-height:1;cursor:pointer;flex:0 0 auto;padding:0}
+.hb-newtab:hover{border-color:#10a7e8;color:#fff}
+.hb-tabs-empty{padding:7px 8px 8px;font-size:12px;color:#7faac4}
+.hb-toolbar{display:flex;align-items:center;gap:6px;padding:7px 8px;background:#04182a;border-bottom:1px solid #103a55;flex-wrap:wrap}
+.hb-nav{min-width:34px;height:34px;padding:0 9px;border:1px solid #0f527a;border-radius:9px;background:#031f35;color:#bcecff;font-size:15px;font-weight:900;cursor:pointer;line-height:1;flex:0 0 auto}
+.hb-nav:hover:not(:disabled){border-color:#10a7e8;color:#fff}
+.hb-nav:disabled{opacity:.4;cursor:not-allowed}
+.hb-address{flex:1 1 260px;min-width:160px;height:34px;padding:0 10px;border:1px solid #0f527a;border-radius:9px;background:#020f1e;color:#e9fbff;font-size:13px;font-family:inherit}
+.hb-address:focus{outline:none;border-color:#10a7e8}
+.hb-account{height:34px;max-width:230px;border:1px solid #0f527a;border-radius:9px;background:#03172a;color:#e9fbff;font-size:12px;font-family:inherit;padding:0 8px}
+.hb-mini{min-width:34px;height:34px;padding:0 10px;border-radius:9px;border:1px solid #0f527a;background:#031f35;color:#bcecff;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
+.hb-mini.auth{background:#00351b;border-color:#00ef62;color:#6dffb0}
+.hb-mini:hover:not(:disabled){border-color:#10a7e8;color:#fff}
+.hb-mini:disabled{opacity:.45;cursor:not-allowed}
+.hb-statusbar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#020f1e;border-bottom:1px solid #103a55;font-size:12px;color:#9fdcff;flex-wrap:wrap}
+.hb-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:900;border:1px solid #2d7ea8;color:#9fdcff;background:#02101f;white-space:nowrap}
+.hb-badge[data-status="ready"]{border-color:#00a55c;color:#6dffb0}
+.hb-badge[data-status="loading"]{border-color:#078ac7;color:#39d7ff}
+.hb-badge[data-status="sign_in_required"]{border-color:#a06a00;color:#ffc21c}
+.hb-badge[data-status="blocked"]{border-color:#c02a4b;color:#ff8fbd}
+.hb-badge[data-status="error"]{border-color:#c02a4b;color:#ff8fbd}
+.hb-status-text{font-weight:800;color:#bcecff;word-break:break-word;flex:1 1 240px}
+.hb-urlview{font-size:11px;color:#6fb4d6;word-break:break-all}
+.workspace{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:0}
+.browser-col{display:flex;flex-direction:column;min-width:0;min-height:0;padding:8px 4px 8px 8px;gap:8px}
+.hb-viewport{position:relative;flex:1 1 auto;min-height:220px;background:#ffffff;overflow:hidden;border-radius:10px;border:1px solid #103a55}
+.hb-viewport-frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:#071c2f;color:#9fdcff;font-size:13px;font-weight:700;line-height:1.6}
+.wf-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid #123f5d;border-radius:12px;background:#031324}
+.wf-bar label{font-size:11px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:#7fb7d6}
+.wf-btn{height:36px;padding:0 14px;border-radius:10px;border:2px solid #1a8fd0;background:#06213c;color:#eafaff;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit;white-space:nowrap}
+.wf-btn.blue{background:linear-gradient(180deg,#1c9dff,#0666e0);border-color:#7fd4ff;color:#fff;box-shadow:0 0 12px #0d8cff77}
+.wf-btn.cyan{border-color:#10a7e8;color:#bcecff}
+.wf-btn.gray{background:#0a1622;border-color:#2d4a5c;color:#c3d3df}
+.wf-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.wf-progress{flex:1 1 180px;min-width:140px}
+.wf-progress-head{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:900;letter-spacing:.4px;color:#bcecff;margin-bottom:4px}
+.wf-progress-head b{color:#19e8ff}
+.wf-bar-track{height:10px;border:1px solid #1a8fd0;border-radius:999px;background:#03152b;overflow:hidden}
+.wf-bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#00eaff,#078cff);box-shadow:0 0 12px #00eaff88;transition:width .25s}
+.wf-bar-track.ok .wf-bar-fill{background:linear-gradient(90deg,#00ef62,#00b04a)}
+.wf-bar-track.err .wf-bar-fill{background:linear-gradient(90deg,#ff087d,#ff5a7a)}
+.wf-bar-track.warn .wf-bar-fill{background:linear-gradient(90deg,#d98a00,#ffc21c)}
+.side{display:flex;flex-direction:column;gap:8px;min-height:0;overflow-y:auto;padding:8px 8px 8px 4px}
+.panel{border:1px solid #0a5d8f;border-radius:12px;padding:9px 11px;background:linear-gradient(140deg,#062d52,#04162c 55%,#03101f);box-shadow:0 0 10px #00cfff33,inset 0 0 16px #00cfff10;flex:0 0 auto}
+.panelhead{color:#19e8ff;font-size:14px;font-weight:900;letter-spacing:.5px;margin-bottom:7px;text-shadow:0 0 8px #00eaff55}
+.heading{margin:0 0 8px;font-size:16px;font-weight:900;letter-spacing:.3px;color:#e9fbff}
+.task-container{min-height:60px;border:1px solid #123f5d;border-radius:11px;background:#031324;padding:0}
+.tw-card{padding:10px 12px}
+.tw-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px;padding-bottom:8px;border-bottom:1px solid #103a55}
+.tw-name{font-size:14px;font-weight:900;color:#e9fbff;word-break:break-word}
+.tw-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.4px;border:1px solid #2d7ea8;color:#9fdcff;background:#02101f}
+.tw-badge[data-status="running"]{border-color:#078ac7;color:#39d7ff;background:#031d33}
+.tw-badge[data-status="paused"]{border-color:#b8860b;color:#ffd76a;background:#2c2103}
+.tw-badge[data-status="awaiting_confirmation"]{border-color:#a06a00;color:#ffc21c;background:#2b1d03}
+.tw-badge[data-status="completed"]{border-color:#00a55c;color:#6dffb0;background:#04231a}
+.tw-badge[data-status="manual"]{border-color:#a06a00;color:#ffd76a;background:#2b1d03}
+.tw-badge[data-status="error"]{border-color:#c02a4b;color:#ff8fbd;background:#2c0a15}
+.tw-badge[data-status="stopped"]{border-color:#5b6c7a;color:#c3d3df;background:#0a1622}
+.tw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tw-row{display:flex;flex-direction:column;gap:3px;padding:7px 9px;border:1px solid #0f3852;border-radius:9px;background:#02101f;min-width:0}
+.tw-label{font-size:10px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:#7fb7d6}
+.tw-value{font-size:12.5px;font-weight:800;color:#e9fbff;word-break:break-word;white-space:pre-wrap}
+.tw-row.tw-wide{grid-column:1 / -1}
+.tw-error{margin-top:8px;padding:8px 10px;border:1px solid #c02a4b;border-radius:9px;background:#2c0a15;color:#ffc2d6;font-size:12px;font-weight:700;word-break:break-word;white-space:pre-wrap}
+.acc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.acc-row{display:flex;flex-direction:column;gap:3px;padding:7px 9px;border:1px solid #0f3852;border-radius:9px;background:#02101f;min-width:0}
+.acc-row b{font-size:12.5px;color:#e9fbff;word-break:break-word}
+.acc-row span{font-size:10px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:#7fb7d6}
+.hb-confirm{padding:10px 12px;border:1px solid #a06a00;border-radius:12px;background:#1f1703;flex:0 0 auto}
+.hb-confirm h3{margin:0 0 7px;font-size:14px;color:#ffd76a}
+.hb-confirm .hb-summary{font-size:12.5px;color:#e9fbff;white-space:pre-wrap;word-break:break-word;margin-bottom:9px;line-height:1.5}
+.ck-btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hb-btn{height:34px;padding:0 14px;border-radius:9px;border:2px solid #1a8fd0;background:#06213c;color:#eafaff;font-size:12.5px;font-weight:900;cursor:pointer;font-family:inherit;white-space:nowrap}
+.hb-btn.blue{background:linear-gradient(180deg,#1c9dff,#0666e0);border-color:#7fd4ff;color:#fff;box-shadow:0 0 12px #0d8cff77}
+.hb-btn.gray{background:#0a1622;border-color:#2d4a5c;color:#c3d3df}
+.hb-btn:disabled{opacity:.4;cursor:not-allowed}
+.message{margin-top:2px;padding:8px 10px;border-radius:10px;background:#0b1e38;border:1px solid #1a4d75;color:#c9ecff;min-height:34px;font-size:12.5px;font-weight:700;line-height:1.45;flex:0 0 auto}
+.message.err{background:#2c0a15;border-color:#c02a4b;color:#ffc2d6}
+.message.ok{background:#04231a;border-color:#00a55c;color:#8fffc4}
+.message.warn{background:#2b1d03;border-color:#a06a00;color:#ffd76a}
+.res-list{display:flex;flex-direction:column;gap:6px}
+.res-item{padding:7px 9px;border:1px solid #0f3852;border-radius:9px;background:#02101f;font-size:12px;font-weight:700;color:#d8f1ff;word-break:break-word;line-height:1.45}
+.res-item.ok{border-color:#00a55c;color:#8fffc4}
+.res-item.err{border-color:#c02a4b;color:#ffc2d6}
+.res-item.warn{border-color:#a06a00;color:#ffd76a}
+.res-item b{font-weight:900}
+.res-item .res-url{display:block;font-size:11px;color:#7fd4ff;word-break:break-all;margin-top:3px}
+.res-empty{font-size:12px;color:#7faac4;font-weight:700}
+@media(max-width:980px){.workspace{grid-template-columns:minmax(0,1fr) 320px}}
+</style>
+</head>
+<body>
+<div class="win">
+<header class="titlebar">
+<div class="tb-left"><span class="tb-bolt">⚡</span><span class="tb-title">Task in Progress</span><span class="tb-sub">Hammad Jatt Bot V4.1 — browser-connected listing workflow</span></div>
+<div class="tb-controls"><button type="button" id="twMinBtn" title="Minimize" aria-label="Minimize" onclick="minWin()">—</button><button type="button" id="twCloseBtn" title="Close" aria-label="Close" onclick="closeWin()">✕</button></div>
+</header>
+<div class="chrome">
+<div class="hb-tabs" id="hbTabs" role="tablist" aria-label="Browser tabs"><div class="hb-tabs-empty" id="hbTabsEmpty">No tabs open yet.</div><button type="button" class="hb-newtab" id="hbNewtab" onclick="hbNewTab()" title="New tab" aria-label="New tab">+</button></div>
+<div class="hb-toolbar">
+<button type="button" class="hb-nav" id="hbBack" onclick="hbBack()" title="Back" aria-label="Back">◀</button>
+<button type="button" class="hb-nav" id="hbForward" onclick="hbForward()" title="Forward" aria-label="Forward">▶</button>
+<button type="button" class="hb-nav" id="hbReload" onclick="hbReload()" title="Refresh" aria-label="Refresh">⟳</button>
+<button type="button" class="hb-nav" id="hbHome" onclick="hbHome()" title="Home" aria-label="Home">⌂</button>
+<input id="hbAddress" class="hb-address" type="text" maxlength="2000" placeholder="Enter a Facebook address" aria-label="Address bar" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();hbGo()}">
+<button type="button" class="hb-mini" id="hbGo" onclick="hbGo()" title="Open the address in this browser">Go</button>
+<select id="hbAccount" class="hb-account" aria-label="Browser profile account" title="Persistent local browser profile per account" onchange="hbAccountChanged()"><option value="">Loading accounts…</option></select>
+<button type="button" class="hb-mini auth" id="hbLogin" onclick="hbLogin()" title="Open the official Facebook login page in this browser">Official Facebook Login</button>
+</div>
+<div class="hb-statusbar">
+<span class="hb-badge" id="hbStatusBadge" data-status="not_started">NOT STARTED</span>
+<span class="hb-status-text" id="hbBrowserStatus">Browser: not started.</span>
+<span class="hb-urlview" id="hbUrl"></span>
+</div>
+</div>
+<div class="workspace">
+<div class="browser-col">
+<div class="hb-viewport" id="hbViewport">
+<div class="hb-viewport-frame" id="hbViewportFrame">The live Marketplace page is shown here inside Task in Progress.</div>
+</div>
+<div class="wf-bar">
+<label>Workflow</label>
+<button type="button" class="wf-btn cyan" id="twPauseBtn" onclick="twPause()">⏸ Pause</button>
+<button type="button" class="wf-btn cyan" id="twResumeBtn" onclick="twResume()">▶ Resume</button>
+<button type="button" class="wf-btn gray" id="twStopBtn" onclick="twStop()">■ Stop</button>
+<div class="wf-progress">
+<div class="wf-progress-head"><span id="twProgressLabel">IDLE</span><b id="twProgressPct">0%</b></div>
+<div class="wf-bar-track" id="twProgressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="wf-bar-fill" id="twProgressFill"></div></div>
+</div>
+</div>
+</div>
+<aside class="side">
+<div class="panel">
+<div class="panelhead">📌 TASK IN PROGRESS</div>
+<h1 class="heading" id="twHeading">Task in Progress</h1>
+<section class="task-container" id="twTaskContainer" aria-live="polite"></section>
+</div>
+<div class="hb-confirm" id="hbConfirmBox" hidden>
+<h3>Review &amp; Confirm Publishing</h3>
+<div class="hb-summary" id="hbConfirmSummary"></div>
+<div class="ck-btnrow">
+<button type="button" class="hb-btn blue" id="hbConfirmBtn" onclick="twConfirmPublish()">✓ Confirm &amp; Publish</button>
+<button type="button" class="hb-btn gray" id="hbDeclineBtn" onclick="twDeclinePublish()">✕ Decline</button>
+</div>
+</div>
+<div class="panel">
+<div class="panelhead">👤 CURRENT ACCOUNT STATUS</div>
+<div class="acc-grid">
+<div class="acc-row"><span>Account</span><b id="twAccountName">—</b></div>
+<div class="acc-row"><span>Account ID</span><b id="twAccountId">—</b></div>
+<div class="acc-row"><span>Official Sign-in</span><b id="twAccountAuth">—</b></div>
+<div class="acc-row"><span>Browser Profile</span><b id="twAccountBrowser">—</b></div>
+</div>
+</div>
+<div class="panel">
+<div class="panelhead">📋 LISTING COMPLETION STATUS</div>
+<div class="res-list" id="twResults" aria-live="polite"><div class="res-empty">No listing results yet in this run.</div></div>
+</div>
+<div class="panel">
+<div class="panelhead">⏳ PENDING LISTINGS</div>
+<div class="res-list" id="twPendingList" aria-live="polite"><div class="res-empty">No pending listings.</div></div>
+</div>
+<div class="panel">
+<div class="panelhead">⚠ ERRORS</div>
+<div class="res-list" id="twErrors" aria-live="polite"><div class="res-empty">No errors in this run.</div></div>
+</div>
+<div class="message" id="hbMsg">Sign in to Facebook manually inside this browser, then start Auto Listing from the dashboard. The workflow fills the real Facebook Marketplace form, saves a draft and waits for your review and confirmation before anything is published.</div>
+</aside>
+</div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var api=window.hjTask||null;
+  var STATUS_LABEL={idle:'IDLE',running:'RUNNING',paused:'PAUSED',awaiting_confirmation:'AWAITING CONFIRMATION',publishing:'PUBLISHING',completed:'COMPLETED',manual:'MANUAL',error:'ERROR',stopped:'STOPPED'};
+  var HB_STATUS_LABEL={not_started:'NOT STARTED',loading:'LOADING',ready:'READY',sign_in_required:'SIGN IN REQUIRED',blocked:'BLOCKED',error:'ERROR'};
+  var wf=null,browserInfo=null,authInfo=null,pushedState=null,accounts=[],busy=false,refreshing=false;
+  var boundsTimer=0,boundsKey='',tabsSig='',addressFocused=false,lockedAccount='',lastAccount='',authLoaded=false,homeTried=false;
+
+  function el(id){return document.getElementById(id)}
+  function mk(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=String(text);return n}
+  function say(text,kind){var m=el('hbMsg');if(!m)return;m.textContent=String(text||'');m.className='message'+(kind==='err'?' err':kind==='ok'?' ok':kind==='warn'?' warn':'')}
+
+  function call(channel,payload){
+    if(!api||typeof api.invoke!=='function')return Promise.reject(new Error('The Task in Progress bridge is only available in the desktop application.'));
+    return api.invoke(channel,payload||{}).then(function(res){
+      if(!res||res.ok===false){var e=new Error((res&&res.error)||'Operation failed.');e.code=(res&&res.code)||'ERROR';throw e}
+      return res;
+    });
+  }
+
+  function workflowLock(){
+    if(!wf||wf.active!==true)return false;
+    return ['running','paused','awaiting_confirmation','publishing'].indexOf(String(wf.status||''))>=0;
+  }
+  function guarded(){
+    if(!workflowLock())return false;
+    say('Pause or stop the automation before changing the browser page or tabs.','warn');
+    return true;
+  }
+
+  /* ===== Accounts (shared origin IndexedDB written by the dashboard) ===== */
+  function loadAccounts(){
+    return new Promise(function(res){
+      try{
+        if(!window.indexedDB)return res([]);
+        var req=indexedDB.open('hammad_jatt_bot_v41',2);
+        req.onupgradeneeded=function(){};
+        req.onsuccess=function(){
+          var db=req.result;
+          try{
+            if(!db.objectStoreNames.contains('accounts')){db.close();return res([])}
+            var tx=db.transaction('accounts','readonly'),r=tx.objectStore('accounts').getAll();
+            r.onsuccess=function(){db.close();res(Array.isArray(r.result)?r.result:[])};
+            r.onerror=function(){db.close();res([])};
+          }catch(e){try{db.close()}catch(_){}res([])}
+        };
+        req.onerror=function(){res([])};
+      }catch(e){res([])}
+    });
+  }
+
+  function selectedAccountId(){
+    var sel=el('hbAccount');
+    if(sel&&sel.value)return sel.value;
+    var authed=accounts.find(function(a){return a.authStatus==='Authenticated'});
+    if(authed)return authed.id;
+    return accounts.length?accounts[0].id:'';
+  }
+
+  function syncAccounts(){
+    var sel=el('hbAccount');if(!sel)return;
+    var prev=sel.value;
+    sel.innerHTML='';
+    if(!accounts.length){var o=mk('option','','No accounts yet — add one in the dashboard Account List');o.value='';sel.appendChild(o);return}
+    accounts.forEach(function(a){
+      var opt=mk('option','',a.name+' (@'+a.username+') · '+a.id+' — '+(a.authStatus==='Authenticated'?'Authenticated':'Not Authenticated'));
+      opt.value=a.id;sel.appendChild(opt);
+    });
+    var keep='';
+    if(prev&&accounts.some(function(a){return a.id===prev}))keep=prev;
+    else if(lockedAccount&&accounts.some(function(a){return a.id===lockedAccount}))keep=lockedAccount;
+    else if(lastAccount&&accounts.some(function(a){return a.id===lastAccount}))keep=lastAccount;
+    else if(wf&&wf.accountId&&accounts.some(function(a){return a.id===wf.accountId}))keep=wf.accountId;
+    else{var authed=accounts.find(function(a){return a.authStatus==='Authenticated'});keep=(authed||accounts[0]).id}
+    sel.value=keep;
+  }
+
+  function accountStatus(id){
+    if(!authInfo||!Array.isArray(authInfo.accounts))return null;
+    return authInfo.accounts.find(function(a){return a.accountId===id})||null;
+  }
+
+  /* ===== Browser UI ===== */
+  function browserLabel(b){
+    if(!b||!b.status||b.status==='not_started'){
+      return 'Browser: not started. Open Official Facebook Login to sign in manually inside this browser.';
+    }
+    var url=b.url?' ('+b.url+')':'';
+    switch(b.status){
+      case 'loading':return 'Loading page'+url+'…';
+      case 'ready':return 'Connected — live page loaded in the embedded browser for '+(b.accountId||'—')+url;
+      case 'sign_in_required':return 'Sign-in required — complete the official Facebook login manually inside the embedded browser for '+(b.accountId||'—')+url;
+      case 'blocked':return 'Navigation blocked'+(b.error?': '+b.error:'');
+      case 'error':return 'Browser error'+(b.error?': '+b.error:'');
+      default:return String(b.status);
+    }
+  }
+
+  function renderTabs(){
+    var box=el('hbTabs');if(!box)return;
+    var tabs=browserInfo&&Array.isArray(browserInfo.tabs)?browserInfo.tabs:[];
+    var activeId=browserInfo&&browserInfo.activeTabId?String(browserInfo.activeTabId):'';
+    var sig=(workflowLock()?'L':'U')+'|'+activeId+'|'+tabs.map(function(t){return [t.id,t.title||'',t.url||'',t.accountId||'',t.active?'1':'0',t.loading?'1':'0',t.status||''].join('~')}).join('||');
+    if(sig===tabsSig)return;
+    tabsSig=sig;
+    while(box.firstChild)box.removeChild(box.firstChild);
+    if(!tabs.length){
+      var empty=mk('div','hb-tabs-empty','No tabs open yet.');empty.id='hbTabsEmpty';box.appendChild(empty);
+    }else{
+      tabs.forEach(function(t){
+        var tab=mk('div','hb-tab'+(t.active?' active':''));tab.dataset.tabId=t.id;tab.setAttribute('role','tab');tab.setAttribute('aria-selected',t.active?'true':'false');tab.title=(t.title||t.url||'Tab')+' — '+t.accountId;
+        var title=mk('span','hb-tab-title',(t.loading?'… ':'')+((t.title||t.url||'New Tab').slice(0,42)||'New Tab'));
+        var acc=mk('span','hb-tab-account',t.accountId||'');
+        var close=mk('button','hb-tab-close','✕');close.type='button';close.title='Close tab';close.setAttribute('aria-label','Close tab');
+        close.addEventListener('click',function(e){e.stopPropagation();hbCloseTab(t.id)});
+        tab.addEventListener('click',function(){hbActivateTab(t.id)});
+        tab.appendChild(title);tab.appendChild(acc);tab.appendChild(close);box.appendChild(tab);
+      });
+    }
+    var add=mk('button','hb-newtab','+');add.type='button';add.id='hbNewtab';add.title='New tab';add.setAttribute('aria-label','New tab');add.addEventListener('click',hbNewTab);box.appendChild(add);
+  }
+
+  function renderBrowser(){
+    var b=browserInfo;
+    var status=b&&b.status?String(b.status):'not_started';
+    var badge=el('hbStatusBadge');if(badge){badge.textContent=HB_STATUS_LABEL[status]||status.toUpperCase();badge.setAttribute('data-status',status)}
+    var st=el('hbBrowserStatus');if(st)st.textContent=browserLabel(b);
+    var uv=el('hbUrl');if(uv)uv.textContent=b&&b.url?String(b.url):'';
+    var addr=el('hbAddress');if(addr&&document.activeElement!==addr&&!addressFocused){addr.value=b&&b.url?String(b.url):''}
+    var lock=workflowLock();
+    var canNav=!!api&&!lock;
+    var back=el('hbBack');if(back)back.disabled=!canNav||!(b&&b.canGoBack);
+    var fwd=el('hbForward');if(fwd)fwd.disabled=!canNav||!(b&&b.canGoForward);
+    var reload=el('hbReload');if(reload)reload.disabled=!canNav;
+    ['hbHome','hbGo','hbAccount','hbLogin'].forEach(function(id){var node=el(id);if(node)node.disabled=lock});
+    var addrInput=el('hbAddress');if(addrInput)addrInput.disabled=lock;
+    renderTabs();
+    var frame=el('hbViewportFrame');
+    if(frame){
+      if(!api){frame.style.display='flex';frame.textContent='The embedded browser is only available inside the Hammad Jatt Bot desktop application Task in Progress window.'}
+      else if(b&&b.status&&b.status!=='not_started'){frame.style.display='none'}
+      else{frame.style.display='flex';frame.textContent='Opening the Facebook Marketplace page in the embedded browser…'}
+    }
+  }
+
+  function renderWorkflow(){
+    var st=wf?String(wf.status||'idle'):'idle';
+    var active=!!(wf&&wf.active===true);
+    var lock=workflowLock();
+    if(lock&&!lockedAccount){lockedAccount=(wf&&wf.accountId)||selectedAccountId()||'locked'}
+    if(!lock&&lockedAccount){lockedAccount=''}
+    var set=function(id,dis){var node=el(id);if(node)node.disabled=!!dis};
+    set('twPauseBtn',busy||!active||st!=='running');
+    set('twResumeBtn',busy||!active||st!=='paused');
+    set('twStopBtn',busy||!(active&&lock));
+    var pct=Math.max(0,Math.min(100,Number(wf&&wf.progress)||0));
+    var cls=st==='error'?'err':st==='completed'?'ok':(st==='awaiting_confirmation'||st==='paused')?'warn':'';
+    var lbl=el('twProgressLabel');if(lbl)lbl.textContent=((wf&&wf.taskName)||'Auto Listing')+' — '+(STATUS_LABEL[st]||st.toUpperCase());
+    var pc=el('twProgressPct');if(pc)pc.textContent=pct+'%';
+    var track=el('twProgressTrack');if(track){track.setAttribute('aria-valuenow',String(pct));track.className='wf-bar-track'+(cls?' '+cls:'')}
+    var fill=el('twProgressFill');if(fill)fill.style.width=pct+'%';
+    var box=el('hbConfirmBox'),sum=el('hbConfirmSummary');
+    var conf=(wf&&st==='awaiting_confirmation'&&wf.confirmation)?wf.confirmation:null;
+    if(box){box.hidden=!conf;if(conf&&sum){sum.textContent='Listing '+conf.listingNumber+' of '+((wf&&wf.listingTotal)||1)+'\nTitle: '+conf.title+'\nPrice: $'+conf.price+'\nCategory: '+conf.category+'\nCondition: '+conf.condition+'\nLocation: '+conf.location+'\nPictures: '+conf.imagesCount+'\n\nReview it in the browser above, then confirm to publish or decline. Nothing is published until you confirm.'}}
+    var cb=el('hbConfirmBtn');if(cb)cb.disabled=!conf||busy;
+    var db=el('hbDeclineBtn');if(db)db.disabled=!conf||busy;
+  }
+
+  /* ===== Task progress card (same element ids the dashboard test hooks expect) ===== */
+  function wfToTask(w){
+    var map={idle:'idle',running:'running',paused:'paused',awaiting_confirmation:'awaiting_confirmation',publishing:'running',completed:'completed',error:'error',stopped:'stopped'};
+    return {updatedAt:(w&&w.updatedAt)||new Date().toISOString(),task:{active:!!(w&&w.active===true),name:(w&&w.taskName)||'Browser-Connected Listing Workflow',status:map[w&&w.status]||'idle',listingNumber:(w&&w.listingTotal)?((Number(w.listingNumber)||0)+' of '+Number(w.listingTotal)):'',browserStatus:(w&&w.browserStatus)||browserLabel(browserInfo),stage:(w&&w.stage)||'',completed:Number(w&&w.completedTasks)||0,pending:Number(w&&w.pendingTasks)||0,progress:Number(w&&w.progress)||0,detail:(w&&w.detail)||'',error:(w&&w.error)||''}};
+  }
+  function taskDisplayState(){
+    if(wf&&(wf.active===true||(wf.status&&String(wf.status)!=='idle')))return wfToTask(wf);
+    if(pushedState&&pushedState.task&&pushedState.task.active===true)return pushedState;
+    var idle=wfToTask(null);
+    idle.task.listingNumber='—';
+    idle.task.browserStatus=browserLabel(browserInfo);
+    idle.task.stage='Waiting for a listing task — start Auto Listing from the dashboard Statistics section.';
+    idle.task.detail='Sign in manually with Official Facebook Login above, then start the workflow from the dashboard.';
+    return idle;
+  }
+  function renderTaskCard(){
+    var container=el('twTaskContainer');if(!container)return;
+    var state=taskDisplayState();
+    var task=state&&state.task?state.task:null;
+    while(container.firstChild)container.removeChild(container.firstChild);
+    container.removeAttribute('data-status');
+    if(!task)return;
+    var status=String(task.status||'idle');
+    container.setAttribute('data-status',status);
+    var card=mk('div','tw-card');
+    var head=mk('div','tw-card-head');
+    var name=mk('span','tw-name',task.name||'Task');name.id='twTaskName';head.appendChild(name);
+    var badge=mk('span','tw-badge',STATUS_LABEL[status]||status.toUpperCase());badge.id='twTaskStatus';badge.setAttribute('data-status',status);head.appendChild(badge);
+    card.appendChild(head);
+    var grid=mk('div','tw-grid');
+    function row(label,id,value,wide){var r=mk('div','tw-row'+(wide?' tw-wide':''));r.appendChild(mk('span','tw-label',label));var v=mk('span','tw-value',value===''||value===undefined||value===null?'—':value);v.id=id;r.appendChild(v);return r}
+    grid.appendChild(row('Task Status','twTaskStatusValue',STATUS_LABEL[status]||status.toUpperCase()));
+    grid.appendChild(row('Listing Number','twListingNumber',task.listingNumber||''));
+    grid.appendChild(row('Browser Status','twBrowserStatus',task.browserStatus||''));
+    grid.appendChild(row('Workflow Stage','twWorkflowStage',task.stage||''));
+    grid.appendChild(row('Completed Tasks','twCompleted',String(Number(task.completed)||0)));
+    grid.appendChild(row('Pending Tasks','twPending',String(Number(task.pending)||0)));
+    if(task.detail){var dr=mk('div','tw-row tw-wide');dr.appendChild(mk('span','tw-label','Details'));var dv=mk('span','tw-value',task.detail);dv.id='twTaskDetail';dr.appendChild(dv);grid.appendChild(dr)}
+    card.appendChild(grid);
+    if(task.error){var err=mk('div','tw-error',task.error);err.id='twTaskError';err.setAttribute('role','alert');card.appendChild(err)}
+    container.appendChild(card);
+  }
+
+  /* ===== Account status panel ===== */
+  function renderAccount(){
+    var activeWf=!!(wf&&wf.active===true);
+    var id=activeWf&&wf.accountId?wf.accountId:(selectedAccountId()||'');
+    var rec=accounts.find(function(a){return a.id===id})||null;
+    var backend=accountStatus(id);
+    var nameEl=el('twAccountName'),idEl=el('twAccountId'),authEl=el('twAccountAuth'),brEl=el('twAccountBrowser');
+    if(nameEl)nameEl.textContent=(activeWf&&wf.accountName&&wf.accountId===id)?wf.accountName:(rec?rec.name+' (@'+rec.username+')':(id||'No account selected'));
+    if(idEl)idEl.textContent=id||'—';
+    var authed=!!(backend&&backend.status==='Authenticated');
+    if(!id)authEl.textContent='—';
+    else if(backend)authEl.textContent=authed?'Authenticated':'Not Authenticated';
+    else authEl.textContent=rec&&rec.authStatus==='Authenticated'?'Authenticated':'Not Authenticated';
+    if(brEl)brEl.textContent=(browserInfo&&browserInfo.accountId)?browserInfo.accountId:(id?('profile for '+id):'not started');
+  }
+
+  /* ===== Listing completion status / results ===== */
+  function renderResults(){
+    var box=el('twResults');if(!box)return;
+    while(box.firstChild)box.removeChild(box.firstChild);
+    var results=(wf&&Array.isArray(wf.results))?wf.results:[];
+    if(!results.length){
+      box.appendChild(mk('div','res-empty','No listing results yet in this run.'));
+      return;
+    }
+    results.forEach(function(r){
+      var status=String(r.status||'');
+      var cls=status==='published'?'ok':status==='failed'?'err':'warn';
+      var prefix=status==='published'?'✓ Published':status==='failed'?'✗ Failed':status==='declined'?'⊘ Declined':'• '+(status||'Recorded');
+      var item=mk('div','res-item '+cls);
+      var label=mk('b','',prefix+' #'+(r.listingNumber||'?')+' — '+(r.title||'Listing'));
+      item.appendChild(label);
+      if(r.message)item.appendChild(mk('span','',' — '+r.message));
+      if(r.url){var u=mk('span','res-url',String(r.url));item.appendChild(u)}
+      box.appendChild(item);
+    });
+    if(wf&&wf.lastPublished&&wf.lastPublished.url){
+      var last=mk('div','res-item ok');
+      last.appendChild(mk('b','','Last published listing'));
+      last.appendChild(mk('span','',' — '+(wf.lastPublished.title||'')+' '+(wf.lastPublished.message?'('+wf.lastPublished.message+')':'')));
+      last.appendChild(mk('span','res-url',String(wf.lastPublished.url)));
+      box.appendChild(last);
+    }
+  }
+
+  /* ===== Pending listings and errors ===== */
+  function renderPending(){
+    var box=el('twPendingList');if(!box)return;
+    while(box.firstChild)box.removeChild(box.firstChild);
+    var st=wf?String(wf.status||'idle'):'idle';
+    var active=!!(wf&&wf.active===true);
+    if(!wf||(!active&&st==='idle')){
+      box.appendChild(mk('div','res-empty','No pending listings. Start Auto Listing from the dashboard.'));
+      return;
+    }
+    var total=Number(wf.listingTotal)||0;
+    var done=Number(wf.completedTasks)||0;
+    var remaining=Math.max(0,total-done);
+    var cur=wf.currentListing&&typeof wf.currentListing==='object'?wf.currentListing:null;
+    if(cur){
+      var item=mk('div','res-item warn');
+      var title='Pending #'+(cur.listingNumber||wf.listingNumber||'?')+' — '+(cur.title||'Listing');
+      item.appendChild(mk('b','',title));
+      var parts=[];
+      if(cur.price)parts.push('$'+String(cur.price).replace(/^\$\s*/,''));
+      if(cur.category)parts.push(String(cur.category));
+      if(cur.condition)parts.push(String(cur.condition));
+      if(cur.location)parts.push(String(cur.location));
+      if(cur.imagesCount!==undefined)parts.push(String(Number(cur.imagesCount)||0)+' image(s)');
+      if(parts.length)item.appendChild(mk('span','',' — '+parts.join(' · ')));
+      var line=st==='awaiting_confirmation'?'Waiting for your confirmation before publishing.':st==='paused'?'Paused — resume the workflow to continue this listing.':st==='publishing'?'Publishing after your confirmation — waiting for Facebook to confirm.':st==='running'?'In progress in the embedded browser.':st==='stopped'?'Stopped — this listing was not published.':st==='error'?'Stopped by an error — review the Errors panel.':'Pending.';
+      item.appendChild(mk('span','',' · '+line));
+      box.appendChild(item);
+    }else if(remaining>0||active){
+      var info=mk('div','res-item warn');
+      info.appendChild(mk('b','',remaining>0?(remaining+' listing'+(remaining===1?'':'s')+' pending in this run'):'Workflow active'));
+      info.appendChild(mk('span','',' · '+String(wf.stage||wf.detail||'Waiting for the next listing step.')));
+      box.appendChild(info);
+    }
+    if(total>0){
+      var count=mk('div','res-item');
+      count.appendChild(mk('b','','Run progress'));
+      count.appendChild(mk('span','',' — '+done+' of '+total+' listing task(s) completed · '+remaining+' pending/remaining · '+(Number(wf.progress)||0)+'% complete.'));
+      box.appendChild(count);
+    }else if(!box.firstChild){
+      box.appendChild(mk('div','res-empty','No pending listings.'));
+    }
+  }
+  function renderErrors(){
+    var box=el('twErrors');if(!box)return;
+    while(box.firstChild)box.removeChild(box.firstChild);
+    var list=[];
+    if(wf&&wf.error)list.push({title:'Workflow error',message:String(wf.error)});
+    var results=(wf&&Array.isArray(wf.results))?wf.results:[];
+    results.forEach(function(r){
+      if(r&&String(r.status||'')==='failed')list.push({title:'Listing #'+(r.listingNumber||'?')+' — '+(r.title||'Listing'),message:String(r.message||'Failed')});
+    });
+    if(pushedState&&pushedState.task&&pushedState.task.error&&!(wf&&wf.error)){
+      var pe=String(pushedState.task.error);
+      if(!list.some(function(x){return x.message===pe}))list.push({title:String(pushedState.task.name||'Task error'),message:pe});
+    }
+    if(!list.length){
+      box.appendChild(mk('div','res-empty','No errors in this run.'));
+      return;
+    }
+    list.forEach(function(e){
+      var item=mk('div','res-item err');
+      item.appendChild(mk('b','',e.title));
+      if(e.message)item.appendChild(mk('span','',' — '+e.message));
+      box.appendChild(item);
+    });
+  }
+
+  function renderAll(){syncAccounts();renderBrowser();renderWorkflow();renderTaskCard();renderAccount();renderResults();renderPending();renderErrors();queueBounds()}
+
+  /* ===== Bounds of the embedded WebContentsView ===== */
+  function boundsRect(){
+    var vp=el('hbViewport');if(!vp||!api)return {x:0,y:0,width:0,height:0};
+    var r=vp.getBoundingClientRect();
+    var vw=window.innerWidth||document.documentElement.clientWidth||0;
+    var vh=window.innerHeight||document.documentElement.clientHeight||0;
+    var left=Math.max(0,Math.ceil(r.left)),top=Math.max(0,Math.ceil(r.top));
+    var right=Math.min(vw,Math.floor(r.right)),bottom=Math.min(vh,Math.floor(r.bottom));
+    var width=Math.max(0,right-left),height=Math.max(0,bottom-top);
+    if(width<40||height<40)return {x:0,y:0,width:0,height:0};
+    return {x:left,y:top,width:width,height:height};
+  }
+  function pushBounds(force){
+    if(!api)return;
+    var b=boundsRect();
+    var key=b.x+','+b.y+','+b.width+','+b.height;
+    if(!force&&key===boundsKey)return;
+    boundsKey=key;
+    call('browser.layout',{x:b.x,y:b.y,width:b.width,height:b.height}).catch(function(){});
+  }
+  function queueBounds(){
+    if(boundsTimer)return;
+    boundsTimer=window.setTimeout(function(){boundsTimer=0;pushBounds(false)},60);
+  }
+
+  /* ===== Browser actions ===== */
+  function browserCall(op,payload,okMsg){
+    return call(op,payload||{}).then(function(r){
+      if(r&&r.browser){browserInfo=r.browser;renderBrowser();renderWorkflow();renderAccount();pushBounds(true)}
+      if(okMsg)say(okMsg,'');
+      return r&&r.browser?r.browser:null;
+    }).catch(function(e){say((e&&e.message)||'Browser action failed.','err');return null});
+  }
+  function hbBack(){if(guarded())return;browserCall('browser.back',{})}
+  function hbForward(){if(guarded())return;browserCall('browser.forward',{})}
+  function hbReload(){if(guarded())return;browserCall('browser.reload',{},'Page refreshed inside the embedded browser.')}
+  function hbHome(){if(guarded())return;browserCall('browser.home',{accountId:selectedAccountId()||'default'},'Opened the Facebook home page inside the embedded browser.')}
+  function hbGo(){
+    if(guarded())return;
+    var input=el('hbAddress');var raw=input?String(input.value||'').trim():'';
+    if(!raw){say('Enter a Facebook address in the address bar first.','err');return}
+    browserCall('browser.navigate',{url:raw}).then(function(b){if(b)say('Opened the address inside the embedded browser.','')});
+  }
+  function hbNewTab(){if(guarded())return;browserCall('browser.newTab',{accountId:selectedAccountId()||'default'},'New browser tab opened.')}
+  function hbActivateTab(id){if(guarded())return;browserCall('browser.activateTab',{tabId:id})}
+  function hbCloseTab(id){if(guarded())return;browserCall('browser.closeTab',{tabId:id})}
+  function hbLogin(){
+    if(guarded())return;
+    var acct=selectedAccountId();
+    if(!acct){say('Add an account in the dashboard Account List first, then sign in to Facebook manually here.','err');return}
+    browserCall('browser.openLogin',{accountId:acct}).then(function(b){if(b)say('Opened the official Facebook login page inside the embedded browser for '+acct+'. Sign in manually here — the dashboard never sees or stores your password, cookies or session tokens.','ok')});
+  }
+  function hbAccountChanged(){
+    var sel=el('hbAccount');
+    if(workflowLock()){
+      if(sel&&lockedAccount&&sel.value!==lockedAccount)sel.value=lockedAccount;
+      say('Pause or stop the automation before switching the browser profile.','warn');return;
+    }
+    var acct=selectedAccountId();if(!acct)return;
+    lastAccount=acct;
+    browserCall('browser.home',{accountId:acct},'Switched the embedded browser to the persistent local profile for '+acct+'.');
+  }
+
+  /* ===== Workflow actions ===== */
+  function wfAction(op,okMsg){
+    if(busy)return;
+    busy=true;renderWorkflow();
+    call(op,{}).then(function(r){
+      if(r&&r.workflow)wf=r.workflow;
+      busy=false;renderAll();
+      if(okMsg)say(okMsg,'');
+      refresh();
+    }).catch(function(e){
+      busy=false;renderAll();
+      say((e&&e.message)||'Action failed.','err');
+    });
+  }
+  function twPause(){wfAction('workflow.pause','Automation paused.')}
+  function twResume(){wfAction('workflow.resume','Automation resumed.')}
+  function twStop(){wfAction('workflow.stop','Stopping automation…')}
+  function twConfirmPublish(){
+    var conf=wf&&wf.confirmation?wf.confirmation:null;
+    if(!conf){say('There is no listing waiting for your confirmation.','err');return}
+    if(typeof window.confirm==='function'&&!window.confirm('Publish "'+conf.title+'" on Facebook Marketplace now?\n\nOnly confirm after you reviewed the listing in the embedded browser.'))return;
+    busy=true;renderWorkflow();
+    call('workflow.confirmPublish',{confirmationToken:conf.token}).then(function(r){
+      if(r&&r.workflow)wf=r.workflow;
+      busy=false;renderAll();
+      say('Publishing confirmed — waiting for Facebook to confirm the listing was published.','ok');
+      refresh();
+    }).catch(function(e){busy=false;renderAll();say('Could not confirm publishing: '+((e&&e.message)||'backend error'),'err')});
+  }
+  function twDeclinePublish(){
+    var conf=wf&&wf.confirmation?wf.confirmation:null;
+    if(!conf){say('There is no listing waiting for your confirmation.','err');return}
+    busy=true;renderWorkflow();
+    call('workflow.declinePublish',{confirmationToken:conf.token}).then(function(r){
+      if(r&&r.workflow)wf=r.workflow;
+      busy=false;renderAll();
+      say('Publishing declined — nothing was published.','warn');
+      refresh();
+    }).catch(function(e){busy=false;renderAll();say('Could not decline publishing: '+((e&&e.message)||'backend error'),'err')});
+  }
+
+  /* ===== Polling ===== */
+  function refresh(){
+    if(!api||refreshing)return Promise.resolve();
+    refreshing=true;
+    return Promise.all([
+      call('workflow.status',{}).catch(function(){return null}),
+      call('browser.status',{}).catch(function(){return null}),
+      call('auth.status',{}).catch(function(){return null})
+    ]).then(function(res){
+      if(res[0]&&res[0].workflow)wf=res[0].workflow;
+      if(res[0]&&res[0].browser)browserInfo=res[0].browser;
+      if(res[1]&&res[1].browser)browserInfo=res[1].browser;
+      if(res[2])authInfo=res[2];
+      if(authInfo&&!authLoaded){authLoaded=true;loadAccounts().then(function(list){accounts=list;renderAll();maybeInitialHome()})}
+      renderAll();
+      refreshing=false;
+    }).catch(function(){refreshing=false});
+  }
+
+  function maybeInitialHome(){
+    if(homeTried)return;homeTried=true;
+    var hasTabs=!!(browserInfo&&Array.isArray(browserInfo.tabs)&&browserInfo.tabs.length>0);
+    var wfActive=!!(wf&&wf.active===true&&['running','paused','awaiting_confirmation','publishing'].indexOf(String(wf.status||''))>=0);
+    if(hasTabs||wfActive)return;
+    var acct=(wf&&wf.active&&wf.accountId)?wf.accountId:(selectedAccountId()||'default');
+    lastAccount=acct;
+    call('browser.home',{accountId:acct}).then(function(r){
+      if(r&&r.browser){browserInfo=r.browser;renderAll();pushBounds(true)}
+    }).catch(function(e){
+      say('The embedded browser could not start: '+((e&&e.message)||'unknown error'),'err');
+      renderBrowser();
+    });
+  }
+
+  window.closeWin=function(){try{if(api&&typeof api.close==='function')api.close()}catch(e){}try{window.close()}catch(e){}};
+  window.minWin=function(){try{if(api&&typeof api.minimize==='function')api.minimize()}catch(e){}};
+  window.hbBack=hbBack;window.hbForward=hbForward;window.hbReload=hbReload;window.hbHome=hbHome;window.hbGo=hbGo;
+  window.hbNewTab=hbNewTab;window.hbActivateTab=hbActivateTab;window.hbCloseTab=hbCloseTab;window.hbLogin=hbLogin;window.hbAccountChanged=hbAccountChanged;
+  window.twPause=twPause;window.twResume=twResume;window.twStop=twStop;window.twConfirmPublish=twConfirmPublish;window.twDeclinePublish=twDeclinePublish;
+
+  if(!api){
+    say('The Task in Progress bridge is only available inside the Hammad Jatt Bot desktop application.','err');
+    renderAll();
+    return;
+  }
+  if(typeof api.onState==='function'){api.onState(function(state){pushedState=state||null;renderTaskCard()})}
+  if(typeof api.getState==='function'){
+    try{api.getState().then(function(res){if(res&&res.ok){pushedState=res.state||null;renderTaskCard()}}).catch(function(){})}catch(e){}
+  }
+  var addr=el('hbAddress');
+  if(addr){addr.addEventListener('focus',function(){addressFocused=true});addr.addEventListener('blur',function(){addressFocused=false;renderBrowser()})}
+  window.addEventListener('resize',function(){pushBounds(false)});
+  if(window.ResizeObserver){try{var ro=new ResizeObserver(function(){queueBounds()});var vp=el('hbViewport');if(vp)ro.observe(vp);var side=document.querySelector('.side');if(side)ro.observe(side)}catch(e){}}
+  renderAll();
+  refresh();
+  setInterval(refresh,700);
+})();
+</script>
+</body>
+</html>

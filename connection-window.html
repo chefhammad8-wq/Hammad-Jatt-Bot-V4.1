@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'">
+<title>Account Connection</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#020b1a;color:#d8f1ff;overflow:hidden}
+.win{display:flex;flex-direction:column;height:100%;border:1px solid #0a3c5c;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 20% 0%,#062743 0%,#020b1a 55%)}
+.titlebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;background:linear-gradient(90deg,#04182d,#062b47);border-bottom:1px solid #0a3c5c;-webkit-app-region:drag;user-select:none;flex:0 0 auto}
+.tb-left{display:flex;align-items:center;gap:8px;font-weight:900;font-size:13px;letter-spacing:.4px;color:#8fe6ff}
+.tb-bolt{color:#39d7ff}
+.tb-sub{color:#6fb4d6;font-weight:700;font-size:11.5px}
+.tb-controls{display:flex;gap:6px;-webkit-app-region:no-drag}
+.tb-controls button{width:32px;height:26px;border-radius:7px;border:1px solid #0f527a;background:#03172a;color:#bcecff;font-weight:900;cursor:pointer;line-height:1}
+.tb-controls button:hover{border-color:#39d7ff;color:#fff}
+.cw-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.cw-intro{font-size:12.5px;line-height:1.55;color:#bcecff;font-weight:700;padding:9px 11px;border:1px solid #0a5d8f;border-radius:11px;background:linear-gradient(140deg,#062d52,#04162c 55%,#03101f)}
+.cw-intro b{color:#19e8ff}
+.panel{border:1px solid #0a5d8f;border-radius:12px;padding:10px 12px;background:linear-gradient(140deg,#062d52,#04162c 55%,#03101f);box-shadow:0 0 10px #00cfff33,inset 0 0 16px #00cfff10;flex:0 0 auto}
+.panelhead{color:#19e8ff;font-size:14px;font-weight:900;letter-spacing:.5px;margin-bottom:8px;text-shadow:0 0 8px #00eaff55}
+.message{padding:8px 10px;border-radius:10px;background:#0b1e38;border:1px solid #1a4d75;color:#c9ecff;font-size:12.5px;font-weight:700;line-height:1.45;min-height:34px;word-break:break-word}
+.message.err{background:#2c0a15;border-color:#c02a4b;color:#ffc2d6}
+.message.ok{background:#04231a;border-color:#00a55c;color:#8fffc4}
+.message.warn{background:#2b1d03;border-color:#a06a00;color:#ffd76a}
+.cw-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+.cw-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cw-field label{font-size:10px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:#7fb7d6}
+.cw-field input,.cw-field textarea{width:100%;border:1px solid #0f527a;border-radius:9px;background:#020f1e;color:#e9fbff;font-size:13px;font-family:inherit;padding:9px 10px}
+.cw-field input:focus,.cw-field textarea:focus{outline:none;border-color:#10a7e8}
+.cw-field textarea{min-height:74px;resize:vertical}
+.cw-btn{height:36px;padding:0 13px;border-radius:10px;border:2px solid #1a8fd0;background:#06213c;color:#eafaff;font-size:12.5px;font-weight:900;cursor:pointer;font-family:inherit;white-space:nowrap}
+.cw-btn.blue{background:linear-gradient(180deg,#1c9dff,#0666e0);border-color:#7fd4ff;color:#fff;box-shadow:0 0 12px #0d8cff77}
+.cw-btn.green{background:#00351b;border-color:#00ef62;color:#6dffb0}
+.cw-btn.gray{background:#0a1622;border-color:#2d4a5c;color:#c3d3df}
+.cw-btn.danger{background:#2c0a15;border-color:#c02a4b;color:#ffc2d6}
+.cw-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.cw-btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cw-rows{display:flex;flex-direction:column;gap:8px}
+.cw-card{border:1px solid #0f3852;border-radius:11px;background:#031324;padding:10px 11px}
+.cw-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid #103a55}
+.cw-card-name{font-size:13.5px;font-weight:900;color:#e9fbff;word-break:break-word}
+.cw-card-id{font-size:11px;font-weight:800;color:#6fb4d6}
+.cw-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:8px}
+.cw-row{display:flex;flex-direction:column;gap:3px;padding:7px 9px;border:1px solid #0f3852;border-radius:9px;background:#02101f;min-width:0}
+.cw-row span{font-size:10px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:#7fb7d6}
+.cw-row b{font-size:12px;color:#e9fbff;word-break:break-word}
+.cw-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;border:1px solid #2d7ea8;color:#9fdcff;background:#02101f;white-space:nowrap}
+.cw-badge.ok{border-color:#00a55c;color:#6dffb0;background:#04231a}
+.cw-badge.no{border-color:#5b6c7a;color:#c3d3df;background:#0a1622}
+.cw-badge.note{border-color:#a06a00;color:#ffd76a;background:#2b1d03}
+.cw-empty{font-size:12px;color:#7faac4;font-weight:700;padding:4px 2px}
+.cw-cookies{border:1px dashed #7a5a12;border-radius:12px;padding:11px 12px;background:linear-gradient(140deg,#1b1605,#071426 60%,#03101f);flex:0 0 auto}
+.cw-cookies .panelhead{color:#ffd76a;text-shadow:none;margin-bottom:6px}
+.cw-cookie-note{font-size:12px;line-height:1.55;color:#ffe9b0;font-weight:700;margin-bottom:9px}
+.cw-cookie-note b{color:#ffd76a}
+.cw-foot{font-size:11.5px;line-height:1.5;color:#7fb7d6;font-weight:700;text-align:center;flex:0 0 auto;padding-bottom:2px}
+@media(max-width:720px){.cw-grid{grid-template-columns:1fr}.cw-meta{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="titlebar">
+    <div class="tb-left"><span class="tb-bolt">⚡</span><span>HAMMAD JATT BOT V4.1</span><span class="tb-sub">— ACCOUNT CONNECTION</span></div>
+    <div class="tb-controls">
+      <button id="cwMinBtn" type="button" title="Minimize" aria-label="Minimize">–</button>
+      <button id="cwCloseBtn" type="button" title="Close" aria-label="Close">×</button>
+    </div>
+  </div>
+  <div class="cw-body">
+    <div class="cw-intro">
+      Connect accounts with <b>official Facebook Login (OAuth)</b>. Sign-in opens in your system browser; the access token is stored encrypted on this PC by the local backend and is never displayed here. This window only manages connection metadata — <b>Cookie Status always stays “Not Stored”</b>.
+    </div>
+    <div id="cwServerStatus" class="message">Checking official sign-in configuration…</div>
+    <div id="cwMsg" class="message">Ready. Add an account or choose an existing account to connect with Official Facebook Login.</div>
+
+    <div class="panel">
+      <div class="panelhead">➕ ADD ACCOUNT TO CONNECT</div>
+      <div class="cw-grid">
+        <div class="cw-field"><label for="cwName">Account Name</label><input id="cwName" type="text" maxlength="60" placeholder="e.g. Main Facebook Account" autocomplete="off"></div>
+        <div class="cw-field"><label for="cwUsername">Facebook Username (optional)</label><input id="cwUsername" type="text" maxlength="64" placeholder="e.g. profile.name" autocomplete="off"></div>
+        <button id="cwAddBtn" class="cw-btn blue" type="button">Add Account</button>
+      </div>
+      <div class="cw-btnrow">
+        <button id="cwCancelAuth" class="cw-btn danger" type="button" disabled>Cancel Sign-In</button>
+        <button id="cwRefreshBtn" class="cw-btn gray" type="button">Refresh Status</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panelhead">🔐 ACCOUNT CONNECTIONS</div>
+      <div id="cwRows" class="cw-rows"><div class="cw-empty">No account metadata yet. Add an account above to begin.</div></div>
+    </div>
+
+    <div id="cwImportCookies" class="cw-cookies">
+      <div class="panelhead">🍪 IMPORT COOKIES — SUPPORTED SECURE INTEGRATIONS (OPTIONAL)</div>
+      <div class="cw-cookie-note">
+        This section is kept separate at the bottom for supported secure integrations only. Enter <b>account metadata lines</b> in the form <b>Account Name | Username</b> (one per line).
+        Raw cookies, session tokens, passwords, OTPs and cookie strings (<b>c_user=…; xs=…</b> etc.) are <b>rejected and never stored</b>.
+        This app does not bypass authentication or reuse unauthorized session cookies — use Official Facebook Login above to connect an account.
+      </div>
+      <div class="cw-field"><label for="cwImportText">Account metadata lines (Name | Username)</label><textarea id="cwImportText" placeholder="Main Account | profile.name" spellcheck="false"></textarea></div>
+      <div class="cw-btnrow"><button id="cwImportBtn" class="cw-btn" type="button">Add Metadata Records</button></div>
+      <div id="cwImportMsg" class="message" style="margin-top:8px">Nothing stored yet. Cookie Status remains “Not Stored”.</div>
+    </div>
+
+    <div class="cw-foot">Secured with the official Facebook Login OAuth flow. No cookies, session tokens or passwords are imported, accepted or stored by this app.</div>
+  </div>
+</div>
+<script>
+(function(){
+'use strict';
+var api=window.hjConnection||null;
+var DB_NAME='hammad_jatt_bot_v41',DB_VER=2,STORE='accounts',LS_KEY='hjbot_v41_accounts';
+var COOKIE_STATUS='Not Stored',AUTH_NONE='Not Authenticated',AUTH_YES='Authenticated';
+var CK_COOKIE_RE=/(^|[;\s"'])(c_user|xs|datr|fr|sb|presence|spin|m_pub|act|wd|dpr|locale)\s*[=:]|;\s*[\w.-]+\s*=|"(cookies|session|sessionid|token|xs|c_user)"\s*:/i;
+var NAME_RE=/^[^=;]{1,60}$/,USER_RE=/^[A-Za-z0-9._@-]{2,64}$/;
+var accounts=[],dbPromise=null,useLs=false,busy=false,flow=null,highlightId='';
+
+function el(id){return document.getElementById(id)}
+function say(id,text,kind){var b=el(id);if(!b)return;b.textContent=text;b.className='message'+(kind?' '+kind:'')}
+function clean(v,max){return String(v===undefined||v===null?'':v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,' ').trim().slice(0,max)}
+function escapeHtml(v){return String(v===undefined||v===null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function fmt(iso){if(!iso)return '—';var d=new Date(iso);return isNaN(d.getTime())?'—':d.toLocaleString()}
+function newId(){var max=1000;accounts.forEach(function(a){var m=/^ACC-(\d+)$/.exec(a.id||'');if(m){var n=Number(m[1]);if(n>max)max=n}});return 'ACC-'+(max+1)}
+
+function openDb(){
+  if(dbPromise)return dbPromise;
+  dbPromise=new Promise(function(resolve){try{
+    if(!window.indexedDB)throw new Error('no idb');
+    var req=indexedDB.open(DB_NAME,DB_VER);
+    req.onupgradeneeded=function(){var db=req.result;if(!db.objectStoreNames.contains('services'))db.createObjectStore('services',{keyPath:'id'});if(!db.objectStoreNames.contains('accounts'))db.createObjectStore('accounts',{keyPath:'id'})};
+    req.onsuccess=function(){resolve(req.result)};
+    req.onerror=function(){useLs=true;resolve(null)};
+    req.onblocked=function(){useLs=true;resolve(null)};
+  }catch(e){useLs=true;resolve(null)}});
+  return dbPromise;
+}
+async function allAccounts(){
+  try{var db=await openDb();if(db){return await new Promise(function(resolve,reject){var tx=db.transaction(STORE,'readonly'),r=tx.objectStore(STORE).getAll();r.onsuccess=function(){resolve(Array.isArray(r.result)?r.result:[])};r.onerror=function(){reject(r.error)}})}}
+  catch(e){useLs=true}
+  try{var raw=JSON.parse(localStorage.getItem(LS_KEY)||'[]');return Array.isArray(raw)?raw:[]}catch(e){return[]}
+}
+async function putAccount(rec){
+  try{var db=await openDb();if(db&&!useLs){await new Promise(function(resolve,reject){var tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(rec);tx.oncomplete=function(){resolve()};tx.onerror=function(){reject(tx.error)};tx.onabort=function(){reject(tx.error)}});return}}
+  catch(e){useLs=true}
+  var list=[];try{list=JSON.parse(localStorage.getItem(LS_KEY)||'[]');if(!Array.isArray(list))list=[]}catch(e){list=[]}
+  var found=false;list=list.map(function(x){if(x&&x.id===rec.id){found=true;return rec}return x});if(!found)list.push(rec);
+  localStorage.setItem(LS_KEY,JSON.stringify(list));
+}
+function makeRecord(id,name,username,now){return{id:id,name:name,username:username||'',cookieStatus:COOKIE_STATUS,authStatus:AUTH_NONE,importDate:now,lastChecked:now,updatedAt:now}}
+
+async function load(){
+  accounts=(await allAccounts()).filter(function(a){return a&&typeof a==='object'&&a.id}).map(function(a){return{
+    id:String(a.id),name:clean(a.name,60)||String(a.id),username:clean(a.username,64),
+    cookieStatus:COOKIE_STATUS,authStatus:a.authStatus===AUTH_YES?AUTH_YES:AUTH_NONE,
+    importDate:a.importDate||null,lastChecked:a.lastChecked||null,updatedAt:a.updatedAt||null
+  }});
+  accounts.sort(function(a,b){var x=/^ACC-(\d+)$/.exec(a.id),y=/^ACC-(\d+)$/.exec(b.id);if(x&&y)return Number(x[1])-Number(y[1]);return a.id.localeCompare(b.id)});
+  render();
+}
+
+function render(){
+  var box=el('cwRows');if(!box)return;
+  if(!accounts.length){box.innerHTML='<div class="cw-empty">No account metadata yet. Add an account above to begin.</div>';return}
+  box.innerHTML=accounts.map(function(a){
+    var connected=a.authStatus===AUTH_YES;
+    var hl=highlightId&&highlightId===a.id;
+    return '<div class="cw-card" data-account="'+escapeHtml(a.id)+'"'+(hl?' style="border-color:#10a7e8"':'')+'>'+
+      '<div class="cw-card-head"><div><span class="cw-card-name">'+escapeHtml(a.name)+'</span> <span class="cw-card-id">('+escapeHtml(a.id)+')</span></div>'+
+      '<span class="cw-badge '+(connected?'ok':'no')+'">'+(connected?AUTH_YES:AUTH_NONE)+'</span></div>'+
+      '<div class="cw-meta">'+
+        '<div class="cw-row"><span>Account ID</span><b>'+escapeHtml(a.id)+'</b></div>'+
+        '<div class="cw-row"><span>Username</span><b>'+escapeHtml(a.username||'—')+'</b></div>'+
+        '<div class="cw-row"><span>Cookie Status</span><b><span class="cw-badge note">'+COOKIE_STATUS+'</span></b></div>'+
+        '<div class="cw-row"><span>Official Sign-In</span><b>'+escapeHtml(a.authStatus)+'</b></div>'+
+        '<div class="cw-row"><span>Last Checked</span><b>'+escapeHtml(fmt(a.lastChecked))+'</b></div>'+
+        '<div class="cw-row"><span>Updated</span><b>'+escapeHtml(fmt(a.updatedAt))+'</b></div>'+
+      '</div>'+
+      '<div class="cw-btnrow">'+
+        '<button class="cw-btn '+(connected?'gray':'green')+'" type="button" data-cw-action="connect" data-id="'+escapeHtml(a.id)+'"'+(busy?' disabled':'')+'>'+'Official Facebook Login'+(connected?' (Reconnect)':'')+'</button>'+
+        '<button class="cw-btn" type="button" data-cw-action="check" data-id="'+escapeHtml(a.id)+'"'+(busy?' disabled':'')+'>Refresh Status</button>'+
+        (connected?'<button class="cw-btn danger" type="button" data-cw-action="disconnect" data-id="'+escapeHtml(a.id)+'"'+(busy?' disabled':'')+'>Disconnect</button>':'')+
+      '</div></div>';
+  }).join('');
+}
+
+function setBusy(b){busy=!!b;var cancel=el('cwCancelAuth');if(cancel)cancel.disabled=!busy;render()}
+
+function call(op,payload){
+  if(!api||typeof api.invoke!=='function')return Promise.reject(new Error('The Account Connection window is only available inside the HAMMAD JATT BOT desktop application.'));
+  return api.invoke(op,payload||{}).then(function(res){
+    if(!res||res.ok===false){var e=new Error((res&&res.error)||'Operation failed.');e.code=res&&res.code;e.statusCode=res&&res.statusCode;throw e}
+    return res;
+  });
+}
+function errText(e){return (e&&e.message)?e.message:'Unexpected error.'}
+
+async function addAccount(){
+  if(busy)return;
+  var nameRaw=el('cwName').value,userRaw=el('cwUsername').value;
+  var name=clean(nameRaw,60),username=clean(userRaw,64);
+  if(!name){say('cwMsg','Enter an account name (1–60 characters).','err');return}
+  if(/[=;]/.test(nameRaw)||CK_COOKIE_RE.test(nameRaw)||/[=;]/.test(userRaw)||CK_COOKIE_RE.test(userRaw)){say('cwMsg','Raw cookie, session or token data was rejected and not stored. Enter only an account name and optional username — never cookies, passwords or tokens.','err');return}
+  if(username&&!USER_RE.test(username)){say('cwMsg','Username may use 2–64 letters, numbers, dots, underscores, @ or hyphens.','err');return}
+  if(accounts.some(function(a){return a.name.toLowerCase()===name.toLowerCase()})){say('cwMsg','An account named “'+name+'” already exists in the list.','err');return}
+  var now=new Date().toISOString(),rec=makeRecord(newId(),name,username,now);
+  try{await putAccount(rec)}catch(e){say('cwMsg','Could not save the account metadata: '+errText(e),'err');return}
+  el('cwName').value='';el('cwUsername').value='';
+  await load();say('cwMsg','Account '+rec.id+' ('+rec.name+') added. Click Official Facebook Login to connect it through the official sign-in flow.','ok');
+}
+
+async function refreshServer(){
+  var box=el('cwServerStatus');if(!box)return null;
+  if(!api){box.textContent='This window is only available inside the HAMMAD JATT BOT desktop application.';box.className='message err';return null}
+  try{
+    var st=await call('auth.status',{});
+    if(st.configured){box.textContent='Official Facebook sign-in is ready ('+(st.redirectUri||'OAuth callback')+'). Sign-in opens in your system browser through Facebook’s official login page.';box.className='message ok'}
+    else{
+      var labels={appId:'App ID',appSecret:'App Secret',redirectUri:'Redirect URI',graphVersion:'Graph API version'};
+      var miss=(Array.isArray(st.missing)?st.missing:[]).map(function(m){return labels[m]||m}).join(', ');
+      var extra=(Array.isArray(st.issues)&&st.issues.length)?' '+st.issues.join(' '):'';
+      box.textContent='Official sign-in is not configured on this PC. Add Meta app credentials to '+((st.setupFile)||'auth/facebook.json in the app data folder')+' and restart.'+(miss?' Missing: '+miss+'.':'')+extra;
+      box.className='message err';
+    }
+    return st;
+  }catch(e){box.textContent='Could not read official sign-in status: '+errText(e);box.className='message err';return null}
+}
+
+async function syncFromBackend(silent){
+  var st=await refreshServer();
+  if(!st)return;
+  var list=Array.isArray(st.accounts)?st.accounts:[];var changed=false,now=new Date().toISOString();
+  for(var i=0;i<accounts.length;i++){
+    var a=accounts[i],b=list.find(function(x){return x&&x.accountId===a.id});
+    var shouldBe=!!(b&&b.status==='Authenticated');
+    if(shouldBe!==(a.authStatus===AUTH_YES)){a.authStatus=shouldBe?AUTH_YES:AUTH_NONE;a.lastChecked=b&&b.lastCheckedAt?b.lastCheckedAt:now;a.updatedAt=now;try{await putAccount(Object.assign({},a,{cookieStatus:COOKIE_STATUS}))}catch(e){}changed=true}
+  }
+  if(changed)await load();
+  if(!silent){
+    var conn=accounts.filter(function(a){return a.authStatus===AUTH_YES}).length;
+    say('cwMsg','Status refreshed. '+accounts.length+' account(s) in list, '+conn+' connected with official sign-in. Cookie Status remains “'+COOKIE_STATUS+'”.',conn?'ok':'');
+  }
+}
+
+function stopFlow(){if(flow){try{clearInterval(flow.timer)}catch(e){}flow=null}setBusy(false)}
+
+async function startOfficialLogin(id){
+  if(busy||flow)return;
+  var a=accounts.find(function(x){return x.id===id});if(!a)return;
+  if(!api){say('cwMsg','Official sign-in needs the desktop application.','err');return}
+  highlightId=id;setBusy(true);
+  say('cwMsg','Starting official Facebook sign-in for '+a.id+' ('+a.name+')…','');
+  try{
+    var payload={accountId:a.id,accountName:a.name};if(a.username)payload.username=a.username;
+    var start=await call('auth.start',payload);
+    say('cwMsg','Official sign-in opened in your system browser. Waiting for you to finish Facebook login… (session '+String(start.sessionId||'').slice(0,8)+'). Never share your password with anyone.','warn');
+    flow={accountId:a.id,sessionId:start.sessionId,timer:null};
+    flow.timer=setInterval(function(){pollFlow()},1500);
+    pollFlow();
+  }catch(e){
+    setBusy(false);
+    say('cwMsg','Official sign-in could not start: '+errText(e),'err');
+  }
+}
+
+async function pollFlow(){
+  if(!flow)return;
+  var f=flow;
+  try{
+    var res=await call('auth.poll',{sessionId:f.sessionId});
+    if(!flow||flow!==f)return;
+    var s=res.session||{};
+    if(s.status==='completed'){
+      var now=s.connectedAt||new Date().toISOString();
+      var a=accounts.find(function(x){return x.id===f.accountId});
+      if(a){var upd=Object.assign({},a,{authStatus:AUTH_YES,cookieStatus:COOKIE_STATUS,lastChecked:now,updatedAt:new Date().toISOString()});try{await putAccount(upd)}catch(e){}}
+      stopFlow();await load();await refreshServer();
+      var who=s.result&&s.result.name?s.result.name:(s.profile&&s.profile.name?s.profile.name:'');
+      say('cwMsg','Official sign-in completed for '+f.accountId+(who?' ('+who+')':'')+'. Authentication status: '+AUTH_YES+'. The access token is stored encrypted by the local backend and is never displayed here. Cookie Status stays “'+COOKIE_STATUS+'”.','ok');
+      return;
+    }
+    if(s.status==='failed'||s.status==='cancelled'||s.status==='expired'){
+      stopFlow();
+      say('cwMsg','Official sign-in for '+f.accountId+' '+(s.status==='cancelled'?'was cancelled.':(s.error?('failed: '+s.error):'did not complete.')),'err');
+      return;
+    }
+    if(s.status==='exchanging')say('cwMsg','Facebook sign-in received. Exchanging authorization code securely on this PC…','warn');
+    else say('cwMsg','Waiting for Facebook sign-in in your system browser… If no browser window opened, check your default browser.','warn');
+  }catch(e){
+    if(flow!==f)return;
+    stopFlow();
+    say('cwMsg','Official sign-in failed: '+errText(e),'err');
+  }
+}
+
+async function cancelFlow(){
+  if(!flow){say('cwMsg','No sign-in is currently in progress.','');return}
+  var f=flow;
+  try{await call('auth.cancel',{sessionId:f.sessionId})}catch(e){}
+  stopFlow();say('cwMsg','Official sign-in cancelled. No token was stored.','warn');
+}
+
+async function checkOne(id){
+  if(busy)return;var a=accounts.find(function(x){return x.id===id});if(!a)return;
+  setBusy(true);say('cwMsg','Checking official sign-in status for '+a.id+'…','');
+  try{
+    var st=await call('auth.status',{});
+    var list=Array.isArray(st.accounts)?st.accounts:[];var b=list.find(function(x){return x&&x.accountId===id})||null;
+    var now=new Date().toISOString();var upd=Object.assign({},a,{authStatus:(b&&b.status==='Authenticated')?AUTH_YES:AUTH_NONE,cookieStatus:COOKIE_STATUS,lastChecked:now,updatedAt:now});
+    try{await putAccount(upd)}catch(e){}
+    await load();
+    say('cwMsg',a.id+' ('+a.name+'): '+upd.authStatus+' · Cookie Status: '+COOKIE_STATUS+' · Last checked '+fmt(now)+'. '+(b?'Backend confirms an encrypted official sign-in token is stored on this PC.':'Backend reports no official sign-in token stored on this PC.'),b?'ok':'');
+  }catch(e){say('cwMsg','Status check failed: '+errText(e),'err')}
+  finally{setBusy(false)}
+}
+
+async function disconnectOne(id){
+  if(busy)return;var a=accounts.find(function(x){return x.id===id});if(!a)return;
+  if(!window.confirm('Disconnect official sign-in for '+a.id+' — '+a.name+'? The encrypted token stored on this PC will be removed. Cookie Status stays “'+COOKIE_STATUS+'”.'))return;
+  setBusy(true);
+  try{
+    await call('auth.disconnect',{accountId:a.id});
+    var now=new Date().toISOString();var upd=Object.assign({},a,{authStatus:AUTH_NONE,cookieStatus:COOKIE_STATUS,lastChecked:now,updatedAt:now});
+    try{await putAccount(upd)}catch(e){}
+    await load();
+    say('cwMsg','Official sign-in disconnected for '+a.id+' ('+a.name+'). Authentication status: '+AUTH_NONE+'. The encrypted token was removed from this PC.','ok');
+  }catch(e){say('cwMsg','Disconnect failed: '+errText(e),'err')}
+  finally{setBusy(false)}
+}
+
+async function importMetadata(){
+  if(busy)return;
+  var raw=String(el('cwImportText').value||'');
+  if(!raw.trim()){say('cwImportMsg','Paste account metadata lines in the form: Account Name | Username. Nothing was stored.','err');return}
+  if(CK_COOKIE_RE.test(raw)){say('cwImportMsg','Raw cookie, session or token data was rejected and not stored. This section only accepts account name/username metadata for supported secure integrations — cookie reuse is not supported.','err');return}
+  var lines=raw.split(/\r?\n/).map(function(l){return l.trim()}).filter(Boolean);
+  var added=0,skipped=0,rejected=0,now=new Date().toISOString();
+  for(var i=0;i<lines.length;i++){
+    var line=lines[i];
+    if(/[=;]/.test(line)||CK_COOKIE_RE.test(line)){rejected++;continue}
+    var parts=line.split('|').map(function(p){return p.trim()});
+    var name=clean(parts[0]||'',60),username=clean(parts[1]||'',64);
+    if(!name||!NAME_RE.test(parts[0]||'')){rejected++;continue}
+    if(username&&!USER_RE.test(username)){rejected++;continue}
+    if(accounts.some(function(a){return a.name.toLowerCase()===name.toLowerCase()})){skipped++;continue}
+    var rec=makeRecord(newId(),name,username,now);
+    try{await putAccount(rec);accounts.push(rec);added++}catch(e){rejected++}
+  }
+  await load();
+  var msg='Metadata records: '+added+' added, '+skipped+' already present, '+rejected+' rejected. Cookie Status remains “'+COOKIE_STATUS+'”.';
+  if(rejected>0)msg+=' Raw cookies, session tokens and cookie-looking values are never accepted or stored.';
+  say('cwImportMsg',msg,(added>0&&rejected===0)?'ok':(added>0?'warn':'err'));
+  if(added>0)el('cwImportText').value='';
+}
+
+document.addEventListener('click',function(ev){
+  var btn=ev.target&&ev.target.closest?ev.target.closest('[data-cw-action]'):null;
+  if(!btn||btn.disabled)return;
+  var action=btn.getAttribute('data-cw-action'),id=btn.getAttribute('data-id');
+  if(action==='connect')startOfficialLogin(id);
+  else if(action==='check')checkOne(id);
+  else if(action==='disconnect')disconnectOne(id);
+});
+
+if(api&&typeof api.onState==='function')api.onState(function(s){if(s&&s.accountId){highlightId=String(s.accountId);render()}});
+
+(function init(){
+  var minBtn=el('cwMinBtn'),closeBtn=el('cwCloseBtn');
+  if(minBtn)minBtn.addEventListener('click',function(){if(api&&api.minimize)api.minimize()});
+  if(closeBtn)closeBtn.addEventListener('click',function(){if(api&&api.close)api.close()});
+  var addBtn=el('cwAddBtn');if(addBtn)addBtn.addEventListener('click',addAccount);
+  var un=el('cwUsername');if(un)un.addEventListener('keydown',function(e){if(e.key==='Enter')addAccount()});
+  var nm=el('cwName');if(nm)nm.addEventListener('keydown',function(e){if(e.key==='Enter')addAccount()});
+  var cancel=el('cwCancelAuth');if(cancel)cancel.addEventListener('click',cancelFlow);
+  var refresh=el('cwRefreshBtn');if(refresh)refresh.addEventListener('click',function(){if(!busy)syncFromBackend(false)});
+  var impBtn=el('cwImportBtn');if(impBtn)impBtn.addEventListener('click',importMetadata);
+  load().then(function(){return syncFromBackend(true)}).catch(function(){});
+  if(api&&typeof api.getState==='function')api.getState().then(function(s){if(s&&s.state&&s.state.accountId){highlightId=String(s.state.accountId);render()}}).catch(function(){});
+})();
+})();
+</script>
+</body>
+</html>

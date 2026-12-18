@@ -1,0 +1,11 @@
+runtime/
+node_modules/
+build/
+data/
+logs/
+Programs/
+dist/*.exe
+*.log
+.env
+auth/facebook.json
+auth/vault*

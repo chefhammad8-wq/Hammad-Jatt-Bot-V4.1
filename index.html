@@ -1,0 +1,1537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hammad Jatt Bot V4.1</title>
+<style>
+:root{--cyan:#00eaff;--blue:#078cff;--purple:#a83cff;--orange:#ffad00;--green:#00ef62;--pink:#ff087d;--bg:#020b1a;--panel:#06172b;--line:#087fb7}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#07315a 0,#031326 42%,#010813 100%);color:#f5fbff;font:700 15px "Segoe UI",Arial,sans-serif;min-height:100vh}
+.app{display:grid;grid-template-columns:274px minmax(0,1fr);gap:12px;min-height:100vh;max-width:1700px;margin:auto;padding:10px}
+.sidebar{background:linear-gradient(180deg,#041c36 0%,#03101f 55%,#020b18 100%);border:2px solid #0b6aa8;border-radius:18px;padding:18px 13px 14px;display:flex;flex-direction:column;gap:13px;box-shadow:0 0 24px #0077ff40,inset 0 0 34px #003a6b33;position:sticky;top:10px;align-self:start;height:calc(100vh - 20px);overflow:auto}
+.brand{font-size:27px;line-height:1.1;color:#16e8ff;font-weight:900;letter-spacing:.2px;margin:2px 4px 0;text-shadow:0 0 16px #00d9ff88;white-space:nowrap}
+.edition{margin:0 4px 10px;font-size:13px;letter-spacing:.7px;color:#f4fcff;font-weight:900}
+.nav{display:flex;align-items:center;gap:9px;border:2px solid #0e8fc4;border-radius:14px;padding:12px 10px;color:#eafaff;background:linear-gradient(180deg,#06213c,#03101f);font-weight:900;text-align:left;cursor:pointer;font-size:15px;line-height:1.2;white-space:nowrap;box-shadow:inset 0 0 14px #00cfff18,0 0 9px #00cfff26;transition:transform .15s,filter .15s,box-shadow .15s}
+.nav .ico{font-size:20px;line-height:1;flex:0 0 auto}
+.nav:hover{transform:translateY(-1px);filter:brightness(1.14)}
+.nav.active{background:linear-gradient(180deg,#25ebff,#00c4ee);color:#001522;border-color:#b9f8ff;box-shadow:0 0 22px #00d9ff99,inset 0 1px 0 #ffffff88;text-shadow:none}
+.nav.orange{border-color:#ffae00;color:#ffc133;box-shadow:inset 0 0 16px #ff9d0026,0 0 11px #ff9d0038}
+.nav.active,.nav.orange.active,.nav.purple.active,.nav.green.active,.nav.pink.active,.nav.bottom.active{background:linear-gradient(180deg,#25ebff,#00c4ee);color:#001522;border-color:#b9f8ff;box-shadow:0 0 22px #00d9ff99,inset 0 1px 0 #ffffff88;text-shadow:none}
+.nav.purple{border-color:#b23cff;color:#d98aff;box-shadow:inset 0 0 16px #a83cff26,0 0 11px #a83cff38}
+.nav.green{border-color:#00ef62;color:#32ff84;box-shadow:inset 0 0 16px #00ef6226,0 0 11px #00ef6238}
+.nav.pink{border-color:#ff1e8a;color:#ff62ad;box-shadow:inset 0 0 16px #ff087d26,0 0 11px #ff087d38}
+.nav.bottom{margin-top:auto;border-color:#08b9e6;color:#1ce8ff;box-shadow:inset 0 0 16px #00cfff26,0 0 11px #00cfff38}
+.brandfoot{text-align:center;color:#ffbf25;font-size:17px;font-weight:900;line-height:1.3;border-top:1px solid #1c4f73;padding-top:12px;text-shadow:0 0 10px #ffab0055}
+.brandfoot .crown{display:block;font-size:34px;line-height:1.1;filter:drop-shadow(0 0 8px #ffb400aa)}
+main{min-width:0;padding:2px 6px 10px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;margin:0 4px 8px}
+.bolt{font-size:40px;line-height:1;filter:drop-shadow(0 0 12px #ffb400aa)}
+.top h1{font-size:29px;margin:0;letter-spacing:.3px;font-weight:900;color:#fff;text-shadow:0 0 14px #00c8ff44}
+.sub{color:#bfe6f7;margin-top:2px;font-size:15px;font-weight:700}
+.panel{border:2px solid var(--cyan);border-radius:18px;padding:11px 14px;margin-bottom:9px;background:linear-gradient(140deg,#062d52,#04162c 55%,#03101f);box-shadow:0 0 16px #00cfff55,inset 0 0 24px #00cfff12}
+.panelhead{color:#19e8ff;font-size:21px;font-weight:900;letter-spacing:.5px;margin-bottom:9px;text-shadow:0 0 10px #00eaff66}
+.task-panel .panelhead{text-transform:uppercase;letter-spacing:.9px}
+.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.task-field{flex:1 1 320px;min-width:220px}
+.task-field select{font-size:18px;padding:10px 14px;border-radius:13px}
+.le-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;gap:14px;align-items:end}
+.le-field{min-width:0}
+.le-field>label{display:block;color:#e8faff;margin-bottom:6px;font-weight:800;font-size:14px}
+.upload{background:linear-gradient(180deg,#1c9dff,#0666e0);border:2px solid #7fd4ff;font-size:15px;padding:10px 14px;box-shadow:0 0 14px #0d8cff66;white-space:nowrap}
+.le-file{font-size:13px;font-weight:700;color:#bfe6f7;margin-top:6px;word-break:break-word;min-height:18px}
+.le-progress{margin-top:12px}
+.le-progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:900;color:#bcecff;letter-spacing:.4px;flex-wrap:wrap}
+.le-progress-head b{color:#19e8ff;font-size:17px;text-shadow:0 0 10px #00eaff66}
+.le-progress-head b.err{color:#ff7cae;text-shadow:0 0 10px #ff087d55}
+.le-progress-head b.ok{color:#32ff84;text-shadow:0 0 10px #00ef6255}
+.le-bar{height:14px;border:1px solid #1a8fd0;border-radius:999px;background:#03152b;overflow:hidden;margin:7px 0 8px;box-shadow:inset 0 0 10px #000}
+.le-bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#00eaff,#078cff);box-shadow:0 0 14px #00eaff88;transition:width .25s}
+.le-bar.ok .le-bar-fill{background:linear-gradient(90deg,#00ef62,#00b04a)}
+.le-bar.err .le-bar-fill{background:linear-gradient(90deg,#ff087d,#ff5a7a)}
+.le-pub{font-size:12.5px;font-weight:700;color:#9fc9df;margin-top:8px;line-height:1.45}
+.le-pub.ok{color:#8fffc4}
+.le-pub.err{color:#ffc2d6}
+#leMsg.ok{background:#042d21;border-color:#00c66a;color:#b9ffe0}
+#leMsg.err{background:#3a0d1c;border-color:#ff4d6d;color:#ffc2d6}
+#leMsg.warn{background:#2f2405;border-color:#ffc21c;color:#ffe79a}
+.le-bar.warn .le-bar-fill{background:linear-gradient(90deg,#d98a00,#ffc21c);box-shadow:0 0 14px #ffb00088}
+.le-pub.warn{color:#ffd76a}
+.lq-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.lq-summary{font-size:13px;font-weight:800;color:#9fdcff}
+.lq-summary b{color:var(--cyan)}
+.lq-actions{display:flex;gap:8px;flex-wrap:wrap}
+.lq-table{min-width:960px}
+.lq-table td{vertical-align:top;font-size:12.5px;word-break:break-word}
+.lq-nowrap{white-space:nowrap}
+.lq-ok{color:#8fffc4;font-weight:700}
+.lq-err{color:#ffb3cc;font-weight:700}
+.lq-sub{color:#8fb6cf;font-size:11.5px}
+.lq-editor,.lq-manual{margin-top:12px;border:1px solid #078ac7;border-radius:12px;background:#03172a;padding:12px}
+.lq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.lq-grid .svc-span{grid-column:1/-1}
+.lq-img-row{font-size:12px;color:#9fdcff;margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lq-thumb{width:54px;height:54px;object-fit:cover;border-radius:8px;border:1px solid #1a8fd0;background:#020f1e}
+.lq-manual-note{font-size:12.5px;line-height:1.5;color:#ffe79a;background:#2f2405;border:1px solid #ffc21c;border-radius:9px;padding:9px 11px;margin-bottom:10px}
+.lq-manual-draft{white-space:pre-wrap;font-size:13px;color:#d6f1ff;background:#020f1e;border:1px solid #17415c;border-radius:9px;padding:10px 12px;margin-bottom:10px;line-height:1.5;max-height:260px;overflow:auto}
+.lq-manual-row{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.lq-manual-row label{font-size:12px;font-weight:800;color:#9fdcff;margin:0}
+.lq-manual-row input{padding:8px 10px;border-radius:9px;font-size:13px}
+tr.lq-selected td{background:#062a44}
+.lq-dup-opt{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:12.5px;color:#ffd76a;font-weight:800;cursor:pointer;align-self:center}
+.lq-dup-opt input{width:auto;padding:0;margin:0;vertical-align:middle;flex:0 0 auto}
+.lq-preview{margin:2px 0 4px;border:1px solid #17415c;border-radius:12px;background:#020f1e;padding:10px 12px}
+.lq-preview-head{font-size:12px;font-weight:900;color:#9fdcff;letter-spacing:.4px;margin-bottom:6px}
+.lq-preview-check{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.lq-chip{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11.5px;font-weight:900;white-space:nowrap;border:1px solid #7faac4;color:#bcecff}
+.lq-chip.ok{border-color:#00c66a;color:#6dffb0}
+.lq-chip.missing{border-color:#ff4d6d;color:#ffb3cc}
+.lq-chip.warn{border-color:#ffc21c;color:#ffd76a}
+.lq-preview-card{display:grid;gap:8px}
+.lq-preview-title{font-size:15px;font-weight:900;color:#eaf9ff}
+.lq-preview-meta{font-size:12.5px;color:#9fdcff;font-weight:800}
+.lq-preview-desc{white-space:pre-wrap;font-size:12.5px;color:#d6f1ff;line-height:1.45;max-height:120px;overflow:auto;border-left:2px solid #1a8fd0;padding-left:8px}
+.lq-preview-imgs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lq-preview-imgs .lq-thumb{width:72px;height:72px}
+.lq-thumb-bad{display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:8px;border:1px dashed #ff8fbd;background:#170a14;color:#ffb3cc;font-size:10.5px;font-weight:800;text-align:center;padding:2px}
+.lq-preview-note{font-size:12px;color:#ffd76a;font-weight:700}
+.lq-preview-note.ok{color:#8fffc4}
+input.lq-invalid,textarea.lq-invalid,select.lq-invalid{border-color:#ff4d6d !important;box-shadow:0 0 10px #ff4d6d66 !important}
+@media(max-width:650px){.lq-grid{grid-template-columns:1fr}}
+label{display:block;color:#e8faff;margin-bottom:8px;font-weight:800}
+select,input{background:linear-gradient(180deg,#0a2340,#05162b);border:2px solid #1a8fd0;border-radius:12px;color:white;padding:12px;width:100%;font-size:16px;font-weight:700;outline:none}
+select:focus,input:focus,textarea:focus{border-color:#4fe6ff;box-shadow:0 0 12px #00cfff55}
+select option{background:#06172b;color:#fff}
+button{cursor:pointer;font-weight:900;border-radius:12px;padding:13px 17px;font-size:15px;color:white;background:linear-gradient(180deg,#0a78e6,#054bb0);border:2px solid #35b7ff;transition:transform .12s,filter .12s}
+button:hover{filter:brightness(1.16);transform:translateY(-1px)}
+.startservice{background:linear-gradient(180deg,#075c2c,#022a14);border:3px solid #00ff6a;color:#57ff9c;font-size:19px;padding:14px 24px;border-radius:15px;box-shadow:0 0 22px #00ef6277,inset 0 0 18px #00ef6233;white-space:nowrap;text-shadow:0 0 8px #00ef6288}
+.subhead{display:inline-block;color:#d27dff;font-size:16px;font-weight:900;margin-bottom:8px;padding:4px 10px;border:2px solid currentColor;border-radius:12px;background:rgba(9,10,40,.55);text-shadow:0 0 8px currentColor;letter-spacing:.3px}
+.subhead.cyan{color:var(--cyan)}
+input[type="radio"],input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:18px;height:18px;padding:0;border:2px solid #8fb4d6;background:#0b1c31;box-shadow:inset 0 0 6px #000;cursor:pointer;flex:0 0 auto;display:inline-grid;place-content:center;vertical-align:middle}
+input[type="radio"]{border-radius:50%}
+input[type="checkbox"]{border-radius:5px}
+input[type="radio"]::before{content:"";width:8px;height:8px;border-radius:50%;transform:scale(0);transition:transform .12s;background:#1f9bff;box-shadow:0 0 8px #1f9bff}
+input[type="radio"]:checked{border-color:#4fc3ff;background:#0a2f55;box-shadow:0 0 10px #1f8fff66,inset 0 0 6px #000}
+input[type="radio"]:checked::before{transform:scale(1)}
+input[type="checkbox"]:checked{border-color:#4fc3ff;background:#0a2f55;box-shadow:0 0 9px #1f8fff66,inset 0 0 6px #000}
+input[type="checkbox"]:checked::after{content:"✔";font-size:12px;line-height:1;color:#4fe6ff;font-weight:900;text-shadow:0 0 6px #00eaff}
+.account{border:2px solid var(--cyan);border-radius:18px;padding:10px 12px;margin-top:9px;background:linear-gradient(140deg,#062d52,#04162c 55%,#03101f);box-shadow:0 0 16px #00cfff55,inset 0 0 24px #00cfff12}
+.accounthead{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#19e8ff;font-size:22px;font-weight:900;margin-bottom:8px;text-shadow:0 0 10px #00eaff66;flex-wrap:wrap}
+.accounthead b{font-weight:900}
+.accounthead button{background:linear-gradient(180deg,#1c9dff,#0666e0);border:2px solid #7fd4ff;color:#fff;border-radius:12px;font-size:16px;padding:8px 18px;box-shadow:0 0 14px #0d8cff77}
+table{width:100%;border-collapse:collapse;background:#04101f;border:1px solid #1a6fa0}
+th,td{text-align:left;padding:10px 13px;border:1px solid #1b4868;font-size:15px}
+th{background:linear-gradient(180deg,#0b2239,#061626);color:#fff;font-size:16px;font-weight:900;letter-spacing:.2px}
+#rows td{color:#9fc4da}
+#rows tr:only-child td{padding:18px 13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}
+.stat{display:flex;align-items:center;gap:8px;border:1px solid #1a8fd0;border-radius:12px;padding:6px 10px;background:linear-gradient(180deg,#08203a,#04101f);color:#bfe6f7;font-size:12px;font-weight:800}
+.stat b{color:#19e8ff;font-size:18px;text-shadow:0 0 10px #00eaff66}
+.notice{padding:11px 12px;border-radius:11px;background:linear-gradient(180deg,#06341f,#031f14);border:1px solid #00c66a;color:#c4ffe4;margin-top:12px;font-size:13px;line-height:1.5}
+.view{display:none}.view.active{display:block}
+.message{margin-top:8px;padding:8px 10px;border-radius:10px;background:#0b1e38;border:1px solid #1a4d75;color:#c9ecff;min-height:34px;font-size:13px;font-weight:700;line-height:1.45}
+#toast{background:#08182c}
+@media(max-width:1050px){.app{grid-template-columns:220px minmax(0,1fr)}.le-grid{grid-template-columns:1fr 1fr}.le-grid .le-start-field{grid-column:1/-1}}
+@media(max-width:820px){.le-grid{grid-template-columns:1fr}.startservice{width:100%}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.app{display:block;padding:8px}.sidebar{margin-bottom:10px;display:grid;grid-template-columns:1fr 1fr}.brand,.edition,.brandfoot{grid-column:1/-1}.nav.bottom{margin-top:0}main{padding:6px 2px}.top h1{font-size:23px}.bolt{font-size:38px}.stats{grid-template-columns:1fr 1fr}}
+textarea{background:#03152b;border:2px solid #168ac5;border-radius:10px;color:white;padding:12px;width:100%;font-size:16px;font-weight:700;font-family:inherit;resize:vertical;min-height:120px}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.svc-field{min-width:0}
+.svc-span{grid-column:1/-1}
+.svc-loc,.svc-pics{border:2px solid #1289b8;border-radius:14px;padding:14px;margin-top:14px;background:#041a30aa;box-shadow:inset 0 0 12px #00cfff14}
+.svc-loc .subhead,.svc-pics .subhead{margin-bottom:11px}
+.svc-loc-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.svc-opt{display:flex;align-items:center;gap:10px;margin:0;padding:10px 12px;border:1px solid #168ac5;border-radius:10px;background:#03152b;font-size:15px;font-weight:800;cursor:pointer;color:#eafaff}
+.svc-opt:has(input:checked){border-color:var(--cyan);background:#06395a;box-shadow:0 0 10px #00dff055}
+.svc-opt input{width:20px;height:20px;accent-color:#078cff;padding:0;margin:0;flex:0 0 auto}
+.svc-pics-head,.svc-pics-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.svc-pics-bar{justify-content:flex-start;margin:0 0 12px}
+.svc-upload{width:auto!important;margin:0!important;padding:11px 18px}
+.svc-pic-count{color:#a8d7ed;font-size:13px;font-weight:800}
+.svc-hint{color:#a8d7ed;font-size:13px}
+.pics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.svc-empty{grid-column:1/-1;color:#7faac4;text-align:center;padding:16px;border:1px dashed #168ac5;border-radius:10px;font-size:13px}
+.pic-card{border:1px solid #168ac5;border-radius:10px;background:#03152b;padding:8px;min-width:0}
+.pic-card img{display:block;width:100%;height:105px;object-fit:cover;border-radius:7px;border:1px solid #0d5c86;background:#010a17}
+.pic-name{font-size:12px;color:#bcecff;margin:6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pic-actions{display:flex;gap:6px}
+.pic-actions button{flex:1;padding:6px 8px;font-size:12px;border-radius:8px}
+.pic-replace{background:#075cc5;border-color:#00aaff;color:#fff}
+.pic-remove{background:#3a0d24;border-color:var(--pink);color:#ff8fbd}
+.svc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.svc-btn{padding:12px 18px}
+.svc-save{background:#003b1b;border-color:var(--green);color:var(--green)}
+.svc-update{background:#0a2f5c;border-color:var(--cyan);color:var(--cyan)}
+.svc-edit{background:#3a2600;border-color:var(--orange);color:#ffc21c}
+.svc-delete{background:#3a0d24;border-color:var(--pink);color:#ff7ab0}
+.svc-reset{background:#10233d;border-color:#7faac4;color:#d7e9f7}
+.svc-library{margin-top:14px}
+.svc-lib-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.svc-table-wrap{overflow-x:auto}
+#svcRows tr{cursor:pointer}
+#svcRows tr:hover td{background:#06233c}
+#svcRows tr.svc-selected td{background:#083a5c}
+.svc-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:900;white-space:nowrap}
+.svc-badge.draft{border:1px solid var(--orange);color:#ffc21c}
+.svc-badge.service{border:1px solid var(--green);color:#00ff72}
+@media(max-width:650px){.svc-grid{grid-template-columns:1fr}.svc-loc-opts{grid-template-columns:1fr}.pics-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.svc-lib-row{flex-wrap:wrap}.svc-actions .svc-btn{flex:1 1 45%}}
+.ck-section{margin-top:13px;margin-bottom:13px}
+.ck-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ck-tab{border:2px solid #168ac5;background:#03152b;color:#bcecff;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:900}
+.ck-tab:hover{filter:brightness(1.18)}
+.ck-tab.active{background:#00dff0;color:#001528;border-color:#7df4ff;box-shadow:0 0 16px #00dff088}
+.ck-pane{display:none}.ck-pane.active{display:block}
+.ck-pane label{display:block;color:#bcecff;font-weight:800;font-size:14px;margin-bottom:8px}
+.ck-textarea{min-height:170px;font-family:Consolas,"Courier New",monospace;font-size:14px;font-weight:600;line-height:1.5}
+.ck-btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ck-btn{padding:12px 18px}
+.ck-blue{background:#075cc5;border-color:#00aaff;color:#fff}
+.ck-cyan{background:#013b4a;border-color:var(--cyan);color:var(--cyan)}
+.ck-gray{background:#10233d;border-color:#7faac4;color:#d7e9f7}
+.ck-summary{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:12px 0;color:#bcecff;font-size:14px;font-weight:800}
+.ck-summary b{color:var(--cyan);font-size:18px}
+.ck-muted{color:#7faac4;font-weight:600}
+.ck-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ck-result{border:2px solid #168ac5;border-radius:12px;padding:12px;background:#03172a;min-width:0}
+.ck-result.ok{border-color:#1ea86b}
+.ck-result.bad{border-color:#c94b6f}
+.ck-result-head{font-size:16px;font-weight:900;margin-bottom:8px;color:var(--cyan)}
+.ck-result.ok .ck-result-head{color:#6dffb0}
+.ck-result.bad .ck-result-head{color:#ff8fbd}
+.ck-result-head span{float:right;background:#02101f;border:1px solid #17415c;border-radius:20px;padding:1px 9px;font-size:13px;color:#bcecff}
+.ck-list{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow:auto;font-size:13px}
+.ck-list-item{padding:7px 9px;border:1px solid #17415c;border-radius:8px;background:#020f1e;word-break:break-word}
+.ck-list-item.ok{border-color:#1c7a55;color:#b9ffe0}
+.ck-list-item.bad{border-color:#8c3450;color:#ffc2d6}
+.ck-auth-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ck-auth-col{border:2px solid #168ac5;border-radius:12px;padding:12px;background:#03172a;min-width:0}
+.ck-auth-col.yes{border-color:#1ea86b}
+.ck-auth-col.no{border-color:#a96f3b}
+.ck-table-wrap{overflow-x:auto}
+.ck-table-wrap table{min-width:820px}
+#ckAuthRows td:first-child{white-space:nowrap}
+.ck-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ck-mini{padding:6px 10px;font-size:12px;border-radius:8px;border-width:1px}
+.ck-mini.look{background:#0a2f5c;border-color:var(--cyan);color:var(--cyan)}
+.ck-mini.edit{background:#3a2600;border-color:var(--orange);color:#ffc21c}
+.ck-mini.del{background:#3a0d24;border-color:var(--pink);color:#ff8fbd}
+.ck-mini.auth{background:#00351b;border-color:var(--green);color:#6dffb0}
+.ck-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:900;white-space:nowrap;border:1px solid #7faac4;color:#bcecff}
+.ck-badge.ok{border-color:var(--green);color:#6dffb0}
+.ck-badge.no{border-color:var(--orange);color:#ffc21c}
+.ck-detail{margin:12px 0 0;border:2px solid var(--cyan);border-radius:12px;padding:12px;background:#031c31}
+.ck-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ck-detail-row{display:flex;gap:8px;font-size:13px;border:1px solid #17415c;border-radius:8px;padding:8px;background:#020f1e;min-width:0;word-break:break-word}
+.ck-detail-row b{color:var(--cyan);min-width:130px}
+.ck-editbox{border:2px solid var(--orange);border-radius:12px;padding:12px;background:#1b1305cc;margin:12px 0 0}
+.ck-editbox .svc-grid{margin-top:8px}
+.ck-cyan-text{color:var(--cyan);font-size:14px}
+@media(max-width:650px){.ck-result-grid,.ck-auth-cols,.ck-detail-grid{grid-template-columns:1fr}.ck-tab{flex:1 1 100%}.ck-actions .ck-mini{flex:1 1 30%}}
+.cp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cp-backend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:#bcecff}
+.cp-dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:#7faac4;box-shadow:0 0 8px #7faac4;flex:0 0 auto}
+.cp-dot.on{background:var(--green);box-shadow:0 0 10px var(--green)}
+.cp-dot.off{background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.cp-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 12px;border:1px solid #078ac7;border-radius:12px;background:#03172a;margin-bottom:12px}
+.cp-selall{display:flex;align-items:center;gap:8px;margin:0;font-weight:900;color:var(--cyan);cursor:pointer}
+.cp-selall input,.cp-check{width:18px;height:18px;padding:0;margin:0;accent-color:#00eaff;cursor:pointer;flex:0 0 auto}
+.cp-selcount{color:#bcecff;font-size:14px;font-weight:800}
+.cp-selcount b{color:var(--cyan);font-size:17px}
+.cp-delay{display:flex;align-items:center;gap:8px;margin-left:auto;color:#bcecff;font-size:13px;font-weight:800}
+.cp-delay input{width:110px;padding:7px 9px;border-radius:9px;font-size:14px;font-weight:800}
+.cp-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cp-btn{padding:12px 16px;font-size:14px;border-radius:12px;border:2px solid;white-space:nowrap}
+.cp-btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.35);transform:none}
+.cp-blue{background:#075cc5;border-color:#00aaff;color:#fff}
+.cp-green{background:#003b1b;border-color:var(--green);color:#6dffb0}
+.cp-cyan{background:#013b4a;border-color:var(--cyan);color:var(--cyan)}
+.cp-orange{background:#3a2600;border-color:var(--orange);color:#ffc21c}
+.cp-red{background:#4a1208;border-color:#ff5a36;color:#ffb199}
+.cp-allred{background:#5a0a1f;border-color:var(--pink);color:#ff8fbd}
+.cp-sm{padding:8px 14px;font-size:13px}
+.cp-msg.err{background:#3a0d1c;border:1px solid #ff4d6d;color:#ffc2d6}
+.cp-msg.ok{background:#042d21;border:1px solid #00c66a;color:#b9ffe0}
+.cp-table-wrap{overflow-x:auto;margin-top:8px}
+.cp-table{min-width:680px}
+.cp-table th,.cp-table td{vertical-align:middle}
+.cp-checkcol{width:64px;text-align:center}
+.cp-name{font-weight:900;color:#fff}
+.cp-folder{color:#bcecff;font-family:Consolas,"Courier New",monospace;font-size:13px}
+.cp-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:900;white-space:nowrap;border:1px solid #7faac4;color:#bcecff}
+.cp-badge.ready{border-color:var(--green);color:#6dffb0}
+.cp-badge.incomplete{border-color:var(--orange);color:#ffc21c}
+.cp-badge.missing{border-color:var(--pink);color:#ff8fbd}
+.cp-note{display:inline-block;margin-left:8px;font-size:12px;font-weight:800}
+.cp-note.busy{color:#bcecff}.cp-note.ok{color:#6dffb0}.cp-note.err{color:#ff8fbd}
+.cp-empty{text-align:center!important;color:#7faac4!important;padding:20px!important}
+#cpRows tr.cp-checked td{background:#062a44}
+.cp-open-btn{white-space:nowrap}
+@media(max-width:650px){.cp-delay{margin-left:0;width:100%}.cp-actions .cp-btn{flex:1 1 45%}.cp-toolbar{align-items:flex-start}.cp-table{min-width:0}.cp-table th,.cp-table td{padding:8px 6px;font-size:13px}.cp-table .cp-folder-col{display:none}.cp-checkcol{width:46px}.cp-open-btn{padding:7px 10px}}
+/* ===== Phase 2: owned profile management, reports dashboard, database backup, official account auth ===== */
+.cp-owned{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid #078ac7;border-radius:12px;background:#03172a;margin-bottom:12px}
+.cp-owned-label{font-weight:900;color:var(--cyan);font-size:13px;white-space:nowrap}
+.cp-owned input{flex:1 1 220px;min-width:170px;padding:8px 10px;border-radius:9px;font-size:14px}
+.cp-owned-note{flex:1 1 100%;font-size:12px;color:#8fb8cf;line-height:1.45}
+.cp-row-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.cp-owned-btn{white-space:nowrap}
+.cp-kind{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:900;border:1px solid #2f7fa8;color:#9fdcff;vertical-align:middle}
+.cp-kind.app{border-color:var(--green);color:#6dffb0}
+.rp-hidden{display:none!important}
+.rp-panel{margin-top:16px}
+.rp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.rp-tab{padding:9px 14px;border-radius:10px;border:1px solid #078ac7;background:#03172a;color:#bcecff;font-weight:800;font-size:13px;cursor:pointer}
+.rp-tab.active{background:#013b4a;border-color:var(--cyan);color:var(--cyan);box-shadow:inset 0 0 0 1px #00eaff55}
+.rp-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:10px 12px;border:1px solid #078ac7;border-radius:12px;background:#03172a;margin-bottom:10px}
+.rp-filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:#9fdcff;margin:0}
+.rp-filters select,.rp-filters input{padding:7px 9px;border-radius:9px;font-size:13px;min-width:130px}
+.rp-filters input[type="date"]{min-width:142px}
+.rp-filters .rp-search{flex:1 1 200px}
+.rp-filters .rp-search input{width:100%}
+.rp-summary{font-size:13px;color:#9fdcff;margin-bottom:8px;font-weight:800}
+.rp-summary b{color:var(--cyan)}
+.rp-table-wrap{overflow-x:auto;margin-top:6px}
+.rp-table{min-width:760px;width:100%}
+.rp-table td{vertical-align:top;font-size:13px;word-break:break-word}
+.rp-table .rp-msg-col{max-width:420px}
+.rp-table .rp-nowrap{white-space:nowrap}
+.rp-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:900;white-space:nowrap;border:1px solid #7faac4;color:#bcecff}
+.rp-badge.ok{border-color:var(--green);color:#6dffb0}
+.rp-badge.warn{border-color:var(--orange);color:#ffc21c}
+.rp-badge.err{border-color:var(--pink);color:#ff8fbd}
+.rp-empty{text-align:center!important;color:#7faac4!important;padding:18px!important}
+.bk-status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.bk-card{border:1px solid #078ac7;border-radius:12px;background:#03172a;padding:10px 12px;font-size:13px;color:#bcecff;word-break:break-word}
+.bk-card b{display:block;color:var(--cyan);font-size:12px;letter-spacing:.4px;text-transform:uppercase;margin-bottom:4px}
+.bk-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:10px 12px;border:1px solid #078ac7;border-radius:12px;background:#03172a;margin-bottom:10px}
+.bk-bar label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:#9fdcff;margin:0;flex:1 1 240px}
+.bk-bar input{padding:8px 10px;border-radius:9px;font-size:14px}
+.bk-msg.ok{background:#042d21;border:1px solid #00c66a;color:#b9ffe0}
+.bk-msg.err{background:#3a0d1c;border:1px solid #ff4d6d;color:#ffc2d6}
+.ck-auth-status{font-size:13px;font-weight:800;margin:0 0 8px;color:#bcecff;padding:8px 10px;border:1px solid #17415c;border-radius:8px;background:#020f1e;line-height:1.5}
+.ck-auth-status.err{border-color:#8c3450;color:#ffc2d6}
+.ck-auth-status.ok{border-color:#1c7a55;color:#b9ffe0}
+@media(max-width:650px){.bk-status{grid-template-columns:1fr}.rp-filters label{flex:1 1 100%}.rp-filters select,.rp-filters input{width:100%}.cp-owned input{flex:1 1 100%}}
+.tip-panel .panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tip-heading{margin:0 0 10px;font-size:17px;font-weight:900;color:#e9fbff}
+.tip-container{min-height:120px;border:1px solid #123f5d;border-radius:12px;background:#031324;padding:0}
+.tip-container:empty{padding:0}
+.tip-card{padding:12px 14px}
+.tip-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #103a55}
+.tip-name{font-weight:900;color:#e9fbff}
+.tip-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:900;border:1px solid #2d7ea8;color:#9fdcff;background:#02101f}
+.tip-badge[data-status="running"]{border-color:#078ac7;color:#39d7ff}
+.tip-badge[data-status="paused"]{border-color:#b8860b;color:#ffd76a}
+.tip-badge[data-status="awaiting_confirmation"]{border-color:#a06a00;color:#ffc21c}
+.tip-badge[data-status="completed"]{border-color:#00a55c;color:#6dffb0}
+.tip-badge[data-status="manual"]{border-color:#a06a00;color:#ffd76a}
+.tip-badge[data-status="error"]{border-color:#c02a4b;color:#ff8fbd}
+.tip-badge[data-status="stopped"]{border-color:#5b6c7a;color:#c3d3df}
+.tip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tip-row{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid #0f3852;border-radius:9px;background:#02101f;min-width:0}
+.tip-label{font-size:10px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:#7fb7d6}
+.tip-value{font-size:13px;font-weight:800;color:#e9fbff;word-break:break-word;white-space:pre-wrap}
+.tip-row.tip-wide{grid-column:1/-1}
+.tip-error{margin-top:10px;padding:9px 11px;border:1px solid #c02a4b;border-radius:9px;background:#2c0a15;color:#ffc2d6;font-size:12px;font-weight:700;word-break:break-word;white-space:pre-wrap}
+.hb-shell{border:1px solid #123f5d;border-radius:12px;background:#031324;overflow:hidden;margin-bottom:10px}
+.hb-tabs{display:flex;align-items:center;gap:4px;padding:6px 6px 0;background:#020d19;border-bottom:1px solid #103a55;overflow-x:auto}
+.hb-tab{display:inline-flex;align-items:center;gap:6px;max-width:230px;padding:7px 8px 7px 11px;border:1px solid #103a55;border-bottom:none;border-radius:9px 9px 0 0;background:#031a2d;color:#9fdcff;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.hb-tab.active{background:#062a45;color:#ffffff;border-color:#0f8ec9}
+.hb-tab-title{overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.hb-tab-account{font-size:10px;color:#6fb4d6;font-weight:700}
+.hb-tab-close{border:none;background:transparent;color:#9fdcff;font-size:13px;line-height:1;padding:2px 4px;cursor:pointer;border-radius:5px}
+.hb-tab-close:hover{background:#7a1f3a;color:#fff}
+.hb-newtab{border:1px solid #123f5d;background:#031a2d;color:#9fdcff;width:28px;height:28px;border-radius:8px;font-size:16px;font-weight:900;line-height:1;cursor:pointer;flex:0 0 auto;padding:0}
+.hb-newtab:hover{border-color:#10a7e8;color:#fff}
+.hb-tabs-empty{padding:7px 8px 8px;font-size:12px;color:#7faac4}
+.hb-toolbar{display:flex;align-items:center;gap:6px;padding:7px 8px;background:#04182a;border-bottom:1px solid #103a55;flex-wrap:wrap}
+.hb-nav{min-width:34px;height:34px;padding:0 9px;border:1px solid #0f527a;border-radius:9px;background:#031f35;color:#bcecff;font-size:15px;font-weight:900;cursor:pointer;line-height:1;flex:0 0 auto}
+.hb-nav:hover:not(:disabled){border-color:#10a7e8;color:#fff}
+.hb-nav:disabled{opacity:.4;cursor:not-allowed}
+.hb-address{flex:1 1 260px;min-width:160px;height:34px;padding:0 10px;border:1px solid #0f527a;border-radius:9px;background:#020f1e;color:#e9fbff;font-size:13px;font-family:inherit}
+.hb-address:focus{outline:none;border-color:#10a7e8}
+.hb-account{height:34px;max-width:220px;border:1px solid #0f527a;border-radius:9px;background:#03172a;color:#e9fbff;font-size:12px;font-family:inherit;padding:0 8px}
+.hb-statusbar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#020f1e;border-bottom:1px solid #103a55;font-size:12px;color:#9fdcff;flex-wrap:wrap}
+.hb-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:900;border:1px solid #2d7ea8;color:#9fdcff;background:#02101f;white-space:nowrap}
+.hb-badge[data-status="ready"]{border-color:#00a55c;color:#6dffb0}
+.hb-badge[data-status="loading"]{border-color:#078ac7;color:#39d7ff}
+.hb-badge[data-status="sign_in_required"]{border-color:#a06a00;color:#ffc21c}
+.hb-badge[data-status="blocked"]{border-color:#c02a4b;color:#ff8fbd}
+.hb-badge[data-status="error"]{border-color:#c02a4b;color:#ff8fbd}
+.hb-status-text{font-weight:800;color:#bcecff;word-break:break-word;flex:1 1 240px}
+.hb-urlview{font-size:11px;color:#6fb4d6;word-break:break-all}
+.hb-viewport{position:relative;height:480px;min-height:320px;background:#ffffff;overflow:hidden}
+.hb-viewport-frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:#071c2f;color:#9fdcff;font-size:13px;font-weight:700;line-height:1.6}
+.hb-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.hb-controls label{font-size:12px;font-weight:800;color:#9fdcff}
+.hb-controls select{flex:1 1 280px;min-width:200px;height:36px;border:1px solid #0f527a;border-radius:9px;background:#03172a;color:#e9fbff;font-size:13px;font-family:inherit;padding:0 10px}
+.hb-confirm{margin-top:10px;padding:12px;border:1px solid #a06a00;border-radius:11px;background:#1f1703}
+.hb-confirm h3{margin:0 0 8px;font-size:14px;color:#ffd76a}
+.hb-confirm .hb-summary{font-size:13px;color:#e9fbff;white-space:pre-wrap;word-break:break-word;margin-bottom:10px}
+.hb-tip-title{margin:14px 0 8px;font-size:13px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:#8fd4f5}
+@media(max-width:650px){.tip-grid{grid-template-columns:1fr}.hb-viewport{height:360px}.hb-account{max-width:none;flex:1 1 160px}}
+.message.ok{background:#04231a;border-color:#00a55c;color:#8fffc4}
+.message.err{background:#2c0a15;border-color:#c02a4b;color:#ffc2d6}
+.message.warn{background:#2b1d03;border-color:#a06a00;color:#ffd76a}
+.kpi-tile{padding:12px 14px;gap:12px;font-size:13px;color:#cfeaff}
+.kpi-tile>div{display:flex;flex-direction:column;gap:2px}
+.kpi-tile .kpi-ico{font-size:26px;line-height:1}
+.kpi-tile b{font-size:28px;line-height:1}
+.al-steps{margin-top:8px;font-size:12.5px;font-weight:700;color:#9fc9df;line-height:1.5}
+.al-results{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.al-res-item{padding:8px 10px;border:1px solid #0f3852;border-radius:9px;background:#02101f;font-size:12.5px;font-weight:700;color:#d8f1ff;word-break:break-word;line-height:1.45}
+.al-res-item.ok{border-color:#00a55c;color:#8fffc4}
+.al-res-item.err{border-color:#c02a4b;color:#ffc2d6}
+.al-res-item.warn{border-color:#a06a00;color:#ffd76a}
+.about-list{margin:8px 0 0;padding-left:18px;color:#c9ecff;font-size:13px;font-weight:700;line-height:1.65}
+.ck-btn:disabled,.startservice:disabled,.hb-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+</style></head>
+<body><div class="app">
+<aside class="sidebar">
+<div class="brand">HAMMAD JUTT<br>BOT</div><div class="edition">PROFESSIONAL EDITION</div>
+<button class="nav active" data-view="dashboard"><span class="ico">🏠</span><span>Dashboard</span></button>
+<button class="nav" data-view="services"><span class="ico">🧰</span><span>Edit Service Data</span></button>
+<button class="nav orange" data-view="cookies"><span class="ico">🍪</span><span>Cookies Management</span></button>
+<button class="nav green" data-view="accounts"><span class="ico">👤</span><span>Account List</span></button>
+<button class="nav purple" data-view="statistics"><span class="ico">📊</span><span>Statistics</span></button>
+<button class="nav pink" data-view="settings"><span class="ico">⚙️</span><span>Settings</span></button>
+<button class="nav bottom" data-view="about"><span class="ico">ℹ️</span><span>About</span></button>
+<div class="brandfoot"><span class="crown">👑</span>Hammad Jutt Bot<br>v4.1 Pro Max</div>
+</aside>
+<main>
+<div class="top"><div class="bolt">⚡</div><div><h1>Hammad Jatt Bot V4.1</h1><div class="sub">Professional Auto Listing · Secure Account Connection · Browser-Connected Listing Workflow</div></div></div>
+<section id="dashboard" class="view active">
+<div class="stats">
+<div class="stat kpi-tile"><span class="kpi-ico">📦</span><div><b id="dashStatTotal">0</b><span>Total Listings</span></div></div>
+<div class="stat kpi-tile"><span class="kpi-ico">✅</span><div><b id="dashStatSuccess">0</b><span>Successful Listings</span></div></div>
+<div class="stat kpi-tile"><span class="kpi-ico">⏳</span><div><b id="dashStatProgress">0</b><span>In Progress</span></div></div>
+<div class="stat kpi-tile"><span class="kpi-ico">⚠️</span><div><b id="dashStatFailed">0</b><span>Failed Listings</span></div></div>
+</div>
+<div class="panel tip-panel" id="taskInProgressPanel">
+<div class="panelhead">📌 TASK IN PROGRESS<button type="button" class="ck-btn ck-blue" id="openTaskWindowBtn" onclick="openTaskWindow()">↗ Open Task in Progress Window</button></div>
+<div class="message" id="taskHint">The embedded Marketplace browser and the live listing workflow run in the separate <b>Task in Progress</b> window. It shows the supported Marketplace page, the current workflow stage, task progress, account status, listing completion status and every error or successful operation. It contains no listing editor forms.</div>
+<div class="tip-container" id="tipContainer" aria-live="polite"></div>
+<div class="al-steps">Listing workflow: read the prepared draft → load title, description, price, category, condition and pictures → open the supported Marketplace listing workflow → fill the supported fields → save the draft → show the listing for your review → require your confirmation before publishing → record the real listing status.</div>
+</div>
+<div class="panel lq-panel" id="listingQueue"><div class="panelhead">📋 LISTING PREPARATION · INVENTORY &amp; DRAFT MANAGER</div>
+<div class="lq-bar">
+<div class="lq-summary" id="lqSummary">Inventory summary: loading…</div>
+<div class="lq-actions">
+<button type="button" class="ck-btn ck-blue" id="lqNewBtn" onclick="lqNewDraft()">＋ New Draft</button>
+<button type="button" class="ck-btn ck-cyan" id="lqRefreshBtn" onclick="lqRefresh()">⟳ Refresh Inventory</button>
+</div>
+</div>
+<div class="message" id="lqMsg">Prepare each listing once here — title, description, price, category, condition, location and pictures. Drafts are validated and checked for duplicates before saving. Nothing is published until you review and confirm it inside the Task in Progress window.</div>
+<div class="rp-table-wrap"><table class="rp-table lq-table"><thead><tr><th>#</th><th>Title</th><th>Status</th><th>Condition</th><th>Price</th><th>Category</th><th>Location</th><th>Result</th><th>Actions</th></tr></thead><tbody id="lqRows"><tr><td colspan="9" class="rp-empty">Loading listing inventory…</td></tr></tbody></table></div>
+<div class="lq-editor" id="lqEditor" hidden>
+<div class="subhead"><span id="lqEditHead">✎ Edit Listing Draft</span> <span id="lqEditMeta" class="ck-cyan-text"></span></div>
+<div class="lq-grid">
+<div class="svc-field"><label for="lqEditTitle">Title</label><input id="lqEditTitle" type="text" maxlength="200" oninput="lqRenderPreview()"></div>
+<div class="svc-field"><label for="lqEditPrice">Price</label><input id="lqEditPrice" type="text" maxlength="40" placeholder="e.g. 25 or 25.50" oninput="lqRenderPreview()"></div>
+<div class="svc-field"><label for="lqEditCategory">Category</label><input id="lqEditCategory" type="text" list="lqCategoryList" maxlength="80" oninput="lqRenderPreview()"><datalist id="lqCategoryList"></datalist></div>
+<div class="svc-field"><label for="lqEditCondition">Condition</label><input id="lqEditCondition" type="text" list="lqConditionList" maxlength="40" oninput="lqRenderPreview()"><datalist id="lqConditionList"><option value="New"></option><option value="Used - Like New"></option><option value="Used - Good"></option><option value="Used - Fair"></option></datalist></div>
+<div class="svc-field"><label for="lqEditLocation">Location</label><input id="lqEditLocation" type="text" maxlength="200" placeholder="City / area" oninput="lqRenderPreview()"></div>
+<div class="svc-field"><label for="lqEditTags">Tags</label><input id="lqEditTags" type="text" maxlength="300" placeholder="comma separated" oninput="lqRenderPreview()"></div>
+<div class="svc-field svc-span"><label for="lqEditDesc">Description</label><textarea id="lqEditDesc" rows="4" maxlength="4000" oninput="lqRenderPreview()"></textarea></div>
+<div class="svc-field svc-span"><label for="lqEditImages">Image URLs (one per line, max 10)</label><textarea id="lqEditImages" rows="3" placeholder="https://example.com/photo1.jpg" oninput="lqRenderPreview()"></textarea></div>
+<div class="svc-field svc-span"><label for="lqEditImageFile">Add local image files (PNG, JPEG or WEBP, max 2 MB each — stored inside the draft)</label><input id="lqEditImageFile" type="file" accept="image/png,image/jpeg,image/webp" multiple onchange="lqAddImages()"><div class="lq-img-row" id="lqEditImgInfo">No images in this draft yet.</div></div>
+</div>
+<div class="lq-preview" id="lqEditPreview">
+<div class="lq-preview-head">◈ Draft Preview &amp; Validation</div>
+<div class="lq-preview-check" id="lqEditCheck"></div>
+<div class="lq-preview-card" id="lqEditCard"></div>
+</div>
+<div class="ck-btnrow"><button type="button" class="ck-btn ck-blue" id="lqSaveBtn" onclick="lqSaveEdit()">Save Changes</button><button type="button" class="ck-btn ck-gray" onclick="lqCloseEditor()">Close Editor</button><label class="lq-dup-opt" for="lqEditAllowDup"><input type="checkbox" id="lqEditAllowDup" onchange="lqRenderPreview()"> Allow duplicate draft</label></div>
+<div class="message" id="lqEditMsg"></div>
+</div>
+</div>
+</section>
+<section id="cookies" class="view">
+<div class="panel ck-section" id="cookiesManagement">
+<div class="panelhead">🍪 COOKIES MANAGEMENT</div>
+<div class="ck-tabs" role="tablist" aria-label="Cookies Management options">
+<button type="button" class="ck-tab active" data-cktab="import">1 &nbsp;Import Cookies</button>
+<button type="button" class="ck-tab" data-cktab="batch">2 &nbsp;Batch Cookies</button>
+<button type="button" class="ck-tab" data-cktab="auth">3 &nbsp;Authentication Account</button>
+</div>
+<section class="ck-pane active" id="ck-import">
+<label for="ckImportInput">Import Cookies — account records only (Account Name, Username)</label>
+<textarea id="ckImportInput" class="ck-textarea" rows="6" placeholder="Paste Cookies Here...&#10;Account Name, Username"></textarea>
+<div class="ck-btnrow">
+<button type="button" class="ck-btn ck-blue" onclick="ckImportSingle()">Import Cookies</button>
+<button type="button" class="ck-btn ck-cyan" onclick="ckValidateInput('ckImportInput','ckImportMsg')">Validate</button>
+<button type="button" class="ck-btn ck-gray" onclick="ckClearImport()">Clear</button>
+</div>
+<div class="message" id="ckImportMsg">Paste one account per line as “Account Name, Username”.</div>
+<div class="notice">Official sign-in only: raw cookies, passwords, session tokens and OTPs are never accepted, displayed, logged or stored. Cookie Status for every saved account is “Not Stored”.</div>
+</section>
+<section class="ck-pane" id="ck-batch">
+<label for="ckBatchInput">Batch Cookies — one account per line: Account Name, Username</label>
+<textarea id="ckBatchInput" class="ck-textarea" rows="8" placeholder="Paste Cookies Here...&#10;One account per line: Account Name, Username&#10;Example:&#10;Hammad Store, hammad.store1"></textarea>
+<div class="ck-btnrow">
+<button type="button" class="ck-btn ck-blue" onclick="ckImportBatch()">Import Batch</button>
+<button type="button" class="ck-btn ck-cyan" onclick="ckValidateInput('ckBatchInput','ckBatchMsg')">Validate</button>
+<button type="button" class="ck-btn ck-gray" onclick="ckClearBatch()">Clear</button>
+</div>
+<div class="message" id="ckBatchMsg">Paste multiple account records, then click Import Batch.</div>
+<div class="ck-summary">Total imported accounts: <b id="ckTotalAccounts">0</b><span id="ckBatchStats" class="ck-muted"></span></div>
+<div class="ck-result-grid">
+<div class="ck-result ok"><div class="ck-result-head">✓ Successful <span id="ckBatchOkCount">0</span></div><div id="ckBatchOkList" class="ck-list"><span class="ck-muted">No successful records yet.</span></div></div>
+<div class="ck-result bad"><div class="ck-result-head">✗ Failed <span id="ckBatchFailCount">0</span></div><div id="ckBatchFailList" class="ck-list"><span class="ck-muted">No failed records yet.</span></div></div>
+</div>
+</section>
+<section class="ck-pane" id="ck-auth">
+<div class="ck-auth-status" id="ckAuthServerStatus">Checking official sign-in configuration…</div>
+<div class="message" id="ckAuthMsg">Official authentication flow only — no passwords, cookies or tokens are shown here.</div>
+<div class="ck-auth-cols">
+<div class="ck-auth-col yes"><div class="ck-result-head">✓ Authenticated Accounts <span id="ckAuthYesCount">0</span></div><div id="ckAuthYesList" class="ck-list"><span class="ck-muted">No authenticated accounts yet.</span></div></div>
+<div class="ck-auth-col no"><div class="ck-result-head">! Not Authenticated Accounts <span id="ckAuthNoCount">0</span></div><div id="ckAuthNoList" class="ck-list"><span class="ck-muted">No accounts added yet.</span></div></div>
+</div>
+<div class="ck-table-wrap" style="margin-top:12px"><table><thead><tr><th>Account ID</th><th>Account Name</th><th>Username</th><th>Authentication Status</th><th>Cookie Status</th><th>Last Checked</th><th>Account Actions</th></tr></thead><tbody id="ckAuthRows"><tr><td colspan="7" style="text-align:center;color:#7faac4">No accounts added yet</td></tr></tbody></table></div>
+</section>
+<div id="ckDetail" class="ck-detail" hidden></div>
+<div id="ckEditBox" class="ck-editbox" hidden>
+<div class="subhead">✎ Edit Account <span id="ckEditId" class="ck-cyan-text"></span></div>
+<div class="svc-grid">
+<div class="svc-field"><label for="ckEditName">Account Name</label><input id="ckEditName" type="text" maxlength="60"></div>
+<div class="svc-field"><label for="ckEditUser">Username</label><input id="ckEditUser" type="text" maxlength="64"></div>
+</div>
+<div class="ck-btnrow"><button type="button" class="ck-btn ck-blue" onclick="ckSaveEdit()">Save Changes</button><button type="button" class="ck-btn ck-gray" onclick="ckCancelEdit()">Cancel</button></div>
+<div class="message" id="ckEditMsg"></div>
+</div>
+</div>
+</section>
+<section id="accounts" class="view">
+<div class="panel">
+<div class="panelhead"><span>👤 ADD ACCOUNT</span><button type="button" class="ck-btn ck-cyan" id="openConnectionWindowBtn" onclick="openConnectionWindow()">🔐 Open Account Connection Window</button></div>
+<div class="lq-grid">
+<div class="svc-field"><label for="acctName">Account Name</label><input id="acctName" type="text" maxlength="60" placeholder="e.g. Hammad Store" autocomplete="off"></div>
+<div class="svc-field"><label for="acctUser">Username</label><input id="acctUser" type="text" maxlength="64" placeholder="e.g. hammad.store1" autocomplete="off"></div>
+<div class="svc-field" style="display:flex;align-items:flex-end"><button type="button" class="ck-btn ck-blue" id="acctAddBtn" onclick="accountListAdd()">＋ Add Account</button></div>
+</div>
+<div class="message" id="acctMsg">Add an account name and username, then connect it with Official Login. Passwords, session cookies and access tokens are never requested, shown or stored here. Cookie Status is always “Not Stored”.</div>
+</div>
+<div class="account" id="accountListPanel">
+<div class="accounthead"><b>▤ Account List</b><button type="button" onclick="openConnectionWindow()">🔐 Connection Window</button><span class="lq-sub" style="font-size:14px">Authenticated accounts: <b id="statConnected" style="color:#8fffc4">0</b></span><button type="button" onclick="accountListRefresh()">⟳ Refresh</button></div>
+<div class="ck-table-wrap"><table><thead><tr><th>Account ID</th><th>Account Name</th><th>Username</th><th>Status</th><th>Authentication</th><th>Cookie Status</th><th>Workflow Step</th><th>Actions</th></tr></thead><tbody id="rows"><tr><td colspan="8" style="text-align:center;color:#7faac4">No accounts added yet. Add an account above and connect it with Official Login.</td></tr></tbody></table></div>
+<div class="notice">Official Facebook sign-in only: sign-in opens in your system browser through Facebook's official login page. The access token is stored encrypted by the local backend and is never displayed. Disconnecting removes the encrypted token from this PC.</div>
+</div>
+</section>
+<section id="services" class="view">
+<div class="panel"><div class="panelhead">ADD / EDIT SERVICE</div>
+<div class="svc-grid">
+<div class="svc-field"><label for="svcTabs">Number of Tabs</label><input id="svcTabs" type="number" min="1" step="1" placeholder="e.g. 5"></div>
+<div class="svc-field"><label for="svcCondition">Condition</label><select id="svcCondition"><option value="">Select condition</option><option>New</option><option>Old</option></select></div>
+<div class="svc-field"><label for="svcCategory">Category</label><select id="svcCategory"><option value="">Select category</option><option>Household</option><option>Tools</option><option>Car Parts</option><option>Auto Parts</option><option>Furniture</option><option>Electronics</option><option>Other</option></select></div>
+<div class="svc-field"><label for="svcPrice">Price</label><input id="svcPrice" type="text" maxlength="40" inputmode="decimal" placeholder="e.g. 79.99" autocomplete="off"></div>
+<div class="svc-field svc-span"><label for="svcTitle">Title</label><input id="svcTitle" type="text" maxlength="200" placeholder="Enter product or service title"></div>
+<div class="svc-field svc-span"><label for="svcDescription">Description</label><textarea id="svcDescription" rows="5" maxlength="5000" placeholder="Enter complete product or service details"></textarea></div>
+</div>
+<div class="svc-loc"><div class="subhead cyan">⌖ Location Settings</div>
+<div class="svc-grid">
+<div class="svc-field"><label>Location &amp; Posting Method</label><div class="svc-loc-opts" id="svcLocOpts">
+<label class="svc-opt"><input type="radio" name="svcLoc" value="Search Location" checked> Search Location</label>
+<label class="svc-opt"><input type="radio" name="svcLoc" value="GPS Location"> GPS Location</label>
+<label class="svc-opt"><input type="radio" name="svcLoc" value="One by One"> One by One</label>
+<label class="svc-opt"><input type="radio" name="svcLoc" value="Random"> Random</label>
+</div></div>
+<div class="svc-field"><label for="svcLocation">Location (city, ZIP or address)</label><input id="svcLocation" type="text" maxlength="300" placeholder="e.g. New York, NY or 10001"></div>
+</div></div>
+<div class="svc-pics"><div class="svc-pics-head"><div class="subhead cyan">▧ Upload Pictures</div><span class="svc-pic-count" id="svcPicCount">0 / 10 pictures</span></div>
+<div class="svc-pics-bar"><button type="button" class="upload svc-upload" onclick="document.getElementById('svcPicsInput').click()">＋ Upload Pictures</button><input id="svcPicsInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple hidden><input id="svcReplaceInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden><span class="svc-hint">JPG, JPEG or PNG — maximum 10 pictures, up to 8 MB each.</span></div>
+<div id="svcPicGrid" class="pics-grid"><div class="svc-empty">No pictures uploaded yet.</div></div></div>
+<div class="svc-actions">
+<button type="button" class="svc-btn" onclick="svcSaveDraft()">Save Draft</button>
+<button type="button" class="svc-btn svc-save" onclick="svcSaveService()">Save Service</button>
+<button type="button" class="svc-btn svc-update" onclick="svcUpdateService()">Update Service</button>
+<button type="button" class="svc-btn svc-edit" onclick="svcEditService()">Edit Service</button>
+<button type="button" class="svc-btn svc-delete" onclick="svcDeleteService()">Delete Service</button>
+<button type="button" class="svc-btn svc-reset" onclick="svcResetForm()">Reset Form</button>
+</div>
+<div class="message" id="svcMsg">Fill in the service details, then Save Draft or Save Service. Saved services are available to the Auto Listing workflow in Statistics.</div>
+</div>
+<div class="account svc-library"><div class="accounthead"><b>☷ Saved Services &amp; Drafts</b><span class="svc-pic-count" id="svcRecordCount">0 records</span></div>
+<div class="svc-lib-row"><label for="svcSelect" style="margin:0;white-space:nowrap">Select record</label><select id="svcSelect" onchange="svcHintSelection()"><option value="">— No saved services or drafts —</option></select></div>
+<div class="svc-table-wrap"><table><thead><tr><th>Type</th><th>Title</th><th>Price</th><th>Category</th><th>Condition</th><th>Tabs</th><th>Pictures</th><th>Updated</th></tr></thead><tbody id="svcRows"><tr><td colspan="8" style="text-align:center;color:#7faac4">No services or drafts saved yet</td></tr></tbody></table></div>
+</div>
+</section>
+<section id="statistics" class="view">
+<div class="panel">
+<div class="panelhead">📊 LISTING STATISTICS</div>
+<div class="stats">
+<div class="stat kpi-tile"><span class="kpi-ico">📦</span><div><b id="statTotal">0</b><span>Total Listings</span></div></div>
+<div class="stat kpi-tile"><span class="kpi-ico">✅</span><div><b id="statSuccess">0</b><span>Successful Listings</span></div></div>
+<div class="stat kpi-tile"><span class="kpi-ico">⏳</span><div><b id="statProgress">0</b><span>In Progress</span></div></div>
+<div class="stat kpi-tile"><span class="kpi-ico">⚠️</span><div><b id="statFailed">0</b><span>Failed Listings</span></div></div>
+</div>
+<div class="rp-summary" id="statBreakdown" style="margin-top:10px">Loading statistics…</div>
+</div>
+<div class="panel" id="autoListingPanel">
+<div class="panelhead">⚡ AUTO LISTING</div>
+<div class="le-grid">
+<div class="le-field"><label for="task">Automation / Listing Task</label><select id="task" aria-label="Listing Task"><option>Prepare Listing Drafts</option><option>Ultra Listing 100 Max</option></select></div>
+<div class="le-field"><label for="alAccount">Account (Official Login required)</label><select id="alAccount" aria-label="Account"><option value="">Loading accounts…</option></select></div>
+<div class="le-field"><label for="alListing">Prepared Listing Draft</label><select id="alListing" aria-label="Listing draft"><option value="">Loading listing drafts…</option></select></div>
+</div>
+<div class="le-grid" style="margin-top:10px">
+<div class="le-field"><label for="alService">Saved Service (Edit Service Data)</label><select id="alService" aria-label="Saved service"><option value="">No saved service — use prepared listing draft below</option></select></div>
+<div class="le-field"><label>Automatic draft preparation</label><div class="rp-summary" id="alServiceHint" style="margin:0">Select a saved Service from Edit Service Data to automatically retrieve its Title, Description, Price, Category, Condition, Location and Images. The workflow prepares a listing draft with the saved price, category, condition and images, then shows progress in Task in Progress and asks for your confirmation before publishing.</div></div>
+</div>
+<div class="le-grid" style="margin-top:12px;grid-template-columns:auto 1fr">
+<button type="button" class="startservice" id="startListingBtn" onclick="alStart()">▶ Start Auto Listing</button>
+<div class="hb-controls" style="margin-bottom:0">
+<button type="button" class="ck-btn ck-cyan" id="alPauseBtn" onclick="alPause()">⏸ Pause</button>
+<button type="button" class="ck-btn ck-cyan" id="alResumeBtn" onclick="alResume()">▶ Resume</button>
+<button type="button" class="ck-btn ck-gray" id="alStopBtn" onclick="alStop()">■ Stop</button>
+<button type="button" class="ck-btn ck-blue" id="alOpenTaskBtn" onclick="openTaskWindow()">↗ Open Task in Progress Window</button>
+</div>
+</div>
+<div class="le-progress">
+<div class="le-progress-head"><span id="leStatusLabel">IDLE</span><b id="leProgressPct">0%</b></div>
+<div class="le-bar" id="leProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="le-bar-fill" id="leProgressFill"></div></div>
+<div class="message" id="leMsg">Select the listing task, the account connected with Official Login and either a saved service (Edit Service Data) or a prepared listing draft, then click Start Auto Listing. The Task in Progress window opens, fills the real Marketplace form, saves a draft and waits for your review and confirmation before anything is published.</div>
+<div class="al-steps" id="alAccountStatus"></div>
+</div>
+</div>
+<div class="panel">
+<div class="panelhead">🧾 WORKFLOW RESULTS</div>
+<div class="al-results" id="alResults"><div class="rp-empty">No workflow results yet. Start Auto Listing to begin.</div></div>
+<div class="notice">Results shown here are the real outcomes returned by the backend. A listing is counted as successful only after Facebook confirms it was published following your explicit confirmation. Ultra Listing 100 Max is hard-limited to 100 listings per run. Pausing, stopping or declining publishing returns the draft to the inventory — nothing is marked as published unless it really was.</div>
+</div>
+</section>
+<section id="settings" class="view">
+<div class="panel">
+<div class="cp-top"><div class="panelhead" style="margin:0">CHROME PROFILES</div><button type="button" id="cpRefreshBtn" class="cp-btn cp-blue cp-sm" onclick="cpLoadProfiles()">⟳ Refresh Profiles</button></div>
+<div class="cp-backend"><span id="cpBackendDot" class="cp-dot"></span><span id="cpBackendText">Checking Chrome Profile service…</span></div>
+<div class="cp-owned">
+<span class="cp-owned-label">Application-owned profiles</span>
+<input type="text" id="cpNewName" maxlength="60" placeholder="New app-owned profile name" autocomplete="off">
+<button type="button" class="cp-btn cp-green cp-sm cp-create-btn" id="cpCreateBtn" onclick="cpCreateOwned()">＋ Create Owned Profile</button>
+<span class="cp-owned-note">App-owned profiles are stored inside this app's data folder and marked as owned. Only app-owned profiles can be renamed or permanently deleted here; personal Chrome profiles are never modified.</span>
+</div>
+<div class="cp-toolbar">
+<label class="cp-selall" for="cpSelectAll"><input type="checkbox" id="cpSelectAll"> Select All</label>
+<span class="cp-selcount">Selected: <b id="cpSelectedCount">0</b> / <b id="cpTotalCount">0</b></span>
+<label class="cp-delay" for="cpDelay">Slow Open delay (ms)<input type="number" id="cpDelay" value="1500" min="0" max="120000" step="100" inputmode="numeric"></label>
+</div>
+<div class="cp-actions">
+<button type="button" class="cp-btn cp-green" data-cp-action="fast" onclick="cpOpenSelected('fast')">⚡ Open Selected</button>
+<button type="button" class="cp-btn cp-green" data-cp-action="select-all-open" onclick="cpSelectAllOpen()">✅ Select All Open</button>
+<button type="button" class="cp-btn cp-cyan" data-cp-action="slow" onclick="cpOpenSelected('slow')">▶ Slow Open</button>
+<button type="button" class="cp-btn cp-cyan" data-cp-action="close-selected" onclick="cpCloseSelected()">⏹ Close Selected</button>
+<button type="button" class="cp-btn cp-orange" data-cp-action="close-all" onclick="cpCloseAll()">⏹ Close All</button>
+<button type="button" class="cp-btn cp-red" data-cp-action="delete-selected" onclick="cpDeleteSelected()">✖ Delete Selected</button>
+<button type="button" class="cp-btn cp-allred" data-cp-action="delete-all" onclick="cpDeleteAll()">⛔ ALL DELETE</button>
+</div>
+<div class="message cp-msg" id="cpMsg">Select Chrome profiles to open or remove. Only profiles created and owned by this app are permanently deleted; personal Chrome profiles are only removed from this app list.</div>
+<div class="cp-table-wrap"><table class="cp-table">
+<thead><tr><th class="cp-checkcol">Select</th><th>Profile Name</th><th class="cp-folder-col">Chrome Folder</th><th>Profile Status</th><th>Action</th></tr></thead>
+<tbody id="cpRows"><tr><td colspan="5" class="cp-empty">Loading Chrome profiles…</td></tr></tbody>
+</table></div>
+<div class="notice">Open Selected launches every selected profile independently at the same time. Select All Open selects every listed profile and launches them together. Slow Open launches selected profiles one by one with the delay above. Close Selected / Close All stop Chrome processes only for application-owned profiles (personal Chrome windows are not closed by the app) and show a clear result for each profile. Delete actions ask for confirmation first: application-owned profiles are permanently deleted, while personal Chrome profiles are only removed from this app list and their Chrome browser data is never deleted or changed.</div>
+</div>
+<div class="panel">
+<div class="panelhead">REPORTS &amp; LOGS</div>
+<div class="message" id="log">Local backend started. No external automation has run.</div>
+<div class="rp-tabs" role="tablist" aria-label="Reports and logs sections">
+<button type="button" class="rp-tab active" data-rptab="activity">Activity Log</button>
+<button type="button" class="rp-tab" data-rptab="launches">Chrome Launch Logs</button>
+<button type="button" class="rp-tab" data-rptab="services">Service Operations</button>
+<button type="button" class="rp-tab" data-rptab="errors">Error Reports</button>
+</div>
+<div class="rp-filters">
+<label data-rp-for="activity">Category<select id="rpCategory"><option value="">All categories</option><option value="app">app</option><option value="auth">auth</option><option value="chrome_profile">chrome_profile</option><option value="service">service</option><option value="database">database</option><option value="settings">settings</option><option value="report">report</option><option value="http">http</option><option value="ipc">ipc</option><option value="backend">backend</option><option value="error">error</option></select></label>
+<label data-rp-for="activity">Level<select id="rpLevel"><option value="">All levels</option><option value="info">info</option><option value="warn">warn</option><option value="error">error</option></select></label>
+<label data-rp-for="launches">Launch Mode<select id="rpMode"><option value="">All modes</option><option value="single">single</option><option value="fast">fast</option><option value="slow">slow</option></select></label>
+<label data-rp-for="launches">Launch Status<select id="rpStatus"><option value="">All statuses</option><option value="Launched">Launched</option><option value="Failed">Failed</option></select></label>
+<label data-rp-for="errors">Error State<select id="rpResolved"><option value="">All errors</option><option value="0">Open</option><option value="1">Resolved</option></select></label>
+<label data-rp-for="activity launches services errors">From<input type="date" id="rpFrom"></label>
+<label data-rp-for="activity launches services errors">To<input type="date" id="rpTo"></label>
+<label class="rp-search" data-rp-for="activity launches services errors">Search<input type="text" id="rpSearch" maxlength="100" placeholder="Search text…"></label>
+<label data-rp-for="activity launches services errors">Rows<select id="rpLimit"><option value="50">50</option><option value="100" selected>100</option><option value="250">250</option></select></label>
+<button type="button" class="cp-btn cp-cyan cp-sm" id="rpRefreshBtn" onclick="rpRefresh()">⟳ Refresh</button>
+</div>
+<div class="rp-summary" id="rpSummary">Open Refresh to load records from the local database.</div>
+<div class="rp-table-wrap"><table class="rp-table"><thead id="rpHead"></thead><tbody id="rpBody"><tr><td class="rp-empty">No report data loaded yet.</td></tr></tbody></table></div>
+<div class="notice">Reports are read from the local SQLite database, newest first. Error reports can be resolved or reopened. Chrome launch logs and service operations are also available as dedicated tabs.</div>
+</div>
+<div class="panel rp-panel">
+<div class="panelhead">DATABASE BACKUP &amp; RESTORE</div>
+<div class="bk-status">
+<div class="bk-card"><b>Database integrity</b><span id="bkIntegrity">Checking…</span></div>
+<div class="bk-card"><b>Startup recovery</b><span id="bkRecovery">Checking…</span></div>
+</div>
+<div class="bk-bar">
+<label for="bkLabel">Backup label (optional — lowercase letters, numbers and hyphens only)<input type="text" id="bkLabel" maxlength="40" placeholder="manual" autocomplete="off"></label>
+<button type="button" class="cp-btn cp-green cp-sm" id="bkBackupBtn" onclick="bkBackupNow()">＋ Backup Now</button>
+<button type="button" class="cp-btn cp-blue cp-sm" onclick="bkRefresh()">⟳ Refresh Backups</button>
+</div>
+<div class="message bk-msg" id="bkMsg">Database backups are stored in the app data backups folder. Restore requires confirmation and creates a pre-restore safety backup first.</div>
+<div class="rp-table-wrap"><table class="rp-table" style="min-width:640px"><thead><tr><th>Label</th><th>File Name</th><th>Size</th><th>Created</th><th>Action</th></tr></thead><tbody id="bkRows"><tr><td colspan="5" class="rp-empty">Loading backups…</td></tr></tbody></table></div>
+<div class="notice">Restore replaces the current local database with the selected backup. A safety backup of the current database is created first, and the restore is rolled back if it fails. Personal Chrome profile data is never touched.</div>
+</div>
+</section>
+<section id="about" class="view">
+<div class="panel">
+<div class="panelhead">ℹ️ ABOUT HAMMAD JATT BOT V4.1</div>
+<div class="tip-grid">
+<div class="tip-row"><span class="tip-label">Application</span><span class="tip-value">Hammad Jatt Bot V4.1 — Professional Auto Listing</span></div>
+<div class="tip-row"><span class="tip-label">Version</span><span class="tip-value">V4.1 · Professional Edition · Windows 10 desktop (Electron)</span></div>
+<div class="tip-row"><span class="tip-label">Main sections</span><span class="tip-value">Dashboard · Cookies Management · Account List · Statistics · Settings · About</span></div>
+<div class="tip-row"><span class="tip-label">Storage</span><span class="tip-value">Local SQLite database and encrypted token vault on this PC</span></div>
+</div>
+<p class="al-steps"><b>What it does:</b> prepare listing drafts once in the Listing Preparation inventory (title, description, price, category, condition, location and up to 10 pictures), connect accounts with official Facebook sign-in, then run the browser-connected auto listing workflow. The embedded Marketplace browser opens in a separate <b>Task in Progress</b> window without any duplicate listing editor forms.</p>
+<p class="al-steps"><b>Listing workflow:</b> read the prepared listing → load title, description, price, category, condition and pictures → open the supported Marketplace listing workflow → fill the supported fields → save the draft where available → show the listing for review → require your confirmation → publish only after confirmation → verify the result and record the real status.</p>
+<p class="al-steps"><b>Security:</b></p>
+<ul class="about-list">
+<li>Official Facebook sign-in (OAuth) only — no cookie injection, no token extraction and no authentication bypass.</li>
+<li>Raw cookies, passwords, session tokens and OTPs are never requested, displayed, logged or stored. Cookie Status is always “Not Stored”.</li>
+<li>Access tokens are stored encrypted (AES-256-GCM) by the local backend and never shown to the dashboard.</li>
+<li>The frontend has no Node.js or filesystem access; all operations go through an explicit allowlist.</li>
+<li>Nothing is published automatically: every listing waits for your review and explicit confirmation in the Task in Progress window.</li>
+<li>Personal Chrome profiles are never modified or deleted — only app-owned profiles inside the application data folder can be removed.</li>
+</ul>
+<p class="al-steps"><b>Limitations:</b> the embedded browser only accepts Facebook/Meta addresses; live publishing requires a signed-in Facebook session completed manually by you inside the Task in Progress window; builds are not code-signed; no CSV import or export exists by design.</p>
+</div>
+</section>
+<div id="toast" class="message" role="status">Ready.</div>
+</main></div>
+<script>
+function notify(t){const toast=document.getElementById('toast');if(toast)toast.textContent=t;const lg=document.getElementById('log');if(lg)lg.textContent=t}
+function leEl(id){return document.getElementById(id)}
+function lqEl(id){return document.getElementById(id)}
+function acctSay(text,kind){const m=document.getElementById('acctMsg');if(m){m.textContent=String(text||'');m.className='message'+(kind==='err'?' err':kind==='ok'?' ok':kind==='warn'?' warn':'')}notify(text)}
+function renderAccountList(){
+  const tb=leEl('rows');
+  const authCount=ckAccounts.filter(a=>a.authStatus===CK_AUTH_YES).length;
+  const sc=leEl('statConnected');if(sc)sc.textContent=String(authCount);
+  if(!tb)return;
+  tb.innerHTML='';
+  if(!ckAccounts.length){ckEmptyRow(tb,8,'No accounts added yet. Add an account above and connect it with Official Login.');return}
+  const w=wfWorkflow();
+  const wfActive=!!(w&&w.active===true&&['running','paused','awaiting_confirmation','publishing'].indexOf(String(w.status))>=0);
+  ckAccounts.forEach(a=>{
+    const authed=a.authStatus===CK_AUTH_YES;
+    const tr=document.createElement('tr');
+    ckAddCell(tr,a.id);
+    ckAddCell(tr,a.name);
+    ckAddCell(tr,'@'+a.username);
+    ckAddCell(tr,ckBadge(authed?'Connected':'Not Connected',authed?'ok':'no'));
+    ckAddCell(tr,ckBadge(a.authStatus||CK_AUTH_NONE,authed?'ok':'no'));
+    ckAddCell(tr,ckBadge(a.cookieStatus||CK_COOKIE_STATUS));
+    let step=authed?'Ready for auto listing':'Official Login required';
+    if(authed&&wfActive&&w.accountId===a.id){step=(TIP_STATUS_LABEL[String(w.status)]||String(w.status||'UNKNOWN'))+' · '+(Number(w.progress)||0)+'%'+(w.stage?' · '+w.stage:'')}
+    ckAddCell(tr,step);
+    const act=document.createElement('div');act.className='ck-actions';
+    if(authed)act.appendChild(ckBtn('Disconnect','del',()=>ckOfficialDisconnect(a.id)));
+    else act.appendChild(ckBtn('Official Login','auth',()=>ckOfficialLogin(a.id)));
+    act.appendChild(ckBtn('Check Status','look',()=>ckCheckStatus(a.id)));
+    act.appendChild(ckBtn('Delete','del',()=>ckDelete(a.id)));
+    ckAddCell(tr,act);
+    tb.appendChild(tr);
+  });
+}
+async function accountListRefresh(){await ckLoadAuthServerStatus();await ckRefresh();await lqRefresh(true);renderAccountList();alRenderStats();const authCount=ckAccounts.filter(a=>a.authStatus===CK_AUTH_YES).length;notify('Account List refreshed: '+ckAccounts.length+' account(s), '+authCount+' authenticated.')}
+async function accountListAdd(){
+  const nameEl=leEl('acctName'),userEl=leEl('acctUser');
+  if(!nameEl||!userEl)return;
+  const name=String(nameEl.value||'').trim(),username=String(userEl.value||'').trim();
+  const err=ckCheckMeta(name,username);
+  if(err){acctSay('Cannot add account: '+err+'.','err');return}
+  if(ckAccounts.some(a=>String(a.username||'').toLowerCase()===username.toLowerCase())){acctSay('Cannot add account: username is already saved.','err');return}
+  const now=new Date().toISOString();
+  const rec=ckMakeRecord('ACC-'+ckNextNumber(),name,username,now);
+  try{await ckPut(rec)}catch(e){acctSay('Could not add account: '+((e&&e.message)||'storage error'),'err');return}
+  nameEl.value='';userEl.value='';
+  await ckRefresh();
+  renderAccountList();
+  acctSay('Account added: '+rec.id+' — '+rec.name+' (@'+rec.username+'). Click Official Login to connect it with the official Facebook sign-in.','ok');
+}
+const LQ_STATUS_LABELS={draft:'Draft',queued:'Queued',processing:'Processing',published:'Published',manual_required:'Manual Required',published_manually:'Published Manually',failed:'Failed',cancelled:'Cancelled'};
+const LQ_CONDITIONS=['New','Used - Like New','Used - Good','Used - Fair'];
+const LQ_FIELD_IDS={title:'lqEditTitle',description:'lqEditDesc',price:'lqEditPrice',category:'lqEditCategory',condition:'lqEditCondition',location:'lqEditLocation',images:'lqEditImages',tags:'lqEditTags'};
+let lqState={items:[],summary:null,batchId:'',selectedId:'',editingImages:[],editingId:'',editingIsNew:false,busy:false};
+function lqFind(id){return lqState.items.find(x=>x&&x.id===id)||null}
+function lqStatusLabel(s){return LQ_STATUS_LABELS[s]||String(s||'unknown')}
+function lqStatusClass(s){return s==='published'||s==='published_manually'?'ok':s==='failed'?'err':s==='manual_required'||s==='processing'?'warn':''}
+function lqBatchId(){const it=lqFind(lqState.selectedId);if(it&&it.batchId)return it.batchId;return lqState.batchId||(lqState.items[0]?lqState.items[0].batchId:'')}
+function lqSay(text,kind){const m=lqEl('lqMsg');if(!m)return;m.textContent=text;m.className='message'+(kind==='err'?' err':kind==='ok'?' ok':kind==='warn'?' warn':'')}
+function lqSayEdit(text,kind){const m=lqEl('lqEditMsg');if(!m)return;m.textContent=text;m.className='message'+(kind==='err'?' err':kind==='ok'?' ok':kind==='warn'?' warn':'')}
+function lqFillCategories(list){const dl=lqEl('lqCategoryList');if(!dl||!Array.isArray(list))return;dl.innerHTML='';list.forEach(c=>{const o=document.createElement('option');o.value=String(c);dl.appendChild(o)})}
+function lqRenderSummary(){const s=lqState.summary||{};const total=Number(s.total)||0,drafts=Number(s.drafts)||0,published=Number(s.published)||0,manually=Number(s.publishedManually)||0,manualRequired=Number(s.manualRequired)||0,failed=Number(s.failed)||0,pending=(Number(s.queued)||0)+(Number(s.processing)||0),cancelled=Number(s.cancelled)||0,dupCount=(lqState.items||[]).filter(x=>x&&x.duplicateOf).length;const el=lqEl('lqSummary');if(el){el.innerHTML='';const add=(txt,bold,color)=>{if(bold){const b=document.createElement('b');if(color)b.style.color=color;b.textContent=String(txt);el.appendChild(b)}else el.appendChild(document.createTextNode(String(txt)))};add('Inventory: ',false);add(total,true);add(' listing(s) — ',false);add(drafts,true);add(' draft(s) · ',false);add(published+manually,true,'#8fffc4');add(' published · ',false);add(pending,true);add(' in progress · ',false);add(failed,true,'#ffb3cc');add(' failed',false);if(manualRequired){add(' · ',false);add(manualRequired,true,'#ffd76a');add(' manual required',false)}if(cancelled){add(' · '+cancelled+' cancelled',false)}if(dupCount){add(' · ',false);add(dupCount,true,'#ffd76a');add(' duplicate(s) flagged',false)}add('.',false)}alRenderStats()}
+function lqRender(){const tb=lqEl('lqRows');if(!tb)return;tb.innerHTML='';if(!lqState.items.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=9;td.className='rp-empty';td.textContent='No listing drafts yet. Click "＋ New Draft" to prepare a listing, then start it from the Statistics section.';tr.appendChild(td);tb.appendChild(tr);alSyncListings();return}lqState.items.forEach(it=>{const tr=document.createElement('tr');if(it.id===lqState.selectedId)tr.className='lq-selected';tr.dataset.id=it.id;const tdNum=document.createElement('td');tdNum.className='lq-nowrap';tdNum.textContent=String(it.position);tr.appendChild(tdNum);const tdTitle=document.createElement('td');const tt=document.createElement('div');tt.style.fontWeight='800';tt.textContent=it.title||'(no title)';if(it.duplicateOf){const dupRow=lqFind(it.duplicateOf);const dspan=document.createElement('span');dspan.className='rp-badge warn';dspan.style.marginLeft='6px';dspan.textContent='Duplicate of #'+(dupRow?dupRow.position:'?');dspan.title='Same title, price, category, condition and location as another draft in the inventory.';tt.appendChild(document.createTextNode(' '));tt.appendChild(dspan)}tdTitle.appendChild(tt);const sub=document.createElement('div');sub.className='lq-sub';sub.textContent=(it.description?it.description.slice(0,140):'No description')+(it.images&&it.images.length?' · '+it.images.length+' image(s)':'');tdTitle.appendChild(sub);tr.appendChild(tdTitle);const tdSt=document.createElement('td');const badge=document.createElement('span');badge.className='rp-badge'+(lqStatusClass(it.status)?' '+lqStatusClass(it.status):'');badge.textContent=lqStatusLabel(it.status);tdSt.appendChild(badge);tr.appendChild(tdSt);const tdCond=document.createElement('td');tdCond.textContent=it.condition||'—';tr.appendChild(tdCond);['price','category','location'].forEach(k=>{const td=document.createElement('td');td.textContent=it[k]?(k==='price'?'$'+it[k]:it[k]):'—';tr.appendChild(td)});const tdRes=document.createElement('td');if(it.status==='published'){tdRes.className='lq-ok';tdRes.textContent='Published on Facebook Marketplace'+(it.manualUrl?' — '+it.manualUrl:'')}else if(it.status==='published_manually'){tdRes.className='lq-ok';tdRes.textContent='Marked as published manually'+(it.manualUrl?' — '+it.manualUrl:'')}else if(it.status==='manual_required'){tdRes.className='lq-sub';tdRes.textContent='Waiting for manual review.'}else if(it.status==='failed'){tdRes.className='lq-err';tdRes.textContent='Not published'+(it.errorCode?' ['+it.errorCode+']':'')+': '+(it.errorMessage||'failed')}else if(it.status==='cancelled'){tdRes.className='lq-sub';tdRes.textContent=it.errorMessage||'Not attempted.'}else if(it.status==='draft'){tdRes.className='lq-sub';tdRes.textContent='Saved draft — not published. Start it from Statistics → Auto Listing when the account is connected.'}else if(it.status==='processing'){tdRes.className='lq-sub';tdRes.textContent='In the Task in Progress browser workflow — not published yet.'}else{tdRes.className='lq-sub';tdRes.textContent='Waiting in the queue.'}tr.appendChild(tdRes);const tdAct=document.createElement('td');tdAct.className='lq-nowrap';tdAct.appendChild(ckBtn('Edit','edit',()=>lqOpenEditor(it.id)));tdAct.appendChild(document.createTextNode(' '));tdAct.appendChild(ckBtn('Delete','del',()=>lqDelete(it.id)));tr.appendChild(tdAct);tb.appendChild(tr)});alSyncListings()}
+function lqRenderImgInfo(){const box=lqEl('lqEditImgInfo');if(!box)return;box.innerHTML='';const dataImgs=lqState.editingImages.filter(x=>/^data:/i.test(x));const info=document.createElement('span');info.textContent=dataImgs.length?('Uploaded image files in this draft: '+dataImgs.length+' of 10.'):'No uploaded image files in this draft yet.';box.appendChild(info);dataImgs.forEach(img=>{const idx=lqState.editingImages.indexOf(img);const wrap=document.createElement('span');wrap.className='lq-nowrap';const im=document.createElement('img');im.className='lq-thumb';im.alt='Draft image';im.src=img;wrap.appendChild(im);const b=ckBtn('✕','del',()=>{lqState.editingImages.splice(idx,1);lqRenderImgInfo()});b.title='Remove image';wrap.appendChild(b);box.appendChild(wrap)});lqRenderPreview()}
+function lqNorm(v){return String(v==null?'':v).toLowerCase().replace(/\s+/g,' ').trim()}
+function lqPriceNorm(v){const raw=String(v==null?'':v).trim();const m=raw.replace(/,/g,'').match(/^\$?\s*(\d{1,9}(?:\.\d{1,2})?)$/);return m?String(Number(m[1])):lqNorm(raw)}
+function lqDraftKey(f){return [lqNorm(f.title),lqPriceNorm(f.price),lqNorm(f.category),lqNorm(f.condition),lqNorm(f.location)].join('|')}
+function lqEditorFields(){const urls=String(lqEl('lqEditImages').value||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const dataImgs=lqState.editingImages.filter(x=>/^data:/i.test(x));return {title:lqEl('lqEditTitle').value,description:lqEl('lqEditDesc').value,price:lqEl('lqEditPrice').value,category:lqEl('lqEditCategory').value,condition:lqEl('lqEditCondition').value,location:lqEl('lqEditLocation').value,tags:lqEl('lqEditTags').value,urls:urls,dataImgs:dataImgs,images:urls.concat(dataImgs)}}
+function lqValidateDraft(f){const errs=[];const title=String(f.title||'').trim();if(!title)errs.push({field:'title',message:'Title is required.'});else if(title.length>200)errs.push({field:'title',message:'Title must be 200 characters or fewer.'});const desc=String(f.description||'').trim();if(!desc)errs.push({field:'description',message:'Description is required.'});else if(desc.length>4000)errs.push({field:'description',message:'Description must be 4000 characters or fewer.'});const priceRaw=String(f.price||'').trim();if(!priceRaw)errs.push({field:'price',message:'Price is required.'});else{const m=priceRaw.replace(/,/g,'').match(/^\$?\s*(\d{1,9}(?:\.\d{1,2})?)$/);if(!m)errs.push({field:'price',message:'Price must be a number such as 25 or 25.50.'});else if(!(Number(m[1])>0))errs.push({field:'price',message:'Price must be greater than 0.'})}const cat=String(f.category||'').trim();if(!cat)errs.push({field:'category',message:'Category is required.'});else if(cat.length>80)errs.push({field:'category',message:'Category must be 80 characters or fewer.'});const cond=String(f.condition||'').trim();if(!cond)errs.push({field:'condition',message:'Condition is required.'});else if(!LQ_CONDITIONS.some(c=>c.toLowerCase()===cond.toLowerCase()))errs.push({field:'condition',message:'Condition must be one of: '+LQ_CONDITIONS.join(', ')+'.'});const loc=String(f.location||'').trim();if(!loc)errs.push({field:'location',message:'Location is required.'});else if(loc.length>200)errs.push({field:'location',message:'Location must be 200 characters or fewer.'});if(f.images.length>10)errs.push({field:'images',message:'A listing can have at most 10 images.'});const badUrl=f.urls.find(u=>{if(/^data:/i.test(u))return false;if(u.length>1000)return true;try{const p=new URL(u);return p.protocol!=='https:'&&p.protocol!=='http:'}catch(e){return true}});if(badUrl)errs.push({field:'images',message:'Each image must be an http(s) URL or a PNG, JPEG or WEBP image.'});return errs}
+function lqFindClientDuplicate(f){const title=String(f.title||'').trim();if(!title)return null;const key=lqDraftKey(f);return (lqState.items||[]).find(x=>x&&x.id!==lqState.editingId&&x.status!=='cancelled'&&lqDraftKey(x)===key)||null}
+function lqApplyInvalid(fields){Object.keys(LQ_FIELD_IDS).forEach(k=>{const el=lqEl(LQ_FIELD_IDS[k]);if(el&&el.classList)el.classList.toggle('lq-invalid',!!(fields&&fields[k]))})}
+function lqRenderPreview(){const box=lqEl('lqEditPreview');if(!box||!lqEl('lqEditTitle'))return;const f=lqEditorFields();const errs=lqValidateDraft(f);const errFields={};errs.forEach(e=>{errFields[e.field]=true});const dup=lqFindClientDuplicate(f);const check=lqEl('lqEditCheck');if(check){check.innerHTML='';const labels=[['title','Title'],['description','Description'],['price','Price'],['category','Category'],['condition','Condition'],['location','Location']];labels.forEach(pair=>{const ok=!errFields[pair[0]];const span=document.createElement('span');span.className='lq-chip '+(ok?'ok':'missing');span.textContent=(ok?'✓ ':'✗ ')+pair[1];if(!ok){const e=errs.find(x=>x.field===pair[0]);span.title=e?e.message:''}check.appendChild(span)});const imgCount=f.images.length;const imgChip=document.createElement('span');imgChip.className='lq-chip '+(errFields.images?'missing':(imgCount?'ok':'warn'));imgChip.textContent=(errFields.images?'✗ ':'')+'Images: '+imgCount+' of 10'+(imgCount?'':' — add one for the browser workflow');check.appendChild(imgChip);if(dup){const dc=document.createElement('span');dc.className='lq-chip warn';dc.textContent='⚠ Duplicate of #'+dup.position+' "'+String(dup.title||'').slice(0,40)+'"';check.appendChild(dc)}const ready=!errs.length&&!dup&&imgCount>0;const rc=document.createElement('span');rc.className='lq-chip '+(ready?'ok':'missing');rc.textContent=ready?'✓ Ready for the Task in Progress browser workflow':(dup&&!errs.length?'⚠ Duplicate — tick "Allow duplicate draft" or change the fields':'✗ Not ready for the browser workflow yet');check.appendChild(rc)}const card=lqEl('lqEditCard');if(card){card.innerHTML='';const t=document.createElement('div');t.className='lq-preview-title';t.textContent=String(f.title||'').trim()||'(no title yet)';card.appendChild(t);const meta=document.createElement('div');meta.className='lq-preview-meta';const priceRaw=String(f.price||'').trim();const parts=[];parts.push(priceRaw?('Price: $'+(errFields.price?priceRaw+' (invalid)':priceRaw)):'Price: not set');parts.push('Category: '+(String(f.category||'').trim()||'not set'));parts.push('Condition: '+(String(f.condition||'').trim()||'not set'));parts.push('Location: '+(String(f.location||'').trim()||'not set'));if(String(f.tags||'').trim())parts.push('Tags: '+String(f.tags).trim());meta.textContent=parts.join('  ·  ');card.appendChild(meta);const desc=document.createElement('div');desc.className='lq-preview-desc';desc.textContent=String(f.description||'').trim()||'(no description yet)';card.appendChild(desc);const imgs=document.createElement('div');imgs.className='lq-preview-imgs';f.images.forEach((src,idx)=>{const wrap=document.createElement('span');if(/^data:image\/(png|jpe?g|webp);base64,/i.test(src)||/^https?:\/\//i.test(src)){const im=document.createElement('img');im.className='lq-thumb';im.alt='Image preview '+(idx+1);im.src=src;im.title=/^data:/i.test(src)?'Uploaded image file':'Image URL: '+src;im.onerror=function(){this.style.display='none';if(!wrap.querySelector('.lq-thumb-bad')){const ph=document.createElement('span');ph.className='lq-thumb-bad';ph.textContent='No preview';wrap.appendChild(ph)}};wrap.appendChild(im)}else{const ph=document.createElement('span');ph.className='lq-thumb-bad';ph.textContent='Invalid URL';wrap.appendChild(ph)}imgs.appendChild(wrap)});if(!f.images.length){const none=document.createElement('span');none.className='lq-sub';none.textContent='No images yet — paste image URLs or add local image files below. Image previews appear here.';imgs.appendChild(none)}card.appendChild(imgs);const note=document.createElement('div');note.className='lq-preview-note'+(errs.length||dup?'':' ok');const imgCount=f.images.length;note.textContent=errs.length?('Validation: '+errs.length+' problem(s) — '+errs[0].message):dup?('Duplicate warning: #'+dup.position+' "'+String(dup.title||'')+'" has the same title, price, category, condition and location. Tick "Allow duplicate draft" to save it anyway.'):(imgCount?'Validation passed. Drafts are stored locally — nothing is published until you review and confirm inside Task in Progress.':'Fields are valid. Add at least one image before starting the Task in Progress browser workflow.');card.appendChild(note)}lqApplyInvalid(errFields)}
+function lqLoadEditor(it,isNew){lqState.editingId=isNew?'':((it&&it.id)||'');lqState.editingIsNew=!!isNew;lqState.editingImages=it&&Array.isArray(it.images)?it.images.slice():[];const head=lqEl('lqEditHead');if(head)head.textContent=isNew?'＋ New Listing Draft':'✎ Edit Listing Draft';lqEl('lqEditMeta').textContent=isNew?'not saved yet — new draft':'#'+it.position+' · '+lqStatusLabel(it.status)+' · batch '+it.batchId;lqEl('lqEditTitle').value=(it&&it.title)||'';lqEl('lqEditPrice').value=(it&&it.price)||'';lqEl('lqEditCategory').value=(it&&it.category)||'';lqEl('lqEditCondition').value=(it&&it.condition)||'';lqEl('lqEditLocation').value=(it&&it.location)||'';lqEl('lqEditTags').value=(it&&it.tags)||'';lqEl('lqEditDesc').value=(it&&it.description)||'';lqEl('lqEditImages').value=isNew?'':lqState.editingImages.filter(x=>!/^data:/i.test(x)).join('\n');const fileInput=lqEl('lqEditImageFile');if(fileInput)fileInput.value='';const allow=lqEl('lqEditAllowDup');if(allow)allow.checked=false;const save=lqEl('lqSaveBtn');if(save)save.textContent=isNew?'＋ Save Draft':'Save Changes';lqRenderImgInfo();const box=lqEl('lqEditor');if(box)box.hidden=false}
+function lqCloseEditor(){const box=lqEl('lqEditor');if(box)box.hidden=true;lqState.editingImages=[];lqState.editingId='';lqState.editingIsNew=false;lqApplyInvalid({});lqSayEdit('','')}
+function lqOpenEditor(id){const it=lqFind(id);if(!it)return;lqState.selectedId=id;lqLoadEditor(it,false);const locked=it.status==='processing'||it.status==='published'||it.status==='published_manually';lqSayEdit(locked?('This listing cannot be edited while it is '+it.status+'. Fields are read-only.'):'Edit the draft fields, then click Save Changes. Changes are stored in the local listing queue.','');lqRender();const box=lqEl('lqEditor');if(box&&typeof box.scrollIntoView==='function')box.scrollIntoView({block:'nearest'})}
+function lqNewDraft(){if(lqState.busy)return;lqState.selectedId='';lqLoadEditor({title:'',description:'',price:'',category:'',condition:'',location:'',tags:'',images:[]},true);lqSayEdit('New listing draft — fill in the title, description, price, category, condition, location and images, then click Save Draft. Validation runs before saving, and duplicate drafts are blocked unless you tick "Allow duplicate draft".','');lqRender();const box=lqEl('lqEditor');if(box&&typeof box.scrollIntoView==='function')box.scrollIntoView({block:'nearest'});const t=lqEl('lqEditTitle');if(t&&typeof t.focus==='function')t.focus()}
+async function lqAddImages(){const input=lqEl('lqEditImageFile');const files=Array.from((input&&input.files)||[]);if(!files.length)return;const dataCount=lqState.editingImages.filter(x=>/^data:/i.test(x)).length;let added=0;const errs=[];for(const f of files){const type=String(f.type||'').toLowerCase();if(!['image/png','image/jpeg','image/webp'].includes(type)){errs.push(f.name+': unsupported image type (PNG, JPEG or WEBP only).');continue}if(f.size>2*1024*1024){errs.push(f.name+': larger than 2 MB.');continue}if(dataCount+added>=10){errs.push(f.name+': the listing already has 10 images.');continue}try{const url=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result||''));r.onerror=()=>rej(new Error('could not read file'));r.readAsDataURL(f)});if(!/^data:image\/(png|jpeg|webp);base64,/i.test(url)){errs.push(f.name+': not a supported image file.');continue}lqState.editingImages.push(url);added++}catch(e){errs.push(f.name+': could not be read.')}}if(input)input.value='';lqRenderImgInfo();lqSayEdit(errs.length?('Added '+added+' image(s). '+errs.join(' ')):('Added '+added+' image(s) to the draft. Click '+(lqState.editingIsNew?'Save Draft':'Save Changes')+' to store them.'),errs.length?'err':'')}
+async function lqSaveEdit(){if(lqState.busy)return;const isNew=!!lqState.editingIsNew;const id=isNew?'':(lqState.editingId||lqState.selectedId);const it=isNew?null:lqFind(id);if(!isNew&&(!id||!it)){lqSayEdit('Select a listing in the queue first.','err');return}const f=lqEditorFields();const errs=lqValidateDraft(f);if(errs.length){lqRenderPreview();lqSayEdit('Draft not saved: '+errs[0].message,'err');notify('Draft not saved: '+errs[0].message);return}const allowEl=lqEl('lqEditAllowDup');const allowDup=!!(allowEl&&allowEl.checked);const dup=lqFindClientDuplicate(f);if(dup&&!allowDup){lqRenderPreview();lqApplyInvalid({title:true});const dm='A duplicate draft already exists — #'+dup.position+' "'+String(dup.title||'')+'" has the same title, price, category, condition and location. Change one of those fields or tick "Allow duplicate draft" to save anyway.';lqSayEdit('Draft not saved: '+dm,'err');notify('Draft not saved: duplicate listing draft.');return}const btn=lqEl('lqSaveBtn');lqState.busy=true;if(btn)btn.disabled=true;try{const payload={title:f.title,description:f.description,price:f.price,category:f.category,condition:f.condition,location:f.location,tags:f.tags,images:f.images,allowDuplicate:allowDup};let r;if(isNew){r=await HJ.invoke('listings.create',payload,'POST','/api/listings/create')}else{payload.id=id;r=await HJ.invoke('listings.update',payload,'POST','/api/listings/update')}const saved=(r&&r.item)||{};const n=saved.images?saved.images.length:0;const okMsg=(isNew?'Draft created: "':'Draft saved: "')+saved.title+'" ('+n+' image(s), price '+(saved.price?'$'+saved.price:'not set')+', category '+(saved.category||'not set')+', location '+(saved.location||'not set')+').'+(isNew?' Stored in the inventory — nothing was published.':'');lqState.editingIsNew=false;lqState.editingId=saved.id||'';lqState.selectedId=saved.id||lqState.selectedId;notify(isNew?'Listing draft created.':'Listing draft saved.');await lqRefresh(true);const still=lqFind(saved.id);if(still)lqLoadEditor(still,false);lqSayEdit(okMsg,'ok');lqRender()}catch(e){const msg=(e&&e.message)||'Could not save the draft.';const field=e&&e.details&&e.details.field;lqApplyInvalid(field?{[field]:true}:{});lqRenderPreview();lqSayEdit('Draft not saved: '+msg,'err');notify('Draft not saved: '+msg)}finally{lqState.busy=false;if(btn)btn.disabled=false}}
+async function lqDelete(id){const it=lqFind(id);if(!it)return;if(typeof window.confirm==='function'&&!window.confirm('Delete listing draft #'+it.position+' "'+it.title+'" from the listing queue?'))return;try{await HJ.invoke('listings.delete',{id:id},'POST','/api/listings/delete');lqSay('Deleted listing draft #'+it.position+' "'+it.title+'" from the queue.','');notify('Listing draft deleted.');if(lqState.selectedId===id){lqState.selectedId='';lqCloseEditor()}await lqRefresh(true)}catch(e){const msg=(e&&e.message)||'Could not delete the listing.';lqSay('Could not delete listing: '+msg,'err');notify('Could not delete listing: '+msg)}}
+async function lqRefresh(silent){const tb=lqEl('lqRows');if(!HJ.backend()){lqSay('Listing queue: local backend offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat to use the real queue.','err');if(tb){tb.innerHTML='';const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=9;td.className='rp-empty';td.textContent='Local backend offline.';tr.appendChild(td);tb.appendChild(tr)}return null}try{const data=await HJ.invoke('listings.queue',{limit:200},'GET','/api/listings?limit=200');lqState.items=Array.isArray(data.items)?data.items:[];lqState.summary=data.summary||null;if(Array.isArray(data.categories)&&data.categories.length)lqFillCategories(data.categories);lqRenderSummary();lqRender();const edBox=lqEl('lqEditor');if(edBox&&!edBox.hidden&&!lqState.busy)lqRenderPreview();if(!silent)lqSay('Queue refreshed from the backend: '+lqState.items.length+' listing(s).','');return data}catch(e){const msg=(e&&e.message)||'backend error';lqSay('Could not load the listing queue: '+msg,'err');return null}}
+/* ===== Backend transport: Electron IPC when running as desktop app, local HTTP backend when served by backend/server.js, offline IndexedDB fallback otherwise. ===== */
+const HJ=(()=>{const hasDesktop=!!(window.hjDesktop&&typeof window.hjDesktop.invoke==='function');function backend(){return hasDesktop||location.protocol==='http:'||location.protocol==='https:'}async function invoke(channel,payload,method,url){const body=payload&&typeof payload==='object'?payload:{};if(hasDesktop){let res;try{res=await window.hjDesktop.invoke(channel,body)}catch(e){const err=new Error((e&&e.message)||'Desktop backend unavailable');err.code='IPC_ERROR';err.offline=true;throw err}if(!res||typeof res!=='object'){const err=new Error('Invalid response from desktop backend');err.code='INVALID_RESPONSE';throw err}if(!res.ok){const err=new Error(res.error||'Request failed');err.code=res.code||'ERROR';err.statusCode=res.statusCode||500;throw err}return res}const m=String(method||'POST').toUpperCase();const opts={method:m,cache:'no-store',headers:{}};if(m!=='GET'&&m!=='HEAD'){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(body)}let res;try{res=await fetch(url,opts)}catch(e){const err=new Error('Local backend is not reachable');err.code='NETWORK_ERROR';err.offline=true;throw err}let data=null;try{if(String(res.headers.get('content-type')||'').toLowerCase().includes('application/json'))data=await res.json()}catch(e){}if(!res.ok||!data||data.ok===false){const err=new Error((data&&data.error)||('Request failed (HTTP '+res.status+')'));err.code=(data&&data.code)||'HTTP_ERROR';err.statusCode=res.status;throw err}return data}return{isDesktop:hasDesktop,backend:backend,invoke:invoke}})();
+const SVC_DB='hammad_jatt_bot_v41',SVC_STORE='services';
+let svcDbPromise=null,svcUseLs=false;
+function svcOpenDb(){if(svcUseLs)return Promise.reject(new Error('localStorage fallback'));if(!svcDbPromise){svcDbPromise=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('IndexedDB unavailable'));let req;try{req=indexedDB.open(SVC_DB,2)}catch(e){return rej(e)}req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(SVC_STORE))db.createObjectStore(SVC_STORE,{keyPath:'id'});if(!db.objectStoreNames.contains(CK_STORE))db.createObjectStore(CK_STORE,{keyPath:'id'})};req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error||new Error('IndexedDB open failed'))})}return svcDbPromise}
+const SVC_MAX_PICS=10,SVC_CONDITIONS=['New','Old'],SVC_CATEGORIES=['Household','Tools','Car Parts','Auto Parts','Furniture','Electronics','Other'],SVC_LOC_METHODS=['Search Location','GPS Location','One by One','Random'],SVC_LS_KEY='hjbot_v41_services',SVC_MAX_IMAGE_BYTES=8*1024*1024;
+let svcRecords=[],svcPics=[],svcReplaceIdx=-1,svcEditingId=null,svcSelectedId='';
+const svcEl=id=>document.getElementById(id);
+function svcSay(t){const b=svcEl('svcMsg');if(b)b.textContent=t;notify(t)}
+function svcNewId(){return 'svc_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)}
+async function svcAll(){if(HJ.backend()){const data=await HJ.invoke('services.list',{},'GET','/api/services?limit=1000&sort=updated_desc');return Array.isArray(data.services)?data.services:[]}try{const db=await svcOpenDb();return await new Promise((res,rej)=>{const t=db.transaction(SVC_STORE,'readonly'),r=t.objectStore(SVC_STORE).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}catch(e){svcUseLs=true;try{return JSON.parse(localStorage.getItem(SVC_LS_KEY)||'[]')}catch(_){return[]}}}
+async function svcPut(rec){if(HJ.backend()){const data=await HJ.invoke('services.save',{record:rec},'POST','/api/services/save');return data&&data.service?data.service:rec}try{if(svcUseLs)throw new Error('ls');const db=await svcOpenDb();await new Promise((res,rej)=>{const t=db.transaction(SVC_STORE,'readwrite');t.objectStore(SVC_STORE).put(rec);t.oncomplete=res;t.onerror=()=>rej(t.error)});return rec}catch(e){svcUseLs=true;const all=await svcAll(),i=all.findIndex(x=>x.id===rec.id);if(i>=0)all[i]=rec;else all.push(rec);localStorage.setItem(SVC_LS_KEY,JSON.stringify(all));return rec}}
+async function svcDelRecord(id){if(HJ.backend()){await HJ.invoke('services.delete',{id:id},'DELETE','/api/services/'+encodeURIComponent(id));return}try{if(svcUseLs)throw new Error('ls');const db=await svcOpenDb();await new Promise((res,rej)=>{const t=db.transaction(SVC_STORE,'readwrite');t.objectStore(SVC_STORE).delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error)});return}catch(e){svcUseLs=true;const all=(await svcAll()).filter(x=>x.id!==id);localStorage.setItem(SVC_LS_KEY,JSON.stringify(all))}}
+function svcPriceOk(raw){const v=String(raw==null?'':raw).trim().replace(/,/g,'');if(!v)return false;if(!/^\$?\s*(\d{1,9}(?:\.\d{1,2})?)$/.test(v))return false;const n=Number(v.replace(/^\$?\s*/,''));return Number.isFinite(n)&&n>0}
+function svcCollect(){const loc=document.querySelector('input[name="svcLoc"]:checked');return{numTabs:svcEl('svcTabs').value.trim(),condition:svcEl('svcCondition').value,category:svcEl('svcCategory').value,price:svcEl('svcPrice').value.trim(),title:svcEl('svcTitle').value.trim(),description:svcEl('svcDescription').value.trim(),locationMethod:SVC_LOC_METHODS.includes(loc?loc.value:'')?loc.value:'',location:svcEl('svcLocation').value.trim(),images:svcPics.map(p=>({name:p.name,type:p.type,dataUrl:p.dataUrl}))}}
+function svcValidate(){const d=svcCollect();if(!d.numTabs||!/^\d+$/.test(d.numTabs)||+d.numTabs<1){svcSay('Number of Tabs must be a whole number of 1 or more.');svcEl('svcTabs').focus();return null}if(!SVC_CONDITIONS.includes(d.condition)){svcSay('Please select a Condition (New or Old).');svcEl('svcCondition').focus();return null}if(!SVC_CATEGORIES.includes(d.category)){svcSay('Please select a Category.');svcEl('svcCategory').focus();return null}if(!svcPriceOk(d.price)){svcSay('Please enter a valid Price (a positive amount like 79.99).');svcEl('svcPrice').focus();return null}if(!d.title){svcSay('Please enter a Title.');svcEl('svcTitle').focus();return null}if(!d.description){svcSay('Please enter a Description.');svcEl('svcDescription').focus();return null}if(!SVC_LOC_METHODS.includes(d.locationMethod)){svcSay('Please choose a Location Settings option.');return null}if(d.location.length>300){svcSay('Location is too long (max 300 characters).');svcEl('svcLocation').focus();return null}return d}
+async function svcSaveDraft(){const d=svcCollect(),existing=svcEditingId?svcRecords.find(r=>r.id===svcEditingId):null,hasContent=!!(d.numTabs||d.condition||d.category||d.title||d.description||d.price||d.location||d.images.length);if(!hasContent&&!(existing&&existing.status==='draft')){svcSay('Add some service details first, then save the draft.');return}if(d.price&&!svcPriceOk(d.price)){svcSay('Price must be a positive amount like 79.99 (or leave it empty for a draft).');svcEl('svcPrice').focus();return}const now=new Date().toISOString();let rec;const base=existing&&existing.status==='draft'?existing:{id:svcNewId(),status:'draft',createdAt:now};rec=Object.assign({},base,d,{numTabs:d.numTabs?+d.numTabs:'',updatedAt:now});try{rec=await svcPut(rec)}catch(e){svcSay('Could not save draft: '+(e&&e.message||'storage error'));return}svcEditingId=rec.id;svcSelectedId=rec.id;await svcRefresh();svcSay('Draft saved: '+(rec.title||'Untitled draft')+'.')}
+async function svcSaveService(){const d=svcValidate();if(!d)return;const now=new Date().toISOString(),rec=Object.assign({id:svcNewId(),status:'service',createdAt:now,updatedAt:now},d,{numTabs:+d.numTabs});try{await svcPut(rec)}catch(e){svcSay('Could not save service: '+(e&&e.message||'storage error'));return}svcEditingId=rec.id;svcSelectedId=rec.id;await svcRefresh();svcSay('Service saved: '+rec.title+'. It is now available to the Auto Listing workflow in Statistics.')}
+async function svcUpdateService(){if(!svcEditingId||!svcRecords.some(r=>r.id===svcEditingId)){svcSay('Select a saved service with Edit Service before clicking Update Service.');return}const existing=svcRecords.find(r=>r.id===svcEditingId),d=svcValidate();if(!d)return;const rec=Object.assign({},existing,d,{numTabs:+d.numTabs,updatedAt:new Date().toISOString()});try{await svcPut(rec)}catch(e){svcSay('Could not update service: '+(e&&e.message||'storage error'));return}svcSelectedId=rec.id;await svcRefresh();svcSay('Service updated: '+rec.title+'. It is now available to the Auto Listing workflow in Statistics.')}
+function svcLoadRecord(rec){svcEditingId=rec.id;svcSelectedId=rec.id;svcEl('svcTabs').value=rec.numTabs||'';svcEl('svcCondition').value=rec.condition||'';svcEl('svcCategory').value=rec.category||'';svcEl('svcPrice').value=rec.price||'';svcEl('svcTitle').value=rec.title||'';svcEl('svcDescription').value=rec.description||'';document.querySelectorAll('input[name="svcLoc"]').forEach(r=>r.checked=(r.value===(rec.locationMethod||'Search Location')));svcEl('svcLocation').value=rec.location||'';svcPics=(rec.images||[]).map(p=>({name:p.name,type:p.type,dataUrl:p.dataUrl}));svcRenderPics();svcEl('svcSelect').value=rec.id;svcRenderTable();svcSay('Loaded '+(rec.status==='draft'?'draft':'service')+' for editing: '+(rec.title||'Untitled')+'.')}
+function svcEditService(){const id=svcEl('svcSelect').value||svcSelectedId,rec=svcRecords.find(r=>r.id===id);if(!rec){svcSay('Choose a saved service or draft from the list first.');return}svcLoadRecord(rec)}
+function svcResetForm(){svcEditingId=null;['svcTabs','svcCondition','svcCategory','svcTitle','svcDescription','svcPrice','svcLocation'].forEach(id=>{const e=svcEl(id);if(e)e.value=''});document.querySelectorAll('input[name="svcLoc"]').forEach((r,i)=>r.checked=(i===0));svcPics=[];svcReplaceIdx=-1;svcEl('svcPicsInput').value='';svcRenderPics();svcEl('svcMsg').textContent='Form reset.';notify('Service form reset.')}
+async function svcDeleteService(){const id=svcEl('svcSelect').value||svcSelectedId,rec=svcRecords.find(r=>r.id===id);if(!rec){svcSay('Choose a saved service or draft to delete.');return}if(!window.confirm('Delete "'+(rec.title||'Untitled')+'" permanently? This cannot be undone.'))return;try{await svcDelRecord(id)}catch(e){svcSay('Could not delete: '+(e&&e.message||'storage error'));return}if(svcEditingId===id)svcResetForm();if(svcSelectedId===id){svcSelectedId='';svcEl('svcSelect').value=''}await svcRefresh();svcSay('Deleted: '+(rec.title||'Untitled')+'.')}
+function svcFileOk(f){const n=(f.name||'').toLowerCase();return ['image/jpeg','image/png'].includes(f.type)||/\.(jpe?g|png)$/.test(n)}
+function svcFileType(f){const t=String(f.type||'').toLowerCase();if(t==='image/png'||t==='image/jpeg')return t;return /\.png$/i.test(f.name||'')?'image/png':'image/jpeg'}
+function svcReadFile(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error||new Error('read error'));r.readAsDataURL(f)})}
+async function svcHandlePics(fileList){const files=Array.from(fileList||[]);if(!files.length)return;let added=0,skippedType=0,skippedLimit=0,skippedSize=0;for(const f of files){if(!svcFileOk(f)){skippedType++;continue}if(f.size>SVC_MAX_IMAGE_BYTES){skippedSize++;continue}if(svcPics.length>=SVC_MAX_PICS){skippedLimit++;continue}try{const dataUrl=await svcReadFile(f);if(svcPics.length>=SVC_MAX_PICS){skippedLimit++;continue}svcPics.push({name:f.name||'picture',type:svcFileType(f),dataUrl:dataUrl});added++}catch(e){skippedType++}}svcRenderPics();let msg='Added '+added+' picture'+(added===1?'':'s')+'. ';if(skippedType)msg+=skippedType+' unsupported file'+(skippedType===1?' was':'s were')+' skipped (JPG, JPEG, PNG only). ';if(skippedSize)msg+=skippedSize+' file'+(skippedSize===1?' was':'s were')+' skipped (larger than 8 MB). ';if(skippedLimit)msg+=skippedLimit+' skipped because the '+SVC_MAX_PICS+'-picture limit was reached. ';if(svcPics.length>=SVC_MAX_PICS)msg+='Limit reached: '+SVC_MAX_PICS+' / '+SVC_MAX_PICS+' pictures.';svcSay(msg.trim())}
+async function svcHandleReplace(fileList){const f=fileList&&fileList[0];if(!f||svcReplaceIdx<0||svcReplaceIdx>=svcPics.length){svcReplaceIdx=-1;return}if(!svcFileOk(f)){svcSay('Replace failed: use a JPG, JPEG or PNG picture.');svcReplaceIdx=-1;return}if(f.size>SVC_MAX_IMAGE_BYTES){svcSay('Replace failed: the picture is larger than 8 MB.');svcReplaceIdx=-1;return}try{const dataUrl=await svcReadFile(f);svcPics[svcReplaceIdx]={name:f.name||'picture',type:svcFileType(f),dataUrl:dataUrl};svcRenderPics();svcSay('Picture '+(svcReplaceIdx+1)+' replaced with '+f.name+'.')}catch(e){svcSay('Replace failed: could not read the picture.')}finally{svcReplaceIdx=-1}}
+function svcRenderPics(){const grid=svcEl('svcPicGrid');if(!grid)return;svcEl('svcPicCount').textContent=svcPics.length+' / '+SVC_MAX_PICS+' pictures';if(!svcPics.length){grid.innerHTML='<div class="svc-empty">No pictures uploaded yet.</div>';return}grid.innerHTML='';svcPics.forEach((p,i)=>{const card=document.createElement('div');card.className='pic-card';const img=document.createElement('img');img.src=p.dataUrl;img.alt=p.name||('Picture '+(i+1));const nm=document.createElement('div');nm.className='pic-name';nm.textContent=(i+1)+'. '+(p.name||'picture');nm.title=p.name||'';const act=document.createElement('div');act.className='pic-actions';const rep=document.createElement('button');rep.type='button';rep.className='pic-replace';rep.textContent='Replace';rep.onclick=()=>{svcReplaceIdx=i;svcEl('svcReplaceInput').value='';svcEl('svcReplaceInput').click()};const rem=document.createElement('button');rem.type='button';rem.className='pic-remove';rem.textContent='Remove';rem.onclick=()=>{svcPics.splice(i,1);svcRenderPics();svcSay('Picture removed. '+svcPics.length+' / '+SVC_MAX_PICS+' pictures remaining.')};act.appendChild(rep);act.appendChild(rem);card.appendChild(img);card.appendChild(nm);card.appendChild(act);grid.appendChild(card)})}
+function svcFmtDate(iso){try{return new Date(iso).toLocaleString()}catch(e){return iso||''}}
+function svcEscape(t){const d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
+function svcRenderTable(){const tb=svcEl('svcRows');if(!tb)return;tb.innerHTML='';if(!svcRecords.length){tb.innerHTML='<tr><td colspan="8" style="text-align:center;color:#7faac4">No services or drafts saved yet</td></tr>';return}const current=svcEl('svcSelect').value||svcSelectedId;svcRecords.forEach(r=>{const tr=document.createElement('tr');if(r.id===current)tr.className='svc-selected';tr.onclick=()=>{svcSelectedId=r.id;svcEl('svcSelect').value=r.id;svcRenderTable();svcEl('svcMsg').textContent='Selected: '+(r.title||'Untitled')+'. Click Edit Service to load it or Delete Service to remove it.'};const cells=[r.status==='draft'?'<span class="svc-badge draft">Draft</span>':'<span class="svc-badge service">Service</span>',svcEscape(r.title||'Untitled'),svcEscape(r.price||'—'),svcEscape(r.category||'—'),svcEscape(r.condition||'—'),svcEscape(r.numTabs||'—'),String((r.images||[]).length),svcEscape(svcFmtDate(r.updatedAt))];cells.forEach(h=>{const td=document.createElement('td');td.innerHTML=h;tr.appendChild(td)});tb.appendChild(tr)})}
+function svcHintSelection(){const r=svcRecords.find(x=>x.id===svcEl('svcSelect').value);svcSelectedId=r?r.id:'';svcRenderTable();if(r)svcEl('svcMsg').textContent='Selected: '+(r.title||'Untitled')+' ('+(r.status==='draft'?'Draft':'Service')+'). Click Edit Service to load it.'}
+async function svcMigrateLegacy(){if(!HJ.backend())return;try{if(localStorage.getItem('hjbot_v41_backend_migrated')==='1')return}catch(e){}let legacy=[];try{legacy=await new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('IndexedDB unavailable'));const req=indexedDB.open(SVC_DB,2);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(SVC_STORE))db.createObjectStore(SVC_STORE,{keyPath:'id'});if(!db.objectStoreNames.contains(CK_STORE))db.createObjectStore(CK_STORE,{keyPath:'id'})};req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains(SVC_STORE)){db.close();return res([])}const t=db.transaction(SVC_STORE,'readonly'),r=t.objectStore(SVC_STORE).getAll();r.onsuccess=()=>{db.close();res(r.result||[])};r.onerror=()=>{db.close();rej(r.error)}};req.onerror=()=>rej(req.error||new Error('IndexedDB open failed'))})}catch(e){try{legacy=JSON.parse(localStorage.getItem(SVC_LS_KEY)||'[]')}catch(_){legacy=[]}}if(!Array.isArray(legacy)||!legacy.length){try{localStorage.setItem('hjbot_v41_backend_migrated','1')}catch(e){}return}let imported=0,skipped=0,aborted=false;const now=new Date().toISOString();for(const raw of legacy){if(!raw||typeof raw!=='object'||!raw.id){skipped++;continue}const rec={id:String(raw.id),status:raw.status==='service'?'service':'draft',numTabs:raw.numTabs===''||raw.numTabs===null||raw.numTabs===undefined?null:raw.numTabs,condition:raw.condition||'',category:raw.category||'',price:raw.price||'',title:raw.title||'',description:raw.description||'',locationMethod:raw.locationMethod||'',location:raw.location||'',images:Array.isArray(raw.images)?raw.images:[],createdAt:raw.createdAt||now,updatedAt:raw.updatedAt||raw.createdAt||now};let exists=false;try{await HJ.invoke('services.get',{id:rec.id},'GET','/api/services/'+encodeURIComponent(rec.id));exists=true}catch(e){if(e&&(e.offline||e.code==='NETWORK_ERROR'||e.code==='IPC_ERROR'||Number(e.statusCode||0)>=500)){aborted=true;break}if(!e||e.code!=='NOT_FOUND'){skipped++;continue}}if(exists){imported++;continue}try{await HJ.invoke('services.save',{record:rec},'POST','/api/services/save');imported++}catch(e){if(e&&(e.offline||e.code==='NETWORK_ERROR'||e.code==='IPC_ERROR'||Number(e.statusCode||0)>=500)){aborted=true;break}skipped++}}if(!aborted){try{localStorage.setItem('hjbot_v41_backend_migrated','1')}catch(e){}}if(imported||skipped||aborted){const m='Local services sync to SQLite: '+imported+' imported'+(skipped?', '+skipped+' skipped (invalid legacy records)':'')+(aborted?', backend unavailable (will retry next launch)':'')+'.';const el=svcEl('svcMsg');if(el)el.textContent=m;notify(m)}}
+async function svcRefresh(){let all=[];try{all=await svcAll()}catch(e){all=[];const m='Could not load saved services: '+((e&&e.message)||'storage error');const b=svcEl('svcMsg');if(b)b.textContent=m}svcRecords=all.sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));const sel=svcEl('svcSelect');if(sel){const prev=sel.value;sel.innerHTML='';const ph=document.createElement('option');ph.value='';ph.textContent=svcRecords.length?'— Select a saved service or draft —':'— No saved services or drafts —';sel.appendChild(ph);svcRecords.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=(r.status==='draft'?'[Draft] ':'[Service] ')+(r.title||'Untitled');sel.appendChild(o)});if(prev&&svcRecords.some(r=>r.id===prev))sel.value=prev;else if(svcSelectedId&&svcRecords.some(r=>r.id===svcSelectedId))sel.value=svcSelectedId}const rc=svcEl('svcRecordCount');if(rc)rc.textContent=svcRecords.length+' record'+(svcRecords.length===1?'':'s');svcRenderTable();const statEl=svcEl('statServices');if(statEl)statEl.textContent=svcRecords.filter(r=>r.status==='service').length;if(typeof alSyncServices==='function')alSyncServices()}
+/* ===== Cookies Management — metadata-only accounts. Raw cookies, passwords, sessions and tokens are never accepted, displayed or stored. ===== */
+const CK_STORE='accounts',CK_LS_KEY='hjbot_v41_accounts',CK_COOKIE_STATUS='Not Stored',CK_AUTH_NONE='Not Authenticated',CK_AUTH_YES='Authenticated';
+const CK_COOKIE_RE=/(^|[;\s"'])(c_user|xs|datr|fr|sb|presence|spin|m_pub|act|wd|dpr|locale)\s*[=:]|;\s*[\w.-]+\s*=|"(cookies|session|sessionid|token|xs|c_user)"\s*:/i;
+let ckAccounts=[],ckEditId=null,ckUseLs=false;
+function ckEl(id){return document.getElementById(id)}
+function ckFmt(iso){const d=new Date(iso);return isNaN(d.getTime())?'—':d.toLocaleString()}
+function ckSay(elId,msg){const m=ckEl(elId);if(m)m.textContent=msg;notify(msg)}
+function ckCheckMeta(name,username){if(/[=;]/.test(name)||/[=;]/.test(username))return 'Credential-like data is not accepted';if(!name)return 'Missing Account Name';if(name.length>60)return 'Account Name is too long (max 60 characters)';if(!username)return 'Missing Username';if(!/^[A-Za-z0-9._@-]{2,64}$/.test(username))return 'Username must be 2–64 characters (letters, numbers, . _ @ -)';return ''}
+function ckValidateLine(t){if(/[=;]/.test(t)||/(^|\s)[A-Za-z0-9_\-]{80,}(\s|$)/.test(t))return {error:'Credential-like data is not accepted'};const m=t.match(/^([^,|\t]+)[,|\t](.+)$/);if(!m)return {error:'Use format: Account Name, Username'};const name=m[1].trim(),username=m[2].trim();const err=ckCheckMeta(name,username);if(err)return {error:err};return {name,username}}
+function ckEvaluate(text,existing){const out={blocked:'',ok:[],fail:[],totalLines:0};const raw=String(text==null?'':text).replace(/^\uFEFF/,'');if(!raw.trim())return out;if(CK_COOKIE_RE.test(raw)){out.blocked='Raw cookie, session or token data was rejected and not stored. Paste account records only: Account Name, Username.';return out}const seen=new Set();raw.split(/\r?\n/).forEach((ln,idx)=>{const t=ln.trim();if(!t)return;out.totalLines++;const v=ckValidateLine(t);if(v.error){out.fail.push({line:idx+1,reason:v.error});return}const key=v.username.toLowerCase();if(seen.has(key)){out.fail.push({line:idx+1,reason:'Duplicate username in this input'});return}seen.add(key);if(existing&&existing.has(key)){out.fail.push({line:idx+1,reason:'Duplicate username (already saved)'});return}out.ok.push({line:idx+1,name:v.name,username:v.username})});return out}
+async function ckAll(){try{if(ckUseLs)throw new Error('ls');const db=await svcOpenDb();return await new Promise((res,rej)=>{const t=db.transaction(CK_STORE,'readonly'),r=t.objectStore(CK_STORE).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}catch(e){ckUseLs=true;try{return JSON.parse(localStorage.getItem(CK_LS_KEY)||'[]')}catch(_){return[]}}}
+async function ckPut(rec){try{if(ckUseLs)throw new Error('ls');const db=await svcOpenDb();await new Promise((res,rej)=>{const t=db.transaction(CK_STORE,'readwrite');t.objectStore(CK_STORE).put(rec);t.oncomplete=res;t.onerror=()=>rej(t.error)});return}catch(e){ckUseLs=true;const all=await ckAll(),i=all.findIndex(x=>x.id===rec.id);if(i>=0)all[i]=rec;else all.push(rec);localStorage.setItem(CK_LS_KEY,JSON.stringify(all))}}
+async function ckDel(id){try{if(ckUseLs)throw new Error('ls');const db=await svcOpenDb();await new Promise((res,rej)=>{const t=db.transaction(CK_STORE,'readwrite');t.objectStore(CK_STORE).delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error)});return}catch(e){ckUseLs=true;const all=await ckAll();localStorage.setItem(CK_LS_KEY,JSON.stringify(all.filter(x=>x.id!==id)))}}
+function ckNextNumber(){let n=1001;ckAccounts.forEach(a=>{const m=/^ACC-(\d+)$/.exec(a.id||'');if(m)n=Math.max(n,+m[1]+1)});return n}
+function ckMakeRecord(id,name,username,now){return {id:id,name:name,username:username,cookieStatus:CK_COOKIE_STATUS,authStatus:CK_AUTH_NONE,importDate:now,lastChecked:now,updatedAt:now}}
+function ckActiveMsgId(){const auth=ckEl('ck-auth');return auth&&auth.classList.contains('active')?'ckAuthMsg':'ckImportMsg'}
+function ckValidateInput(inputId,msgId){const res=ckEvaluate(ckEl(inputId).value,new Set(ckAccounts.map(a=>a.username.toLowerCase())));let msg;if(res.blocked)msg=res.blocked;else if(!res.totalLines)msg='Paste account record(s) first: Account Name, Username.';else if(!res.fail.length)msg='Validation passed: '+res.ok.length+' valid account record'+(res.ok.length===1?'':'s')+'. Ready to import.';else msg='Validation: '+res.ok.length+' valid, '+res.fail.length+' failed — '+res.fail.map(f=>'Line '+f.line+': '+f.reason).join('; ')+'.';ckSay(msgId,msg)}
+function ckClearImport(){ckEl('ckImportInput').value='';ckEl('ckImportMsg').textContent='Paste one account per line as “Account Name, Username”.';notify('Import Cookies input cleared.')}
+function ckClearBatch(){ckEl('ckBatchInput').value='';ckEl('ckBatchMsg').textContent='Paste multiple account records, then click Import Batch.';ckEl('ckTotalAccounts').textContent=String(ckAccounts.length);ckEl('ckBatchStats').textContent='';ckRenderBatchResults([],[]);notify('Batch Cookies input cleared. Saved accounts were not removed.')}
+function ckRenderBatchResults(ok,fail){const okList=ckEl('ckBatchOkList'),failList=ckEl('ckBatchFailList');ckEl('ckBatchOkCount').textContent=String(ok.length);ckEl('ckBatchFailCount').textContent=String(fail.length);okList.innerHTML='';failList.innerHTML='';if(!ok.length){const s=document.createElement('span');s.className='ck-muted';s.textContent='No successful records yet.';okList.appendChild(s)}else ok.forEach(r=>{const d=document.createElement('div');d.className='ck-list-item ok';d.textContent=r.id+' — '+r.name+' (@'+r.username+')';okList.appendChild(d)});if(!fail.length){const s=document.createElement('span');s.className='ck-muted';s.textContent='No failed records yet.';failList.appendChild(s)}else fail.forEach(f=>{const d=document.createElement('div');d.className='ck-list-item bad';d.textContent='Line '+f.line+' — '+f.reason;failList.appendChild(d)})}
+async function ckImportSingle(){const ta=ckEl('ckImportInput'),existing=new Set(ckAccounts.map(a=>a.username.toLowerCase())),res=ckEvaluate(ta.value,existing);if(res.blocked){ckSay('ckImportMsg',res.blocked);return}if(!res.totalLines){ckSay('ckImportMsg','Paste an account record first: Account Name, Username.');return}const added=[],fail=res.fail.slice();let n=ckNextNumber();for(const item of res.ok){const key=item.username.toLowerCase();if(existing.has(key)){fail.push({line:item.line,reason:'Duplicate username (already saved)'});continue}existing.add(key);const now=new Date().toISOString(),rec=ckMakeRecord('ACC-'+(n++),item.name,item.username,now);try{await ckPut(rec);added.push(rec)}catch(e){fail.push({line:item.line,reason:'Storage error: '+((e&&e.message)||'could not save')})}}await ckRefresh();let msg;if(added.length&&!fail.length){msg='Imported '+added.length+' account'+(added.length===1?'':'s')+': '+added.map(r=>r.id+' — '+r.name+' ('+r.username+')').join('; ')+'.';ta.value=''}else if(added.length){msg='Imported '+added.length+' account(s): '+added.map(r=>r.id+' — '+r.name+' ('+r.username+')').join('; ')+'. Failed: '+fail.map(f=>'Line '+f.line+': '+f.reason).join('; ')+'.'}else{msg='Import failed: '+fail.map(f=>'Line '+f.line+': '+f.reason).join('; ')+'.'}ckSay('ckImportMsg',msg)}
+async function ckImportBatch(){const ta=ckEl('ckBatchInput'),existing=new Set(ckAccounts.map(a=>a.username.toLowerCase())),res=ckEvaluate(ta.value,existing);if(res.blocked){ckSay('ckBatchMsg',res.blocked);ckRenderBatchResults([],[]);return}if(!res.totalLines){ckSay('ckBatchMsg','Paste multiple account records first (one per line: Account Name, Username).');return}const added=[],fail=res.fail.slice();let n=ckNextNumber();for(const item of res.ok){const key=item.username.toLowerCase();if(existing.has(key)){fail.push({line:item.line,reason:'Duplicate username (already saved)'});continue}existing.add(key);const now=new Date().toISOString(),rec=ckMakeRecord('ACC-'+(n++),item.name,item.username,now);try{await ckPut(rec);added.push(rec)}catch(e){fail.push({line:item.line,reason:'Storage error: '+((e&&e.message)||'could not save')})}}await ckRefresh();ckRenderBatchResults(added,fail);ckEl('ckBatchStats').textContent='· This batch: '+added.length+' successful, '+fail.length+' failed';ckSay('ckBatchMsg','Batch import complete: '+added.length+' account(s) imported, '+fail.length+' failed. Total imported accounts: '+ckAccounts.length+'.');if(added.length&&!fail.length)ta.value=''}
+function ckBadge(text,cls){const s=document.createElement('span');s.className='ck-badge'+(cls?' '+cls:'');s.textContent=text;return s}
+function ckBtn(label,cls,fn){const b=document.createElement('button');b.type='button';b.className='ck-mini '+cls;b.textContent=label;b.addEventListener('click',fn);return b}
+function ckAddCell(tr,content){const td=document.createElement('td');if(typeof content==='string')td.textContent=content;else td.appendChild(content);tr.appendChild(td)}
+function ckEmptyRow(tb,colspan,text){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=colspan;td.style.textAlign='center';td.style.color='#7faac4';td.textContent=text;tr.appendChild(td);tb.appendChild(tr)}
+function ckRenderAuth(){const yes=ckAccounts.filter(a=>a.authStatus===CK_AUTH_YES),no=ckAccounts.filter(a=>a.authStatus!==CK_AUTH_YES);ckEl('ckAuthYesCount').textContent=String(yes.length);ckEl('ckAuthNoCount').textContent=String(no.length);const fill=(listEl,items,emptyText)=>{listEl.innerHTML='';if(!items.length){const s=document.createElement('span');s.className='ck-muted';s.textContent=emptyText;listEl.appendChild(s);return}items.forEach(a=>{const d=document.createElement('div');d.className='ck-list-item';d.textContent=a.id+' — '+a.name+' (@'+a.username+') · '+(a.authStatus||CK_AUTH_NONE);listEl.appendChild(d)})};fill(ckEl('ckAuthYesList'),yes,'No authenticated accounts yet.');fill(ckEl('ckAuthNoList'),no,'No accounts added yet.');const tb=ckEl('ckAuthRows');tb.innerHTML='';if(!ckAccounts.length){ckEmptyRow(tb,7,'No accounts added yet');return}ckAccounts.forEach(a=>{const tr=document.createElement('tr');ckAddCell(tr,a.id);ckAddCell(tr,a.name);ckAddCell(tr,a.username);ckAddCell(tr,ckBadge(a.authStatus||CK_AUTH_NONE,a.authStatus===CK_AUTH_YES?'ok':'no'));ckAddCell(tr,ckBadge(a.cookieStatus||CK_COOKIE_STATUS));ckAddCell(tr,ckFmt(a.lastChecked));const act=document.createElement('div');act.className='ck-actions';if(a.authStatus===CK_AUTH_YES)act.appendChild(ckBtn('Disconnect','del',()=>ckOfficialDisconnect(a.id)));else act.appendChild(ckBtn('Official Login','auth',()=>ckOfficialLogin(a.id)));act.appendChild(ckBtn('Check Status','look',()=>ckCheckStatus(a.id)));act.appendChild(ckBtn('Edit','edit',()=>ckStartEdit(a.id)));act.appendChild(ckBtn('Delete','del',()=>ckDelete(a.id)));ckAddCell(tr,act);tb.appendChild(tr)})}
+async function ckRefresh(){let all=[];try{all=await ckAll()}catch(e){all=[]}ckAccounts=all.sort((a,b)=>String(b.importDate||'').localeCompare(String(a.importDate||'')));ckEl('ckTotalAccounts').textContent=String(ckAccounts.length);ckRenderAuth();twSync()}
+function ckView(id){const a=ckAccounts.find(x=>x.id===id);if(!a)return;const box=ckEl('ckDetail');box.hidden=false;box.innerHTML='';const h=document.createElement('div');h.className='subhead cyan';h.textContent='Account Details — '+a.id;box.appendChild(h);const grid=document.createElement('div');grid.className='ck-detail-grid';const row=(k,v)=>{const d=document.createElement('div');d.className='ck-detail-row';const b=document.createElement('b');b.textContent=k;const s=document.createElement('span');s.textContent=v;d.appendChild(b);d.appendChild(s);grid.appendChild(d)};row('Account ID',a.id);row('Account Name',a.name);row('Username',a.username);row('Cookie Status',a.cookieStatus||CK_COOKIE_STATUS);row('Authentication Status',a.authStatus||CK_AUTH_NONE);row('Import Date',ckFmt(a.importDate));row('Last Checked',ckFmt(a.lastChecked));box.appendChild(grid);const rowB=document.createElement('div');rowB.className='ck-btnrow';rowB.appendChild(ckBtn('Close Details','look',()=>{box.hidden=true}));box.appendChild(rowB);ckSay(ckActiveMsgId(),'Viewing '+a.id+' — '+a.name+' (@'+a.username+'). No authentication secrets are stored or displayed.');if(typeof box.scrollIntoView==='function')box.scrollIntoView({block:'nearest'})}
+function ckStartEdit(id){const a=ckAccounts.find(x=>x.id===id);if(!a)return;ckEditId=id;const box=ckEl('ckEditBox');box.hidden=false;ckEl('ckEditId').textContent='— '+a.id;ckEl('ckEditName').value=a.name;ckEl('ckEditUser').value=a.username;ckEl('ckEditMsg').textContent='Update Account Name or Username, then click Save Changes.';if(typeof box.scrollIntoView==='function')box.scrollIntoView({block:'nearest'});ckEl('ckEditName').focus()}
+function ckCancelEdit(){ckEditId=null;ckEl('ckEditBox').hidden=true;ckEl('ckEditMsg').textContent=''}
+async function ckSaveEdit(){const a=ckAccounts.find(x=>x.id===ckEditId);if(!a){ckCancelEdit();return}const name=ckEl('ckEditName').value.trim(),username=ckEl('ckEditUser').value.trim();const err=ckCheckMeta(name,username);if(err){ckEl('ckEditMsg').textContent='Cannot save: '+err+'.';return}if(ckAccounts.some(x=>x.id!==a.id&&x.username.toLowerCase()===username.toLowerCase())){ckEl('ckEditMsg').textContent='Cannot save: Duplicate username (already saved).';return}const now=new Date().toISOString(),updated=Object.assign({},a,{name:name,username:username,updatedAt:now,lastChecked:now});try{await ckPut(updated)}catch(e){ckEl('ckEditMsg').textContent='Save failed: '+((e&&e.message)||'storage error');return}ckCancelEdit();await ckRefresh();ckSay(ckActiveMsgId(),'Account '+a.id+' updated: '+name+' (@'+username+').')}
+async function ckDelete(id){const a=ckAccounts.find(x=>x.id===id);if(!a)return;if(!window.confirm('Delete account '+a.id+' — '+a.name+' (@'+a.username+')? This cannot be undone.'))return;try{await ckDel(id)}catch(e){ckSay(ckActiveMsgId(),'Delete failed: '+((e&&e.message)||'storage error'));return}if(ckEditId===id)ckCancelEdit();const box=ckEl('ckDetail');if(box&&!box.hidden)box.hidden=true;await ckRefresh();ckSay(ckActiveMsgId(),'Deleted account '+a.id+' — '+a.name+' (@'+a.username+').')}
+let ckAuthFlow={sessionId:null,accountId:null,timer:null};
+async function ckOfficialLogin(id){const a=ckAccounts.find(x=>x.id===id);if(!a)return;if(!HJ.backend()){ckSay('ckAuthMsg','Official sign-in needs the local backend service. Start the dashboard with START_HAMMAD_JATT_BOT.bat.');return}if(ckAuthFlow.timer){ckSay('ckAuthMsg','An official sign-in is already in progress. Complete it in your system browser or wait for it to expire.');return}try{const data=await HJ.invoke('auth.start',{accountId:a.id,accountName:a.name,username:a.username},'POST','/api/auth/start');ckAuthFlow.sessionId=data.sessionId;ckAuthFlow.accountId=a.id;ckSay('ckAuthMsg','Official sign-in opened in your system browser for '+a.id+' ('+a.name+'). Complete the Facebook login there. This dashboard is waiting for the secure callback and never sees your password, cookies or tokens.');twTask('Official Account Connection','running',25,'Waiting for the official Facebook sign-in callback for '+a.id+'.','');twLog('info','Official Facebook sign-in opened in the system browser for '+a.id+' ('+a.name+'). Waiting for the secure callback.');twPush();ckPollAuthFlow(a.id)}catch(e){const msg=(e&&e.message)||'Official sign-in could not start';ckSay('ckAuthMsg','Official login for '+a.id+' ('+a.name+') could not start: '+msg+' Authentication status stays “'+CK_AUTH_NONE+'”. No password, cookie or token was requested or stored.');twTask('Official Account Connection','error',0,'Official login for '+a.id+' could not start.',msg+'. Authentication status stays Not Authenticated.');twLog('error','Official login for '+a.id+' ('+a.name+') could not start: '+msg+'. Nothing was requested or stored.');twPush();if(e&&e.code!=='AUTH_NOT_CONFIGURED')ckLoadAuthServerStatus()}}
+function ckPollAuthFlow(accountId){if(ckAuthFlow.timer){clearInterval(ckAuthFlow.timer);ckAuthFlow.timer=null}const sessionId=ckAuthFlow.sessionId;const started=Date.now();const maxMs=10*60*1000+5000;const stop=()=>{if(ckAuthFlow.timer){clearInterval(ckAuthFlow.timer);ckAuthFlow.timer=null}if(ckAuthFlow.sessionId===sessionId)ckAuthFlow.sessionId=null};ckAuthFlow.timer=setInterval(async()=>{if(!ckAuthFlow.sessionId||ckAuthFlow.sessionId!==sessionId){stop();return}if(Date.now()-started>maxMs){stop();try{await HJ.invoke('auth.cancel',{sessionId:sessionId},'POST','/api/auth/cancel')}catch(e){}ckSay('ckAuthMsg','Official sign-in for '+accountId+' timed out before it completed. Authentication status was not changed.');twTask('Official Account Connection','error',25,'Official sign-in timed out for '+accountId+'.','Sign-in timed out before it completed. Authentication status was not changed.');twLog('error','Official sign-in for '+accountId+' timed out before it completed. Authentication status was not changed.');twPush();return}try{const data=await HJ.invoke('auth.poll',{sessionId:sessionId},'POST','/api/auth/poll');const s=data.session||{};if(s.status==='completed'){stop();await ckApplyAuthCompleted(accountId,s)}else if(s.status==='failed'||s.status==='cancelled'){stop();ckSay('ckAuthMsg','Official sign-in for '+accountId+' was not completed: '+(s.error||'sign-in failed')+' Authentication status stays “'+CK_AUTH_NONE+'”.');twTask('Official Account Connection','error',25,'Official sign-in was not completed for '+accountId+'.',(s.error||'sign-in failed')+'. Authentication status stays Not Authenticated.');twLog('error','Official sign-in for '+accountId+' was not completed: '+(s.error||'sign-in failed')+'. Authentication status stays Not Authenticated.');twPush();ckLoadAuthServerStatus()}}catch(e){if(e&&e.code==='AUTH_SESSION_NOT_FOUND'){stop();ckSay('ckAuthMsg','Official sign-in session for '+accountId+' is no longer available. Start Official Login again.');twTask('Official Account Connection','error',25,'The official sign-in session for '+accountId+' is no longer available.','Start Official Login again. Authentication status was not changed.');twLog('error','The official sign-in session for '+accountId+' is no longer available.');twPush()}else if(e&&(e.offline||e.code==='NETWORK_ERROR')){stop();ckSay('ckAuthMsg','Lost connection to the local backend while waiting for official sign-in for '+accountId+'. Authentication status was not changed.');twTask('Official Account Connection','error',25,'Lost connection to the local backend while waiting for official sign-in for '+accountId+'.','Authentication status was not changed.');twLog('error','Lost connection to the local backend while waiting for official sign-in for '+accountId+'.');twPush();ckLoadAuthServerStatus()}}},1500)}
+async function ckApplyAuthCompleted(accountId,session){const a=ckAccounts.find(x=>x.id===accountId);if(!a){ckSay('ckAuthMsg','Official sign-in completed, but account '+accountId+' is no longer in the local list.');return}const now=session.connectedAt||new Date().toISOString(),updated=Object.assign({},a,{authStatus:CK_AUTH_YES,lastChecked:now,updatedAt:new Date().toISOString()});try{await ckPut(updated)}catch(e){}await ckRefresh();twTask('Official Account Connection','completed',100,'Official sign-in completed for '+a.id+' ('+a.name+').','');twLog('ok','Official sign-in completed for '+a.id+' ('+a.name+'). The access token is stored encrypted by the local backend and is never shown.');twPush();ckSay('ckAuthMsg','Official sign-in completed for '+a.id+' ('+a.name+'). Authentication status: '+CK_AUTH_YES+'. The access token is stored encrypted by the local backend and is never displayed here. Cookie Status stays “'+CK_COOKIE_STATUS+'”.');await ckLoadAuthServerStatus()}
+async function ckOfficialDisconnect(id){const a=ckAccounts.find(x=>x.id===id);if(!a)return;if(!window.confirm('Disconnect official sign-in for '+a.id+' — '+a.name+'? The encrypted token stored on this PC will be removed. Cookie Status stays “'+CK_COOKIE_STATUS+'”.'))return;if(!HJ.backend()){ckSay('ckAuthMsg','Disconnect needs the local backend service. Start the dashboard with START_HAMMAD_JATT_BOT.bat.');return}try{await HJ.invoke('auth.disconnect',{accountId:a.id},'POST','/api/auth/disconnect')}catch(e){ckSay('ckAuthMsg','Disconnect failed: '+((e&&e.message)||'backend error'));return}const now=new Date().toISOString(),updated=Object.assign({},a,{authStatus:CK_AUTH_NONE,lastChecked:now,updatedAt:now});try{await ckPut(updated)}catch(e){}await ckRefresh();twTask('Official Account Connection','completed',100,'Official sign-in disconnected for '+a.id+' ('+a.name+'). Encrypted token removed.','');twLog('info','Official sign-in disconnected for '+a.id+' ('+a.name+'). The encrypted token was removed from this PC.');twPush();ckSay('ckAuthMsg','Official sign-in disconnected for '+a.id+' ('+a.name+'). Authentication status: '+CK_AUTH_NONE+'. The encrypted token was removed from this PC.')}
+async function ckCheckStatus(id){const a=ckAccounts.find(x=>x.id===id);if(!a)return;const now=new Date().toISOString();if(!HJ.backend()){const updated=Object.assign({},a,{lastChecked:now});try{await ckPut(updated)}catch(e){}await ckRefresh();ckSay('ckAuthMsg',a.id+' ('+a.name+'): '+(a.authStatus||CK_AUTH_NONE)+' · Cookie Status: '+CK_COOKIE_STATUS+' · Last checked '+ckFmt(now)+'. Local backend is offline, so official sign-in could not be re-verified. No secrets are stored or displayed by this dashboard.');return}let backendState=null;try{const st=await HJ.invoke('auth.status',{},'GET','/api/auth/status');const list=Array.isArray(st.accounts)?st.accounts:[];backendState=list.find(x=>x.accountId===id)||null}catch(e){}const shouldBeYes=!!(backendState&&backendState.status==='Authenticated');const updated=Object.assign({},a,{authStatus:shouldBeYes?CK_AUTH_YES:CK_AUTH_NONE,lastChecked:now,updatedAt:now});try{await ckPut(updated)}catch(e){}await ckRefresh();ckSay('ckAuthMsg',a.id+' ('+a.name+'): '+updated.authStatus+' · Cookie Status: '+CK_COOKIE_STATUS+' · Last checked '+ckFmt(now)+'. '+(backendState?'Backend confirms an encrypted official sign-in token is stored on this PC.':'Backend reports no official sign-in token stored on this PC.'))}
+let ckAuthServer={configured:false,loaded:false};
+async function ckLoadAuthServerStatus(){const box=ckEl('ckAuthServerStatus');if(!HJ.backend()){if(box){box.textContent='Official sign-in needs the local backend service. Start the dashboard with START_HAMMAD_JATT_BOT.bat.';box.className='ck-auth-status err'}return}try{const st=await HJ.invoke('auth.status',{},'GET','/api/auth/status');const accounts=Array.isArray(st.accounts)?st.accounts:[];ckAuthServer={configured:!!st.configured,loaded:true};if(box){if(st.configured){box.textContent="Official Facebook sign-in is ready ("+st.redirectUri+"). Sign-in opens in your system browser through Facebook's official login page. Access tokens are stored encrypted by the local backend and are never shown here.";box.className='ck-auth-status ok'}else{const labels={appId:'App ID',appSecret:'App Secret',redirectUri:'Redirect URI',graphVersion:'Graph API version'};const miss=(st.missing||[]).map(m=>labels[m]||m).join(', ');const extra=(st.issues&&st.issues.length)?' '+st.issues.join(' '):'';box.textContent='Official sign-in is not configured on this PC. Add Meta app credentials to '+((st.setupFile)||'auth/facebook.json in the app data folder')+' (or FACEBOOK_APP_ID / FACEBOOK_APP_SECRET environment variables) and restart.'+(miss?' Missing: '+miss+'.':'')+extra;box.className='ck-auth-status err'}}let changed=false;const now=new Date().toISOString();for(const a of ckAccounts){const b=accounts.find(x=>x.accountId===a.id);const shouldBeYes=!!(b&&b.status==='Authenticated');if(shouldBeYes!==(a.authStatus===CK_AUTH_YES)){const updated=Object.assign({},a,{authStatus:shouldBeYes?CK_AUTH_YES:CK_AUTH_NONE,lastChecked:(b&&b.lastCheckedAt)||now,updatedAt:now});try{await ckPut(updated);changed=true}catch(e){}}}if(changed)await ckRefresh();twSync()}catch(e){if(box){box.textContent='Could not read official sign-in status from the local backend: '+((e&&e.message)||'backend error');box.className='ck-auth-status err'}twSync()}}
+/* ===== Task in Progress + Browser-Connected Listing Workflow ===== */
+const TW_STATUSES=['idle','running','paused','awaiting_confirmation','completed','manual','error','stopped'];
+const TIP_STATUS_LABEL={idle:'IDLE',running:'RUNNING',paused:'PAUSED',awaiting_confirmation:'AWAITING CONFIRMATION',publishing:'PUBLISHING',completed:'COMPLETED',manual:'MANUAL',error:'ERROR',stopped:'STOPPED'};
+const TIP_WORKFLOW_MAP={idle:'idle',running:'running',paused:'paused',awaiting_confirmation:'awaiting_confirmation',publishing:'running',completed:'completed',error:'error',stopped:'stopped'};
+let twOpened=false;
+let twWarned=false;
+let twPushChain=Promise.resolve();
+function twBlankState(){return {updatedAt:new Date().toISOString(),task:{active:false,name:'',status:'idle',listingNumber:'',browserStatus:'',stage:'',completed:0,pending:0,progress:0,detail:'',error:''}}}
+let twState=twBlankState();
+let wfData=null;
+let browserPanelInfo=null;
+function twLog(level,message){try{if(level==='error')console.error('[workflow] '+String(message||''))}catch(e){}}
+function twTask(name,status,progress,detail,error){const st=TW_STATUSES.indexOf(status)>=0?status:'idle';const n=Number(progress);twState.updatedAt=new Date().toISOString();twState.task=Object.assign({},twState.task,{active:true,name:String(name||'Task'),status:st,progress:Number.isFinite(n)?Math.max(0,Math.min(100,Math.round(n))):0,detail:String(detail||''),error:String(error||'')});tipRender();alRenderWorkflow()}
+function twSync(){renderAccountList();alSyncAccounts();alSyncListings();if(twOpened)twPush();tipRender();alRenderWorkflow()}
+async function twOpen(){try{const picked=tipPickState()||twState;const r=await HJ.invoke('task.windowOpen',{state:JSON.parse(JSON.stringify(picked))},'POST','/api/task/window/open');twOpened=!!(r&&r.opened!==false);twWarned=false;return twOpened}catch(e){twOpened=false;twWarned=true;return false}}
+function twPush(){if(!twOpened)return Promise.resolve();const snapshot=JSON.parse(JSON.stringify(twState));twPushChain=twPushChain.catch(()=>{}).then(async()=>{if(!twOpened)return;try{const r=await HJ.invoke('task.windowUpdate',{state:snapshot},'POST','/api/task/window/update');if(r&&r.opened===false)twOpened=false}catch(e){twWarned=true}});return twPushChain}
+function wfWorkflow(){return wfData&&typeof wfData==='object'&&wfData.workflow&&typeof wfData.workflow==='object'?wfData.workflow:null}
+function wfRunningState(w){return !!(w&&w.active===true&&['running','paused','awaiting_confirmation','publishing'].indexOf(w.status)>=0)}
+function wfToTaskState(w){const status=TIP_WORKFLOW_MAP[w&&w.status]||'idle';return {updatedAt:(w&&w.updatedAt)||new Date().toISOString(),task:{active:!!(w&&w.active===true),name:(w&&w.taskName)||'Browser-Connected Listing Workflow',status:status,listingNumber:(w&&w.listingTotal)?((Number(w.listingNumber)||0)+' of '+Number(w.listingTotal)):'',browserStatus:(w&&w.browserStatus)||'',stage:(w&&w.stage)||'',completed:Number(w&&w.completedTasks)||0,pending:Number(w&&w.pendingTasks)||0,progress:Number(w&&w.progress)||0,detail:(w&&w.detail)||'',error:(w&&w.error)||''}}}
+function tipPickState(){const w=wfWorkflow();const wfActive=!!(w&&w.active===true);const wfStatus=String((w&&w.status)||'idle');const tw=twState;if(w&&(wfActive||wfStatus!=='idle')){if(wfActive&&tw.task.active&&String(twState.updatedAt||'')>String(w.updatedAt||''))return tw;return wfToTaskState(w)}if(tw.task&&tw.task.active)return tw;return null}
+function tipEl(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=String(text);return n}
+function tipRow(label,value,wide){const r=tipEl('div','tip-row'+(wide?' tip-wide':''));r.appendChild(tipEl('span','tip-label',label));r.appendChild(tipEl('span','tip-value',value===''||value===undefined||value===null?'—':value));return r}
+function tipRender(){const box=document.getElementById('tipContainer');if(!box)return;while(box.firstChild)box.removeChild(box.firstChild);box.removeAttribute('data-status');const st=tipPickState();if(!st||!st.task||(st.task.active!==true&&String(st.task.status||'idle')==='idle'))return;const t=st.task;const status=String(t.status||'idle');box.setAttribute('data-status',status);const card=tipEl('div','tip-card');const head=tipEl('div','tip-card-head');head.appendChild(tipEl('span','tip-name',t.name||'Task'));const badge=tipEl('span','tip-badge',TIP_STATUS_LABEL[status]||status.toUpperCase());badge.id='tipStatus';badge.setAttribute('data-status',status);head.appendChild(badge);card.appendChild(head);const grid=tipEl('div','tip-grid');const addRow=(label,id,val)=>{const r=tipRow(label,val);const v=r.querySelector('.tip-value');if(v)v.id=id;grid.appendChild(r)};addRow('Task Status','tipTaskStatus',TIP_STATUS_LABEL[status]||status.toUpperCase());addRow('Listing Number','tipListingNumber',t.listingNumber||'');addRow('Browser Status','tipBrowserStatus',t.browserStatus||'');addRow('Workflow Stage','tipWorkflowStage',t.stage||'');addRow('Completed Tasks','tipCompleted',String(Number(t.completed)||0));addRow('Pending Tasks','tipPending',String(Number(t.pending)||0));if(t.detail){const r=tipRow('Details',t.detail,true);const v=r.querySelector('.tip-value');if(v)v.id='tipDetail';grid.appendChild(r)}card.appendChild(grid);if(t.error){const err=tipEl('div','tip-error',t.error);err.id='tipError';err.setAttribute('role','alert');card.appendChild(err)}box.appendChild(card)}
+/* ===== Auto Listing controls (Statistics) + Task in Progress window bridge ===== */
+const AL_TASKS=['Prepare Listing Drafts','Ultra Listing 100 Max'];
+let alBusy=false,alLastAccount='';
+function alEl(id){return document.getElementById(id)}
+function alSay(text,kind){const m=alEl('alMsg')||alEl('leMsg');if(m){m.textContent=String(text||'');m.className='message'+(kind==='err'?' err':kind==='ok'?' ok':kind==='warn'?' warn':'')}else{notify(text)}}
+function alIsLocked(){return wfRunningState(wfWorkflow())}
+function alSyncAccounts(){
+  const sel=alEl('alAccount');if(!sel)return;
+  const accounts=Array.isArray(ckAccounts)?ckAccounts:[];
+  const prev=sel.value;sel.innerHTML='';
+  if(!accounts.length){const o=document.createElement('option');o.value='';o.textContent='No accounts yet — add one in Account List';sel.appendChild(o);return}
+  accounts.forEach(a=>{const o=document.createElement('option');o.value=a.id;o.textContent=a.name+' (@'+a.username+') · '+a.id+' — '+(a.authStatus===CK_AUTH_YES?'Authenticated':'Not Authenticated');sel.appendChild(o)});
+  const w=wfWorkflow();const lock=alIsLocked();
+  let keep='';
+  if(lock&&w&&w.accountId&&accounts.some(a=>a.id===w.accountId))keep=w.accountId;
+  else if(prev&&accounts.some(a=>a.id===prev)&&!lock)keep=prev;
+  else if(alLastAccount&&accounts.some(a=>a.id===alLastAccount)&&!lock)keep=alLastAccount;
+  else{const authed=accounts.find(a=>a.authStatus===CK_AUTH_YES);keep=(authed||accounts[0]).id}
+  sel.value=keep;if(!lock)alLastAccount=keep;
+}
+function alSyncListings(){
+  const sel=alEl('alListing');if(!sel)return;
+  const prev=sel.value;
+  const items=(lqState&&Array.isArray(lqState.items)?lqState.items:[]).filter(it=>it&&it.status!=='published'&&it.status!=='published_manually'&&it.status!=='processing');
+  sel.innerHTML='';
+  if(!items.length){const o=document.createElement('option');o.value='';o.textContent='No prepared listing drafts yet — create one in Listing Preparation on the Dashboard';sel.appendChild(o);return}
+  items.forEach(it=>{const o=document.createElement('option');o.value=it.id;const n=Array.isArray(it.images)?it.images.length:0;o.textContent='#'+it.position+' '+String(it.title||'(no title)').slice(0,60)+' · '+lqStatusLabel(it.status)+' · '+n+' picture'+(n===1?'':'s');sel.appendChild(o)});
+  const lock=alIsLocked();
+  if(lock&&lqState&&lqState.selectedId&&items.some(it=>it.id===lqState.selectedId))sel.value=lqState.selectedId;
+  else if(!lock&&prev&&items.some(it=>it.id===prev))sel.value=prev;
+  else if(lqState&&lqState.selectedId&&items.some(it=>it.id===lqState.selectedId))sel.value=lqState.selectedId;
+  else sel.value=items[0].id;
+}
+async function alSyncServices(){
+  const sel=alEl('alService');if(!sel)return;
+  const prev=sel.value;
+  let records=[];
+  if(HJ.backend()){try{const data=await HJ.invoke('services.list',{},'GET','/api/services?limit=1000&sort=updated_desc');records=Array.isArray(data.services)?data.services:[]}catch(e){records=[]}}
+  const services=records.filter(r=>r&&r.status==='service');
+  sel.innerHTML='';
+  const ph=document.createElement('option');ph.value='';ph.textContent=services.length?'No saved service — use prepared listing draft below':'No saved services yet — add one in Edit Service Data';sel.appendChild(ph);
+  services.forEach(r=>{const o=document.createElement('option');o.value=r.id;const n=Array.isArray(r.images)?r.images.length:0;o.textContent=String(r.title||'(no title)').slice(0,60)+' · '+(r.price?('$'+String(r.price).replace(/^\$\s*/,'')):'no price')+' · '+(r.category||'no category')+' · '+n+' picture'+(n===1?'':'s');sel.appendChild(o)});
+  const lock=alIsLocked();
+  if(prev&&services.some(r=>r.id===prev))sel.value=prev;
+  sel.disabled=lock;
+}
+function alRenderStats(){
+  const s=lqState.summary||{};
+  const total=Number(s.total)||0;
+  const success=(Number(s.published)||0)+(Number(s.publishedManually)||0);
+  const progress=(Number(s.queued)||0)+(Number(s.processing)||0);
+  const failed=Number(s.failed)||0;
+  const vals={dashStatTotal:total,dashStatSuccess:success,dashStatProgress:progress,dashStatFailed:failed,statTotal:total,statSuccess:success,statProgress:progress,statFailed:failed};
+  Object.keys(vals).forEach(k=>{const el=document.getElementById(k);if(el)el.textContent=String(vals[k])});
+  const conn=document.getElementById('statConnected');if(conn)conn.textContent=String((ckAccounts||[]).filter(a=>a.authStatus===CK_AUTH_YES).length);
+  const sb=document.getElementById('statBreakdown');
+  if(sb){const drafts=Number(s.drafts)||0,published=Number(s.published)||0,manually=Number(s.publishedManually)||0,manualRequired=Number(s.manualRequired)||0,cancelled=Number(s.cancelled)||0;sb.textContent='Drafts: '+drafts+' · In progress (queued/processing): '+progress+' · Published: '+published+' · Published manually: '+manually+' · Manual required: '+manualRequired+' · Failed: '+failed+' · Cancelled: '+cancelled}
+}
+function alRenderResults(){
+  const box=alEl('alResults');if(!box)return;box.innerHTML='';
+  const w=wfWorkflow();const results=(w&&Array.isArray(w.results))?w.results:[];
+  if(!results.length){const d=document.createElement('div');d.className='rp-empty';d.textContent='No workflow results yet. Start Auto Listing to begin.';box.appendChild(d);return}
+  results.forEach(r=>{const d=document.createElement('div');d.className='al-res-item '+(r.status==='published'?'ok':r.status==='failed'?'err':'warn');const prefix=r.status==='published'?'✓ Published':r.status==='failed'?'✗ Failed':r.status==='declined'?'⊘ Declined':'• '+String(r.status||'Recorded');d.textContent=prefix+' #'+(r.listingNumber||'?')+' — '+(r.title||'Listing')+(r.message?' — '+r.message:'')+(r.url?' — '+r.url:'');box.appendChild(d)});
+  if(w&&w.lastPublished&&w.lastPublished.url){const d=document.createElement('div');d.className='al-res-item ok';d.textContent='Last published listing: '+(w.lastPublished.title||'')+' — '+w.lastPublished.url;box.appendChild(d)}
+}
+function alRenderWorkflow(){
+  const w=wfWorkflow();const st=w?String(w.status||'idle'):'idle';const active=!!(w&&w.active===true);const lock=wfRunningState(w);
+  const set=(id,dis)=>{const b=alEl(id);if(b)b.disabled=!!dis};
+  set('startListingBtn',alBusy||lock);
+  set('alPauseBtn',alBusy||!active||st!=='running');
+  set('alResumeBtn',alBusy||!active||st!=='paused');
+  set('alStopBtn',alBusy||!(active&&lock));
+  ['alAccount','alListing','alService','task'].forEach(id=>set(id,lock));
+  const pct=Math.max(0,Math.min(100,Number(w&&w.progress)||0));
+  const cls=st==='error'?'err':st==='completed'?'ok':'';
+  const lbl=alEl('leStatusLabel');if(lbl)lbl.textContent=((w&&w.taskName)||'Auto Listing')+' — '+(TIP_STATUS_LABEL[st]||st.toUpperCase());
+  const pc=alEl('leProgressPct');if(pc){pc.textContent=pct+'%';pc.className=cls}
+  const bar=alEl('leProgressBar');if(bar){bar.setAttribute('aria-valuenow',String(pct));bar.className='le-bar'+(cls?' '+cls:'')}
+  const fill=alEl('leProgressFill');if(fill)fill.style.width=pct+'%';
+  const msg=alEl('leMsg');
+  if(msg){
+    let text;
+    if(!HJ.backend())text='Local backend offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat to run the browser-connected workflow.';
+    else if(!w||!active)text='Select the listing task, the account connected with Official Login and a prepared listing draft, then click Start Auto Listing. The Task in Progress window opens, fills the real Marketplace form, saves a draft and waits for your review and confirmation before anything is published.';
+    else if(st==='error')text=w.error||w.detail||'The workflow failed.';
+    else text=w.detail||('Workflow '+st+'.');
+    msg.textContent=text;msg.className='message'+(cls?' '+cls:'');
+  }
+  const accStatus=alEl('alAccountStatus');
+  if(accStatus&&w&&active&&w.accountId)accStatus.textContent='Workflow account: '+(w.accountName||w.accountId)+' ('+w.accountId+') · '+(w.browserStatus||'browser idle');
+  else if(accStatus)accStatus.textContent='';
+  alRenderResults();
+}
+async function openTaskWindow(){
+  try{const picked=tipPickState()||twState;const r=await HJ.invoke('task.windowOpen',{state:JSON.parse(JSON.stringify(picked))},'POST','/api/task/window/open');twOpened=!!(r&&r.opened!==false);if(twOpened){notify('Task in Progress window opened.');await twPush()}else notify('The Task in Progress window could not be opened — this feature is only available in the desktop application.')}
+  catch(e){twOpened=false;notify('Task in Progress window: '+((e&&e.message)||'unavailable'))}
+}
+async function alStart(){
+  if(alBusy)return;
+  const accountId=(alEl('alAccount')||{}).value||'';
+  const serviceSel=alEl('alService');const serviceId=serviceSel?String(serviceSel.value||''):'';
+  const listingSel=alEl('alListing');const listingId=listingSel?String(listingSel.value||''):'';
+  if(!accountId){alSay('Select an account first. Only accounts connected with Official Login can run the listing workflow.','err');return}
+  if(!serviceId&&!listingId){alSay('Select a saved service (Edit Service Data) or a prepared listing draft first. Saved services are created in Edit Service Data; drafts can also be created in Listing Preparation on the Dashboard.','err');return}
+  alBusy=true;alRenderWorkflow();
+  try{
+    let r;
+    if(serviceId){
+      alSay('Retrieving saved Edit Service Data and preparing the listing draft (title, description, price, category, condition, location and images)…','');
+      r=await HJ.invoke('workflow.startFromService',{accountId:accountId,serviceId:serviceId},'POST','/api/workflow/start-from-service');
+    }else{
+      alSay('Opening the Task in Progress window and starting the browser-connected listing workflow…','');
+      r=await HJ.invoke('workflow.startFromQueue',{accountId:accountId,listingId:listingId},'POST','/api/workflow/start-from-queue');
+    }
+    if(r&&r.workflow){wfData=Object.assign({},wfData||{},{workflow:r.workflow});tipRender()}
+    twOpened=true;twWarned=false;alLastAccount=accountId;
+    alBusy=false;alRenderWorkflow();
+    if(serviceId){
+      const d=r&&r.draft?r.draft:null;
+      alSay('Saved service data retrieved'+(d?' and listing draft '+(r.draftReused?'reused':'prepared')+': '+(d.title||'Untitled')+(d.price?' · $'+String(d.price).replace(/^\$\s*/,''):'')+(d.category?' · '+d.category:'')+(d.condition?' · '+d.condition:'')+' · '+((Array.isArray(d.images)?d.images.length:0))+' image(s)':'')+'. Progress is shown in the Task in Progress window; the workflow saves the Marketplace draft and waits for your review and confirmation before anything is published.','ok');
+    }else{
+      alSay('Auto listing started in the Task in Progress window. It saves the Marketplace draft and waits for your review and confirmation before anything is published.','ok');
+    }
+    await wfPoll();
+  }catch(e){alBusy=false;alRenderWorkflow();alSay('Could not start auto listing: '+((e&&e.message)||'backend error'),'err')}
+}
+async function alAction(op,url,okMsg){
+  if(alBusy)return;
+  alBusy=true;alRenderWorkflow();
+  try{
+    const r=await HJ.invoke(op,{},'POST',url);
+    if(r&&r.workflow){wfData=Object.assign({},wfData||{},{workflow:r.workflow});tipRender()}
+    alBusy=false;alRenderWorkflow();
+    if(okMsg)alSay(okMsg,'');
+    await wfPoll();
+  }catch(e){alBusy=false;alRenderWorkflow();alSay((e&&e.message)||'Action failed.','err')}
+}
+function alPause(){alAction('workflow.pause','/api/workflow/pause','Automation paused.')}
+function alResume(){alAction('workflow.resume','/api/workflow/resume','Automation resumed.')}
+function alStop(){alAction('workflow.stop','/api/workflow/stop','Stopping automation…')}
+async function wfPoll(){
+  if(!HJ.backend()){alRenderWorkflow();alRenderStats();return}
+  try{
+    const data=await HJ.invoke('workflow.status',{},'GET','/api/workflow/status');
+    if(data&&typeof data==='object'){wfData=data;if(data.browser)browserPanelInfo=data.browser;tipRender()}
+  }catch(e){}
+  try{
+    const q=await HJ.invoke('listings.queue',{limit:200},'GET','/api/listings?limit=200');
+    if(q&&Array.isArray(q.items)){
+      lqState.items=q.items;lqState.summary=q.summary||null;
+      if(Array.isArray(q.categories)&&q.categories.length)lqFillCategories(q.categories);
+      lqRenderSummary();lqRender();
+      const edBox=lqEl('lqEditor');if(edBox&&!edBox.hidden&&!lqState.busy)lqRenderPreview();
+      const edMeta=lqEl('lqEditMeta');if(edMeta&&lqState.editingId){const cur=lqFind(lqState.editingId);if(cur)edMeta.textContent='#'+cur.position+' · '+lqStatusLabel(cur.status)+' · batch '+cur.batchId}
+    }
+  }catch(e){}
+  alSyncAccounts();alSyncListings();alRenderWorkflow();alRenderStats();
+  if(twOpened)twPush();
+}
+const CP_API='/api/chrome/profiles';
+const CP_DELETE_TOKEN='DELETE_PROFILES';
+const CP_DELAY_MAX=120000;
+let cpState={online:false,profiles:[],selected:new Set(),busy:false,notes:{}};
+function cpEl(id){return document.getElementById(id)}
+function cpSay(msg,kind){const box=cpEl('cpMsg');if(box){box.textContent=msg;box.classList.toggle('err',kind==='err');box.classList.toggle('ok',kind==='ok')}notify(msg)}
+function cpSetNote(id,text,cls){if(text)cpState.notes[id]={text:text,cls:cls||''};else delete cpState.notes[id];const row=Array.from(document.querySelectorAll('#cpRows tr')).find(tr=>tr.dataset.id===id);if(!row)return;const el=row.querySelector('.cp-note');if(!el)return;el.textContent=text||'';el.className='cp-note'+(cls?' '+cls:'')}
+function cpSyncUi(){
+ const checks=Array.from(document.querySelectorAll('.cp-check'));
+ const total=cpState.profiles.length;
+ const sel=checks.filter(c=>c.checked);
+ cpState.selected=new Set(sel.map(c=>c.value));
+ const sc=cpEl('cpSelectedCount'),tc=cpEl('cpTotalCount');
+ if(sc)sc.textContent=String(sel.length);
+ if(tc)tc.textContent=String(total);
+ const locked=cpState.busy||!cpState.online;
+ const all=cpEl('cpSelectAll');
+ if(all){all.checked=total>0&&sel.length===total;all.indeterminate=sel.length>0&&sel.length<total;all.disabled=locked||total===0}
+ checks.forEach(c=>{c.disabled=locked;const tr=c.closest('tr');if(tr)tr.classList.toggle('cp-checked',c.checked)});
+ document.querySelectorAll('[data-cp-action],.cp-open-btn,.cp-owned-btn,.cp-create-btn').forEach(b=>{b.disabled=locked});
+ const ref=cpEl('cpRefreshBtn');if(ref)ref.disabled=cpState.busy;
+}
+function cpSetBusy(b){cpState.busy=!!b;cpSyncUi()}
+function cpSelectedIds(){return Array.from(document.querySelectorAll('.cp-check:checked')).map(c=>c.value)}
+function cpToggleAll(checked){document.querySelectorAll('.cp-check').forEach(c=>{c.checked=!!checked});cpSyncUi()}
+function cpStatusClass(status){const s=String(status||'').toLowerCase();return s==='ready'?'ready':s==='incomplete'?'incomplete':s==='missing'?'missing':''}
+function cpSleep(ms){return new Promise(res=>setTimeout(res,ms))}
+function cpRenderProfiles(){
+ const tb=cpEl('cpRows');if(!tb)return;tb.innerHTML='';
+ const list=cpState.profiles;
+ if(!cpState.online){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.className='cp-empty';td.textContent='Chrome Profile service is offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat and refresh.';tr.appendChild(td);tb.appendChild(tr);cpSyncUi();return}
+ if(!list.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.className='cp-empty';td.textContent='No Chrome profiles found on this PC.';tr.appendChild(td);tb.appendChild(tr);cpSyncUi();return}
+ list.forEach(p=>{
+  const tr=document.createElement('tr');tr.dataset.id=p.id;
+  const tdC=document.createElement('td');tdC.className='cp-checkcol';
+  const cb=document.createElement('input');cb.type='checkbox';cb.className='cp-check';cb.value=p.id;cb.setAttribute('aria-label','Select profile '+p.name);cb.addEventListener('change',cpSyncUi);tdC.appendChild(cb);tr.appendChild(tdC);
+  const tdN=document.createElement('td');const nm=document.createElement('div');nm.className='cp-name';nm.textContent=p.name;nm.title=p.owned||p.kind==='app'?'Application-owned Chrome profile (created by this app)':'Personal Chrome profile (browser data is never deleted)';tdN.appendChild(nm);const kd=document.createElement('span');kd.className='cp-kind'+(p.owned||p.kind==='app'?' app':'');kd.textContent=p.owned||p.kind==='app'?'App-owned':'Personal';tdN.appendChild(kd);tr.appendChild(tdN);
+  const tdF=document.createElement('td');tdF.className='cp-folder-col';const fl=document.createElement('span');fl.className='cp-folder';fl.textContent=p.id;fl.title=nm.title;tdF.appendChild(fl);tr.appendChild(tdF);
+  const tdS=document.createElement('td');const bd=document.createElement('span');bd.className='cp-badge '+cpStatusClass(p.status);bd.textContent=p.status;tdS.appendChild(bd);tr.appendChild(tdS);
+  const tdA=document.createElement('td');const acts=document.createElement('div');acts.className='cp-row-actions';
+  const ob=document.createElement('button');ob.type='button';ob.className='cp-btn cp-orange cp-sm cp-open-btn';ob.textContent='Open';ob.setAttribute('aria-label','Open profile '+p.name);ob.addEventListener('click',()=>cpOpenSingle(p.id));acts.appendChild(ob);
+  if(p.owned||p.kind==='app'){
+   const rb=document.createElement('button');rb.type='button';rb.className='cp-btn cp-cyan cp-sm cp-owned-btn';rb.textContent='Rename';rb.setAttribute('aria-label','Rename profile '+p.name);rb.addEventListener('click',()=>cpRenameOwned(p.id));acts.appendChild(rb);
+   const delb=document.createElement('button');delb.type='button';delb.className='cp-btn cp-red cp-sm cp-owned-btn';delb.textContent='Delete';delb.setAttribute('aria-label','Permanently delete profile '+p.name);delb.addEventListener('click',()=>cpDeleteOwned(p.id));acts.appendChild(delb);
+  }
+  tdA.appendChild(acts);
+  const note=document.createElement('span');note.className='cp-note';const saved=cpState.notes[p.id];if(saved){note.textContent=saved.text;note.className='cp-note'+(saved.cls?' '+saved.cls:'')}tdA.appendChild(note);tr.appendChild(tdA);
+  tb.appendChild(tr);
+ });
+ cpSyncUi();
+}
+async function cpLoadProfiles(silent){
+ if(!HJ.backend()){
+  cpState.online=false;cpState.profiles=[];cpState.selected=new Set();cpState.notes={};
+  const dot=cpEl('cpBackendDot');if(dot)dot.className='cp-dot off';
+  const txt=cpEl('cpBackendText');if(txt)txt.textContent='Backend offline — start the dashboard with START_HAMMAD_JATT_BOT.bat';
+  cpRenderProfiles();
+  if(!silent)cpSay('Chrome Profile actions need the local backend service. Start the dashboard with START_HAMMAD_JATT_BOT.bat instead of opening index.html directly.','err');
+  return;
+ }
+ if(!silent){const txt=cpEl('cpBackendText');if(txt)txt.textContent='Loading Chrome profiles…'}
+ try{
+  const data=await HJ.invoke('chrome.list',{},'GET',CP_API);
+  cpState.online=true;
+  const list=Array.isArray(data.profiles)?data.profiles:[];
+  cpState.profiles=list.filter(p=>p&&typeof p.id==='string').map(p=>({id:p.id,name:String(p.name||p.id),status:String(p.status||'Ready'),kind:p.kind||'personal',owned:!!p.owned,canDelete:!!p.canDelete,canRemoveFromList:!!p.canRemoveFromList,lastLaunch:p.lastLaunch||null}));
+  const ids=new Set(cpState.profiles.map(p=>p.id));
+  Object.keys(cpState.notes).forEach(k=>{if(!ids.has(k))delete cpState.notes[k]});
+  const dot=cpEl('cpBackendDot');if(dot)dot.className='cp-dot '+(data.chromeAvailable?'on':'off');
+  const txt=cpEl('cpBackendText');if(txt)txt.textContent=(data.chromeAvailable?'Chrome Profile service connected — Chrome detected':'Chrome not detected on this PC')+' · '+cpState.profiles.length+' profile'+(cpState.profiles.length===1?'':'s')+' found';
+  cpRenderProfiles();
+  if(!silent)cpSay('Loaded '+cpState.profiles.length+' Chrome profile'+(cpState.profiles.length===1?'':'s')+'.','ok');
+ }catch(e){
+  cpState.online=false;cpState.profiles=[];cpState.selected=new Set();
+  const dot=cpEl('cpBackendDot');if(dot)dot.className='cp-dot off';
+  const txt=cpEl('cpBackendText');if(txt)txt.textContent='Chrome Profile service offline';
+  cpRenderProfiles();
+  const raw=e&&e.message?e.message:'Unknown error';
+  const friendly=/Failed to fetch|NetworkError|Load failed|backend is not reachable/i.test(raw)?'Could not reach the local Chrome Profile service':raw;
+  if(!silent)cpSay('Chrome Profiles backend unavailable: '+friendly+'. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');
+ }
+}
+async function cpOpenProfile(id){
+ const prof=cpState.profiles.find(p=>p.id===id);const name=prof?prof.name:id;
+ cpSetNote(id,'Opening…','busy');
+ try{
+  const data=await HJ.invoke('chrome.open',{id:id},'POST',CP_API+'/open');
+  cpSetNote(id,'Launched','ok');
+  return {ok:true,id:id,name:data.name||name};
+ }catch(e){
+  cpSetNote(id,'Launch failed','err');
+  const raw=e&&e.message?e.message:'Profile launch failed';
+  const friendly=/Failed to fetch|NetworkError|Load failed|backend is not reachable/i.test(raw)?'Chrome Profile service is not reachable':raw;
+  return {ok:false,id:id,name:name,error:friendly};
+ }
+}
+async function cpOpenSingle(id){
+ if(cpState.busy){cpSay('Another Chrome profile operation is still running. Please wait.','err');return}
+ if(!cpState.online){cpSay('Chrome Profile service is offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');return}
+ cpSetBusy(true);
+ try{const r=await cpOpenProfile(id);if(r.ok)cpSay('Opened Chrome profile "'+r.name+'" independently.','ok');else cpSay('Could not open "'+r.name+'": '+r.error,'err')}
+ finally{cpSetBusy(false)}
+}
+function cpReadDelay(){const input=cpEl('cpDelay');const raw=input?String(input.value).trim():'';const n=Number(raw);if(raw===''||!Number.isFinite(n)||n<0||n>CP_DELAY_MAX){cpSay('Enter a valid Slow Open delay between 0 and '+CP_DELAY_MAX+' milliseconds.','err');return null}return Math.round(n)}
+async function cpOpenSelected(mode){
+ if(cpState.busy){cpSay('Another Chrome profile operation is still running. Please wait.','err');return}
+ if(!cpState.online){cpSay('Chrome Profile service is offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');return}
+ const ids=cpSelectedIds();
+ if(!ids.length){cpSay('Select at least one Chrome profile first.','err');return}
+ let delay=0;
+ if(mode==='slow'){delay=cpReadDelay();if(delay===null)return}
+ const profiles=ids.map(id=>cpState.profiles.find(p=>p.id===id)||{id:id,name:id});
+ const total=profiles.length;
+ cpSetBusy(true);
+ try{
+  profiles.forEach(p=>cpSetNote(p.id,mode==='slow'?'Queued':'Opening…','busy'));
+  if(mode==='fast')cpSay('Fast Open: launching '+total+' Chrome profile'+(total===1?'':'s')+' independently…','ok');
+  else cpSay('Slow Open: launching '+total+' Chrome profile'+(total===1?'':'s')+' one by one with '+delay+' ms delay…','ok');
+  const data=await HJ.invoke('chrome.openBatch',{ids:ids,mode:mode,delayMs:mode==='slow'?delay:0},'POST',CP_API+'/open-batch');
+  const results=Array.isArray(data.results)?data.results:[];
+  const failedList=[];
+  results.forEach(r=>{const prof=profiles.find(p=>p.id===r.id)||{id:r.id,name:r.name||r.id};if(r.ok){cpSetNote(r.id,'Launched','ok')}else{cpSetNote(r.id,'Launch failed','err');failedList.push({id:r.id,name:r.name||prof.name,error:r.error})}});
+  const doneTotal=Number.isFinite(Number(data.total))?Number(data.total):total;
+  const okCount=Number.isFinite(Number(data.succeeded))?Number(data.succeeded):results.filter(r=>r.ok).length;
+  const label=mode==='fast'?'Fast Open':'Slow Open';
+  let msg=label+' finished: '+okCount+' of '+doneTotal+' profile'+(doneTotal===1?'':'s')+' opened.';
+  if(failedList.length)msg+=' Failed: '+failedList.map(r=>r.name+' — '+String(r.error||'unknown error').replace(/[.]+$/,'')).join('; ')+'.';
+  cpSay(msg,failedList.length?'err':'ok');
+ }catch(e){
+  profiles.forEach(p=>cpSetNote(p.id,'Launch failed','err'));
+  const raw=e&&e.message?e.message:'Profile launch failed';
+  const friendly=/Failed to fetch|NetworkError|Load failed|backend is not reachable/i.test(raw)?'Chrome Profile service is not reachable':raw;
+  cpSay((mode==='fast'?'Fast Open':'Slow Open')+' failed: '+friendly,'err');
+ }finally{cpSetBusy(false)}
+}
+async function cpDeleteProfiles(ids,label,isAll){
+ if(cpState.busy){cpSay('Another Chrome profile operation is still running. Please wait.','err');return}
+ if(!cpState.online){cpSay('Chrome Profile service is offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');return}
+ if(!ids.length){cpSay(label+': no Chrome profiles found to remove.','err');return}
+ const targets=ids.map(id=>cpState.profiles.find(x=>x.id===id)||{id:id,name:id,kind:'personal',owned:false});
+ const owned=targets.filter(p=>p.owned||p.kind==='app');
+ const personal=targets.filter(p=>!(p.owned||p.kind==='app'));
+ let confirmText=label+'\n\n';
+ if(owned.length)confirmText+='PERMANENTLY DELETE '+owned.length+' application-owned Chrome profile'+(owned.length===1?'':'s')+' created by this app:\n'+owned.map(p=>p.name+' ('+p.id+')').join('\n')+'\nThese app-owned profile folders will be removed from this PC.\nTHIS CANNOT BE UNDONE.\n\n';
+ if(personal.length)confirmText+='REMOVE '+personal.length+' personal Chrome profile'+(personal.length===1?'':'s')+' from the app list:\n'+personal.map(p=>p.name+' ('+p.id+')').join('\n')+'\nYour Chrome browser data (passwords, cookies, history, bookmarks) will NOT be deleted or changed.\n\n';
+ confirmText+='Continue?';
+ if(!window.confirm(confirmText)){cpSay(label+' cancelled. No Chrome profiles were changed.');return}
+ cpSetBusy(true);
+ cpSay(label+': processing '+targets.length+' Chrome profile'+(targets.length===1?'':'s')+'…','ok');
+ try{
+  const data=await HJ.invoke(isAll?'chrome.deleteAll':'chrome.delete',{ids:ids,confirm:CP_DELETE_TOKEN},'POST',CP_API+(isAll?'/delete-all':'/delete'));
+  const results=Array.isArray(data.results)?data.results:[];
+  const okRes=results.filter(r=>r&&r.ok),failed=results.filter(r=>r&&!r.ok);
+  okRes.forEach(r=>{delete cpState.notes[r.id]});
+  cpState.selected=new Set();
+  await cpLoadProfiles(true);
+  const deletedOwned=data.summary&&Number.isFinite(Number(data.summary.deletedOwned))?Number(data.summary.deletedOwned):okRes.filter(r=>r.action==='deleted-owned').length;
+  const removedPersonal=data.summary&&Number.isFinite(Number(data.summary.removedPersonal))?Number(data.summary.removedPersonal):okRes.filter(r=>r.action==='removed-from-list').length;
+  const parts=[];
+  if(deletedOwned)parts.push(deletedOwned+' app-owned profile'+(deletedOwned===1?'':'s')+' permanently deleted');
+  if(removedPersonal)parts.push(removedPersonal+' personal profile'+(removedPersonal===1?'':'s')+' removed from app list (Chrome browser data untouched)');
+  let out=label+': '+(parts.length?parts.join('; '):'0 profiles changed');
+  if(failed.length)out+=' — '+failed.length+' failed: '+failed.map(f=>(f.name||f.id||'Profile')+(f.error?': '+String(f.error).replace(/[.]+$/,''):'')).join('; ')+'.';
+  else out+='.';
+  if(data.warning)out+=' Warning: '+String(data.warning).replace(/[.]+$/,'')+'.';
+  cpSay(out,failed.length?'err':'ok');
+ }catch(e){
+  const raw=e&&e.message?e.message:'Delete failed';
+  const friendly=/Failed to fetch|NetworkError|Load failed|backend is not reachable/i.test(raw)?'Chrome Profile service is not reachable':raw;
+  cpSay(label+' failed: '+friendly,'err');
+ }finally{cpSetBusy(false)}
+}
+async function cpDeleteSelected(){
+ if(cpState.busy)return;
+ if(!cpState.online){cpSay('Chrome Profile service is offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');return}
+ const ids=cpSelectedIds();
+ if(!ids.length){cpSay('Select at least one Chrome profile to remove.','err');return}
+ await cpDeleteProfiles(ids,'Delete Selected',false);
+}
+async function cpDeleteAll(){
+ if(cpState.busy)return;
+ if(!cpState.online){cpSay('Chrome Profile service is offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');return}
+ const ids=cpState.profiles.map(p=>p.id);
+ if(!ids.length){cpSay('ALL DELETE: there are no Chrome profiles to remove.','err');return}
+ await cpDeleteProfiles(ids,'ALL DELETE',true);
+}
+async function cpSelectAllOpen(){
+ if(cpState.busy){cpSay('Another Chrome profile operation is still running. Please wait.','err');return}
+ if(!cpState.online){cpSay('Chrome Profile service is offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');return}
+ if(!cpState.profiles.length){cpSay('Select All Open: there are no Chrome profiles in the list.','err');return}
+ cpToggleAll(true);
+ cpSay('Select All Open: all '+cpState.profiles.length+' profile'+(cpState.profiles.length===1?'':'s')+' selected and launching independently…','ok');
+ await cpOpenSelected('fast');
+}
+async function cpCloseProfiles(ids,label,isAll){
+ if(cpState.busy){cpSay('Another Chrome profile operation is still running. Please wait.','err');return}
+ if(!cpState.online){cpSay('Chrome Profile service is offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');return}
+ if(!ids.length){cpSay(label+': no Chrome profiles to close.','err');return}
+ const targets=ids.map(id=>cpState.profiles.find(p=>p.id===id)||{id:id,name:id,kind:'personal',owned:false});
+ const owned=targets.filter(p=>p.owned||p.kind==='app');
+ const confirmText=label+'\n\nThis closes Chrome windows/processes belonging to '+owned.length+' application-owned profile'+(owned.length===1?'':'s')+' created by this app. Personal Chrome profiles are NOT closed by the app — close those Chrome windows manually if needed.\n\nContinue?';
+ if(!window.confirm(confirmText)){cpSay(label+' cancelled. No Chrome processes were closed.');return}
+ cpSetBusy(true);
+ cpSay(label+': checking running Chrome processes…','ok');
+ try{
+  const data=isAll?await HJ.invoke('chrome.closeAll',{},'POST',CP_API+'/close-all'):await HJ.invoke('chrome.closeSelected',{ids:ids},'POST',CP_API+'/close-selected');
+  const results=Array.isArray(data.results)?data.results:[];
+  results.forEach(r=>{if(!r||!r.id)return;if(r.ok&&r.skipped){cpSetNote(r.id,'Skipped','');}else if(r.ok&&Number(r.closedProcesses)>0){cpSetNote(r.id,'Closed ('+r.closedProcesses+')','ok');}else if(r.ok){cpSetNote(r.id,'No running Chrome','');}else{cpSetNote(r.id,'Still running','err');}});
+  const sum=data.summary||{};
+  const closedProfiles=Number.isFinite(Number(sum.closedProfiles))?Number(sum.closedProfiles):results.filter(r=>r&&r.ok&&!r.skipped&&Number(r.closedProcesses)>0).length;
+  const closedProcesses=Number.isFinite(Number(sum.closedProcesses))?Number(sum.closedProcesses):results.reduce((a,r)=>a+(r&&r.ok&&!r.skipped?Number(r.closedProcesses)||0:0),0);
+  const skipped=Number.isFinite(Number(sum.skipped))?Number(sum.skipped):results.filter(r=>r&&r.ok&&r.skipped).length;
+  const failed=results.filter(r=>r&&!r.ok);
+  let out=label+': closed '+closedProcesses+' Chrome process'+(closedProcesses===1?'':'es')+' across '+closedProfiles+' app-owned profile'+(closedProfiles===1?'':'s')+'.';
+  if(skipped)out+=' '+skipped+' profile'+(skipped===1?' was':'s were')+' not closed by the app (personal or not owned).';
+  if(failed.length)out+=' Failed: '+failed.map(f=>(f.name||f.id||'Profile')+' — '+String(f.error||'still running').replace(/[.]+$/,'')).join('; ')+'.';
+  cpSay(out,failed.length?'err':'ok');
+ }catch(e){
+  const raw=e&&e.message?e.message:'Close operation failed';
+  const friendly=/Failed to fetch|NetworkError|Load failed|backend is not reachable/i.test(raw)?'Chrome Profile service is not reachable':raw;
+  cpSay(label+' failed: '+friendly,'err');
+ }finally{cpSetBusy(false)}
+}
+async function cpCloseSelected(){
+ if(cpState.busy)return;
+ if(!cpState.online){cpSay('Chrome Profile service is offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');return}
+ const ids=cpSelectedIds();
+ if(!ids.length){cpSay('Select at least one Chrome profile to close.','err');return}
+ await cpCloseProfiles(ids,'Close Selected',false);
+}
+async function cpCloseAll(){
+ if(cpState.busy)return;
+ if(!cpState.online){cpSay('Chrome Profile service is offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');return}
+ const ids=cpState.profiles.map(p=>p.id);
+ if(!ids.length){cpSay('Close All: there are no Chrome profiles in the list.','err');return}
+ await cpCloseProfiles(ids,'Close All',true);
+}
+async function openConnectionWindow(){
+ try{
+  const r=await HJ.invoke('connection.windowOpen',{state:{}}, 'POST','/api/connection/window/open');
+  if(r&&r.opened!==false){notify('Account Connection window opened.');const m=document.getElementById('acctMsg');if(m)m.textContent='Account Connection window opened. Use Official Facebook Login there to connect an account. Cookie Status stays “Not Stored”.'}
+  else notify('The Account Connection window could not be opened — it is only available in the Electron desktop application.');
+ }catch(e){notify('Account Connection window: '+((e&&e.message)||'unavailable'))}
+}
+async function cpCreateOwned(){
+ if(cpState.busy){cpSay('Another Chrome profile operation is still running. Please wait.','err');return}
+ if(!cpState.online){cpSay('Chrome Profile service is offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');return}
+ const input=cpEl('cpNewName');const name=String((input&&input.value)||'').trim();
+ if(!name){cpSay('Enter a name for the new application-owned Chrome profile first.','err');if(input)input.focus();return}
+ cpSetBusy(true);
+ try{
+  const data=await HJ.invoke('chrome.create',{name:name},'POST',CP_API+'/create');
+  const prof=data.profile||{};
+  if(input)input.value='';
+  await cpLoadProfiles(true);
+  cpSay('Created application-owned Chrome profile "'+(prof.name||name)+'" ('+(prof.id||'app profile')+'). It is stored inside this app\'s data folder and can be renamed or deleted here.','ok');
+ }catch(e){
+  const raw=e&&e.message?e.message:'Profile creation failed';
+  const friendly=/Failed to fetch|NetworkError|Load failed|backend is not reachable/i.test(raw)?'Chrome Profile service is not reachable':raw;
+  cpSay('Could not create owned profile: '+friendly,'err');
+ }finally{cpSetBusy(false)}
+}
+async function cpRenameOwned(id){
+ if(cpState.busy){cpSay('Another Chrome profile operation is still running. Please wait.','err');return}
+ if(!cpState.online){cpSay('Chrome Profile service is offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');return}
+ const prof=cpState.profiles.find(p=>p.id===id);
+ if(!prof||!(prof.owned||prof.kind==='app')){cpSay('Only application-owned profiles can be renamed here. Refresh and try again.','err');return}
+ const next=window.prompt('Rename application-owned Chrome profile "'+prof.name+'":',prof.name);
+ if(next===null)return;
+ const name=String(next).trim();
+ if(!name){cpSay('Rename cancelled: the profile name cannot be empty.','err');return}
+ if(name===prof.name){cpSay('Profile name was not changed.');return}
+ cpSetBusy(true);
+ try{
+  const data=await HJ.invoke('chrome.rename',{id:id,name:name},'POST',CP_API+'/rename');
+  const updated=data.profile||{};
+  await cpLoadProfiles(true);
+  cpSay('Renamed application-owned Chrome profile to "'+(updated.name||name)+'".','ok');
+ }catch(e){
+  const raw=e&&e.message?e.message:'Rename failed';
+  const friendly=/Failed to fetch|NetworkError|Load failed|backend is not reachable/i.test(raw)?'Chrome Profile service is not reachable':raw;
+  cpSay('Could not rename profile: '+friendly,'err');
+ }finally{cpSetBusy(false)}
+}
+async function cpDeleteOwned(id){
+ if(cpState.busy)return;
+ if(!cpState.online){cpSay('Chrome Profile service is offline. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');return}
+ await cpDeleteProfiles([id],'Delete Owned Profile',false);
+}
+/* ===== Reports Dashboard (no CSV) — real data from the local backend reports endpoints ===== */
+const RP_TABS=['activity','launches','services','errors'];
+let rpState={tab:'activity',loading:false,loaded:false};
+function rpEl(id){return document.getElementById(id)}
+function rpFmtDate(iso){if(!iso)return '—';const d=new Date(iso);return isNaN(d.getTime())?'—':d.toLocaleString()}
+function rpFmtMs(v){return v===null||v===undefined||v===''?'—':String(v)+' ms'}
+function rpCols(tab){if(tab==='launches')return ['Time','Profile','Mode','Status','Delay (ms)','Duration (ms)','Error'];if(tab==='errors')return ['Time','Source / Action','Message','Entity','State','Resolved At','Action'];if(tab==='services')return ['Time','Level','Action','Service ID','Message','Duration (ms)'];return ['Time','Level','Category','Action','Message','Entity','Duration (ms)']}
+function rpRenderHead(tab){const head=rpEl('rpHead');if(!head)return;head.innerHTML='';const tr=document.createElement('tr');rpCols(tab).forEach(c=>{const th=document.createElement('th');th.textContent=c;tr.appendChild(th)});head.appendChild(tr)}
+function rpEmptyRow(tb,colspan,text){tb.innerHTML='';const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=colspan;td.className='rp-empty';td.textContent=text;tr.appendChild(td);tb.appendChild(tr)}
+function rpTd(tr,text,cls){const td=document.createElement('td');td.textContent=text==null?'—':String(text);if(cls)td.className=cls;tr.appendChild(td);return td}
+function rpBadgeTd(tr,text,cls){const td=document.createElement('td');const s=document.createElement('span');s.className='rp-badge'+(cls?' '+cls:'');s.textContent=text==null?'—':String(text);td.appendChild(s);tr.appendChild(td);return td}
+function rpSetFiltersVisible(){document.querySelectorAll('.rp-filters [data-rp-for]').forEach(el=>{const tabs=String(el.dataset.rpFor||'').split(/\s+/);el.classList.toggle('rp-hidden',!tabs.includes(rpState.tab))})}
+function rpBuildParams(){
+ const p={limit:Number(rpEl('rpLimit').value)||100};
+ const from=rpEl('rpFrom').value,to=rpEl('rpTo').value,search=rpEl('rpSearch').value.trim();
+ if(from)p.from=from;if(to)p.to=to;if(search)p.search=search;
+ if(rpState.tab==='services'){p.category='service'}
+ else if(rpState.tab==='activity'){const c=rpEl('rpCategory').value,l=rpEl('rpLevel').value;if(c)p.category=c;if(l)p.level=l}
+ else if(rpState.tab==='launches'){const m=rpEl('rpMode').value,s=rpEl('rpStatus').value;if(m)p.mode=m;if(s)p.status=s}
+ else if(rpState.tab==='errors'){const r=rpEl('rpResolved').value;if(r!=='')p.resolved=r}
+ return p;
+}
+function rpUrlSearch(params){const sp=new URLSearchParams();Object.keys(params).forEach(k=>{if(params[k]!==''&&params[k]!==null&&params[k]!==undefined)sp.set(k,String(params[k]))});return sp.toString()}
+function rpRender(tab,items,total,limit){
+ rpRenderHead(tab);
+ const tb=rpEl('rpBody');tb.innerHTML='';
+ const names={activity:'activity log record',launches:'Chrome launch log record',services:'service operation record',errors:'error report'};
+ let summary='Showing '+items.length+' of '+total+' '+(names[tab]||'record')+(total===1?'':'s')+' — newest first';
+ if(total>items.length)summary+=' (rows limit '+limit+'; narrow the filters to see more)';
+ rpEl('rpSummary').textContent=summary+'.';
+ if(!items.length){const empty={activity:'No activity records match these filters.',launches:'No Chrome launch logs match these filters.',services:'No service operation records match these filters.',errors:'No error reports match these filters.'}[tab]||'No records found.';rpEmptyRow(tb,rpCols(tab).length,empty);return}
+ items.forEach(it=>{
+  const tr=document.createElement('tr');
+  if(tab==='activity'){
+   rpTd(tr,rpFmtDate(it.createdAt),'rp-nowrap');
+   rpBadgeTd(tr,it.level||'info',it.level==='error'?'err':it.level==='warn'?'warn':'ok');
+   rpTd(tr,it.category||'—');
+   rpTd(tr,it.action||'—');
+   rpTd(tr,it.message||'—','rp-msg-col');
+   rpTd(tr,(it.entityType||it.entityId)?((it.entityType||'')+(it.entityId?' '+it.entityId:'')):'—','rp-nowrap');
+   rpTd(tr,rpFmtMs(it.durationMs),'rp-nowrap');
+  }else if(tab==='services'){
+   rpTd(tr,rpFmtDate(it.createdAt),'rp-nowrap');
+   rpBadgeTd(tr,it.level||'info',it.level==='error'?'err':it.level==='warn'?'warn':'ok');
+   rpTd(tr,it.action||'—');
+   rpTd(tr,it.entityId||'—','rp-nowrap');
+   rpTd(tr,it.message||'—','rp-msg-col');
+   rpTd(tr,rpFmtMs(it.durationMs),'rp-nowrap');
+  }else if(tab==='launches'){
+   rpTd(tr,rpFmtDate(it.createdAt),'rp-nowrap');
+   rpTd(tr,(it.profileName||'—')+(it.profileId?' ('+it.profileId+')':''),'rp-nowrap');
+   rpTd(tr,it.mode||it.kind||'—');
+   rpBadgeTd(tr,it.status||'—',it.status==='Launched'?'ok':'err');
+   rpTd(tr,it.delayMs===null||it.delayMs===undefined?'—':String(it.delayMs),'rp-nowrap');
+   rpTd(tr,rpFmtMs(it.durationMs),'rp-nowrap');
+   rpTd(tr,it.error||'—','rp-msg-col');
+  }else{
+   rpTd(tr,rpFmtDate(it.createdAt),'rp-nowrap');
+   rpTd(tr,(it.source||'—')+(it.action?' / '+it.action:''),'rp-nowrap');
+   rpTd(tr,'#'+it.id+' — '+(it.message||''),'rp-msg-col');
+   rpTd(tr,((it.entityType||'')+(it.entityId?' '+it.entityId:'')).trim()||'—','rp-nowrap');
+   rpBadgeTd(tr,it.resolved?'Resolved':'Open',it.resolved?'ok':'warn');
+   rpTd(tr,rpFmtDate(it.resolvedAt),'rp-nowrap');
+   const td=document.createElement('td');td.className='rp-nowrap';
+   const b=document.createElement('button');b.type='button';b.className='cp-btn '+(it.resolved?'cp-blue':'cp-green')+' cp-sm rp-resolve-btn';b.textContent=it.resolved?'Reopen':'Resolve';b.addEventListener('click',()=>rpToggleError(it.id,!it.resolved));
+   td.appendChild(b);tr.appendChild(td);
+  }
+  tb.appendChild(tr);
+ });
+}
+function rpRenderOffline(tab){rpRenderHead(tab);rpEmptyRow(rpEl('rpBody'),rpCols(tab).length,'Reports need the local backend service. Start the dashboard with START_HAMMAD_JATT_BOT.bat.');rpEl('rpSummary').textContent='Reports are unavailable because the local backend service is offline.'}
+async function rpRefresh(){
+ if(rpState.loading)return;
+ const tab=rpState.tab,params=rpBuildParams();
+ let channel='reports.activity',method='GET',url='/api/reports/activity';
+ if(tab==='launches'){channel='reports.launchLogs';url='/api/reports/profile-launches'}
+ else if(tab==='errors'){channel='reports.errors';url='/api/reports/errors'}
+ const qs=rpUrlSearch(params);if(qs)url+='?'+qs;
+ const btn=rpEl('rpRefreshBtn');
+ if(!HJ.backend()){rpRenderOffline(tab);return}
+ rpState.loading=true;if(btn)btn.disabled=true;rpEl('rpSummary').textContent='Loading reports…';
+ try{
+  const data=await HJ.invoke(channel,params,method,url);
+  const items=Array.isArray(data.items)?data.items:[];
+  const total=Number.isFinite(Number(data.total))?Number(data.total):items.length;
+  rpRender(tab,items,total,Number(data.limit)||params.limit);
+  rpState.loaded=true;
+ }catch(e){
+  rpRenderHead(tab);
+  rpEmptyRow(rpEl('rpBody'),rpCols(tab).length,'Could not load reports: '+((e&&e.message)||'backend error'));
+  rpEl('rpSummary').textContent='Reports could not be loaded from the local backend.';
+ }finally{rpState.loading=false;const b=rpEl('rpRefreshBtn');if(b)b.disabled=false}
+}
+function rpSetTab(tab){if(!RP_TABS.includes(tab))return;rpState.tab=tab;document.querySelectorAll('.rp-tab').forEach(b=>b.classList.toggle('active',b.dataset.rptab===tab));rpSetFiltersVisible();rpRefresh()}
+async function rpToggleError(id,resolved){
+ if(!HJ.backend()){rpEl('rpSummary').textContent='Resolving error reports needs the local backend service.';return}
+ try{await HJ.invoke('reports.resolveError',{id:id,resolved:resolved},'POST','/api/reports/errors/'+encodeURIComponent(id)+'/resolve');await rpRefresh()}
+ catch(e){rpEl('rpSummary').textContent='Could not update error report #'+id+': '+((e&&e.message)||'backend error')}
+}
+/* ===== Database Backup & Restore ===== */
+const BK_RESTORE_TOKEN='RESTORE_DATABASE';
+let bkState={busy:false,backups:[]};
+function bkEl(id){return document.getElementById(id)}
+function bkFmtBytes(n){const v=Number(n);if(!Number.isFinite(v)||v<0)return '—';if(v<1024)return v+' B';if(v<1024*1024)return (v/1024).toFixed(1)+' KB';return (v/(1024*1024)).toFixed(2)+' MB'}
+function bkFmtDate(iso){if(!iso)return '—';const d=new Date(iso);return isNaN(d.getTime())?'—':d.toLocaleString()}
+function bkSay(msg,kind){const box=bkEl('bkMsg');if(!box)return;box.textContent=msg;box.classList.toggle('err',kind==='err');box.classList.toggle('ok',kind==='ok')}
+function bkSyncUi(){const busy=!!bkState.busy;const b=bkEl('bkBackupBtn');if(b)b.disabled=busy;document.querySelectorAll('.bk-restore-btn').forEach(x=>{x.disabled=busy})}
+function bkRenderBackups(emptyText){const tb=bkEl('bkRows');if(!tb)return;tb.innerHTML='';const list=Array.isArray(bkState.backups)?bkState.backups:[];if(!list.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.className='rp-empty';td.textContent=emptyText||'No database backups yet. Click Backup Now to create one.';tr.appendChild(td);tb.appendChild(tr);bkSyncUi();return}list.forEach(b=>{const tr=document.createElement('tr');rpTd(tr,b.label||'—');rpTd(tr,b.fileName||'—','rp-nowrap');rpTd(tr,bkFmtBytes(b.sizeBytes),'rp-nowrap');rpTd(tr,bkFmtDate(b.createdAt),'rp-nowrap');const td=document.createElement('td');td.className='rp-nowrap';const btn=document.createElement('button');btn.type='button';btn.className='cp-btn cp-orange cp-sm bk-restore-btn';btn.textContent='Restore';btn.disabled=!!bkState.busy;btn.addEventListener('click',()=>bkRestore(b.fileName));td.appendChild(btn);tr.appendChild(td);tb.appendChild(tr)});bkSyncUi()}
+async function bkRefresh(){
+ if(!HJ.backend()){
+  bkEl('bkIntegrity').textContent='Needs the local backend service.';
+  bkEl('bkRecovery').textContent='Needs the local backend service.';
+  bkState.backups=[];bkRenderBackups('Database backups need the local backend service. Start the dashboard with START_HAMMAD_JATT_BOT.bat.');bkSyncUi();return;
+ }
+ const results=await Promise.allSettled([
+  HJ.invoke('db.integrity',{},'GET','/api/database/integrity'),
+  HJ.invoke('db.recovery',{},'GET','/api/database/recovery'),
+  HJ.invoke('db.backups',{},'GET','/api/database/backups')
+ ]);
+ const ir=results[0],rr=results[1],br=results[2];
+ if(ir.status==='fulfilled'){const it=ir.value.integrity||{};bkEl('bkIntegrity').textContent=(String(it.status||'').toLowerCase()==='ok'?'OK — ':'FAILED — ')+(it.result||it.status||'unknown')}
+ else bkEl('bkIntegrity').textContent='Could not read integrity status: '+((ir.reason&&ir.reason.message)||'backend error');
+ if(rr.status==='fulfilled'){const r=rr.value.recovery||{};let t='OK — database opened normally at startup.';if(r.status&&r.status!=='ok'){t='Status: '+r.status+(r.backupUsed?' · restored from '+r.backupUsed:'')+(r.corruptFile?' · corrupt file '+r.corruptFile:'')+(r.reason?' · '+r.reason:'');if(Array.isArray(r.rejectedBackups)&&r.rejectedBackups.length)t+=' · rejected backups: '+r.rejectedBackups.join(', ')}bkEl('bkRecovery').textContent=t}
+ else bkEl('bkRecovery').textContent='Could not read startup recovery status: '+((rr.reason&&rr.reason.message)||'backend error');
+ if(br.status==='fulfilled'){bkState.backups=Array.isArray(br.value.backups)?br.value.backups:[];bkRenderBackups()}
+ else{bkState.backups=[];bkRenderBackups('Could not load backups: '+((br.reason&&br.reason.message)||'backend error'))}
+}
+async function bkBackupNow(){
+ if(bkState.busy)return;
+ if(!HJ.backend()){bkSay('Backups need the local backend service. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');return}
+ const input=bkEl('bkLabel');const label=String((input&&input.value)||'').trim().toLowerCase()||'manual';
+ if(!/^[a-z0-9][a-z0-9-]{0,40}$/.test(label)){bkSay('Backup label may contain lowercase letters, numbers and hyphens only (maximum 40 characters).','err');if(input)input.focus();return}
+ bkState.busy=true;bkSyncUi();bkSay('Creating database backup "'+label+'"…');
+ try{
+  const data=await HJ.invoke('db.backup',{label:label},'POST','/api/database/backup');
+  const b=data.backup||{};
+  if(input)input.value='';
+  bkSay('Backup created: '+(b.fileName||'backup file')+' ('+bkFmtBytes(b.sizeBytes)+', integrity '+(b.integrity||'ok')+').','ok');
+  bkState.busy=false;bkSyncUi();
+  await bkRefresh();
+ }catch(e){
+  bkState.busy=false;bkSyncUi();
+  bkSay('Backup failed: '+((e&&e.message)||'backend error'),'err');
+ }
+}
+async function bkRestore(fileName){
+ if(bkState.busy)return;
+ if(!HJ.backend()){bkSay('Database restore needs the local backend service. Start the dashboard with START_HAMMAD_JATT_BOT.bat.','err');return}
+ const ok=window.confirm('RESTORE DATABASE from backup:\n\n'+fileName+'\n\nThis replaces the current local database (services, drafts, settings, Chrome profile list and logs) with the data from this backup. A safety backup of the current database is created first, and the restore is rolled back if it fails. Personal Chrome profile data is never touched.\n\nContinue with restore?');
+ if(!ok){bkSay('Restore cancelled. The current database was not changed.');return}
+ bkState.busy=true;bkSyncUi();bkSay('Restoring database from '+fileName+'…');
+ try{
+  const data=await HJ.invoke('db.restore',{fileName:fileName,confirm:BK_RESTORE_TOKEN},'POST','/api/database/restore');
+  const r=data.restore||{};
+  bkSay('Database restored from '+(r.fileName||fileName)+'. Safety backup: '+(r.safetyBackup||'created')+'. Reloading the dashboard…','ok');
+  setTimeout(()=>{try{location.reload()}catch(e){bkState.busy=false;bkSyncUi()}},1200);
+ }catch(e){
+  bkState.busy=false;bkSyncUi();
+  bkSay('Restore failed: '+((e&&e.message)||'backend error')+'. The current database was not replaced.','err');
+ }
+}
+let cpDelayTouched=false;
+async function cpLoadPrefs(){
+ if(!HJ.backend())return;
+ try{
+  const data=await HJ.invoke('preferences.get',{},'GET','/api/preferences');
+  const prefs=data.preferences||{};
+  const input=cpEl('cpDelay');
+  const saved=Number(prefs.chromeSlowOpenDelayMs);
+  if(input&&!cpDelayTouched&&Number.isFinite(saved)){input.value=String(Math.max(0,Math.min(CP_DELAY_MAX,Math.round(saved))))}
+ }catch(e){}
+}
+async function cpSaveDelayPref(){
+ if(!HJ.backend())return;
+ const input=cpEl('cpDelay');if(!input)return;
+ const raw=String(input.value).trim();const n=Number(raw);
+ if(raw===''||!Number.isFinite(n)||n<0||n>CP_DELAY_MAX)return;
+ try{await HJ.invoke('preferences.set',{chromeSlowOpenDelayMs:Math.round(n)},'PUT','/api/preferences')}catch(e){}
+}
+document.querySelectorAll('.ck-tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.ck-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.ck-pane').forEach(p=>p.classList.remove('active'));const pane=ckEl('ck-'+b.dataset.cktab);if(pane)pane.classList.add('active');if(b.dataset.cktab==='auth')ckLoadAuthServerStatus()}));
+cpEl('cpSelectAll').addEventListener('change',e=>cpToggleAll(e.target.checked));
+const cpNewNameInput=cpEl('cpNewName');
+if(cpNewNameInput)cpNewNameInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cpCreateOwned()}});
+document.querySelectorAll('.rp-tab').forEach(b=>b.addEventListener('click',()=>rpSetTab(b.dataset.rptab)));
+['rpCategory','rpLevel','rpMode','rpStatus','rpResolved','rpFrom','rpTo','rpLimit','rpSearch'].forEach(id=>{const el=rpEl(id);if(el)el.addEventListener('change',()=>{const st=document.getElementById('settings');if(st&&st.classList.contains('active'))rpRefresh()})});
+const rpSearchInput=rpEl('rpSearch');
+if(rpSearchInput)rpSearchInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();rpRefresh()}});
+const settingsNavBtn=document.querySelector('.nav[data-view="settings"]');
+if(settingsNavBtn)settingsNavBtn.addEventListener('click',()=>{rpRefresh();bkRefresh();if(!cpState.busy)cpLoadProfiles()});
+const cpDelayInput=cpEl('cpDelay');
+if(cpDelayInput){cpDelayInput.addEventListener('input',()=>{cpDelayTouched=true});cpDelayInput.addEventListener('change',()=>{cpDelayTouched=true;cpSaveDelayPref()})}
+const accountsNavBtn=document.querySelector('.nav[data-view="accounts"]');
+if(accountsNavBtn)accountsNavBtn.addEventListener('click',()=>{renderAccountList()});
+const statsNavBtn=document.querySelector('.nav[data-view="statistics"]');
+if(statsNavBtn)statsNavBtn.addEventListener('click',()=>{alSyncAccounts();alSyncListings();alSyncServices();alRenderWorkflow();alRenderStats()});
+ckRefresh().then(()=>{ckLoadAuthServerStatus();alSyncAccounts();alSyncListings();alSyncServices();alRenderWorkflow();alRenderStats()}).catch(()=>{alSyncAccounts();alSyncListings();alSyncServices();alRenderWorkflow();alRenderStats()});
+lqRefresh(true);
+cpLoadProfiles(true);
+cpLoadPrefs();
+rpSetFiltersVisible();
+setInterval(wfPoll,800);
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));const view=document.getElementById(b.dataset.view);if(view)view.classList.add('active')}));
+const acctNameInput=document.getElementById('acctName');
+if(acctNameInput)acctNameInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();accountListAdd()}});
+const acctUserInput=document.getElementById('acctUser');
+if(acctUserInput)acctUserInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();accountListAdd()}});
+const svcPicsInput=document.getElementById('svcPicsInput');
+if(svcPicsInput)svcPicsInput.addEventListener('change',e=>{svcHandlePics(e.target.files).finally(()=>{try{e.target.value=''}catch(_){}})});
+const svcReplaceInput=document.getElementById('svcReplaceInput');
+if(svcReplaceInput)svcReplaceInput.addEventListener('change',e=>{svcHandleReplace(e.target.files).finally(()=>{try{e.target.value=''}catch(_){}})});
+(async()=>{try{await svcMigrateLegacy()}catch(e){}await svcRefresh();alSyncServices()})();
+</script></body></html>
