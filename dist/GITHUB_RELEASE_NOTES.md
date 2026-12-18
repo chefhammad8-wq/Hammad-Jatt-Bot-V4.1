@@ -4,10 +4,10 @@ Standalone Windows desktop application built with Electron, Node.js and SQLite. 
 
 ## Downloads
 
-- `HammadJattBot-V4.1-Setup.exe` (110.68 MB) — Windows 10/11 x64 installer
+- `HammadJattBot-V4.1-Setup.exe` (110.72 MB) — Windows 10/11 x64 installer
 - `HammadJattBot-V4.1-SHA256SUMS.txt` — SHA-256 checksum
 
-Installer SHA-256: `1a921e4dbbba4ebe346a862f39517985d4393c85ad471c16f7383fce9dd71f0f`
+Installer SHA-256: `c2358029500030bb0a8a8f5b0dd8edf790deb3d66394e4c48c4828cab14d6a8a`
 
 ## What's new in this build — Final Integrated Automation
 
